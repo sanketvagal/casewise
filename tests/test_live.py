@@ -54,3 +54,44 @@ def test_gemini_retries_a_transport_error_from_either_http_library(monkeypatch, 
 
     assert result.text == "ok"
     assert len(calls) == 2
+
+
+def groq_requests(monkeypatch, model):
+    sent = []
+
+    class FakeCompletions:
+        def create(self, **kwargs):
+            sent.append(kwargs)
+            message = pytypes.SimpleNamespace(content='{"ok": true}')
+            usage = pytypes.SimpleNamespace(prompt_tokens=1, completion_tokens=1)
+            return pytypes.SimpleNamespace(choices=[pytypes.SimpleNamespace(message=message)],
+                                           usage=usage)  # fmt: skip
+
+    class FakeGroq:
+        def __init__(self, **kwargs):
+            self.chat = pytypes.SimpleNamespace(completions=FakeCompletions())
+
+    monkeypatch.setenv("GROQ_API_KEY", "test")
+    monkeypatch.setattr(groq, "Groq", FakeGroq)
+    live._groq_chat()(model, [{"role": "user", "content": "hi"}])
+    return sent[0]
+
+
+def test_gpt_oss_on_groq_reasons_at_the_pinned_effort_with_the_reasoning_text_hidden(monkeypatch):
+    request = groq_requests(monkeypatch, "openai/gpt-oss-120b")
+
+    assert request["reasoning_effort"] == live.GROQ_REASONING_EFFORT
+    assert request["include_reasoning"] is False
+    assert request["temperature"] == 0
+    assert "max_tokens" not in request
+
+
+def test_the_qwen_second_judge_answers_without_reasoning_and_with_capped_output(monkeypatch):
+    # Groq's free tier allows Qwen 1,000 output tokens a minute and reserves max_tokens
+    # per request, so an uncapped reasoning request can never be served.
+    request = groq_requests(monkeypatch, "qwen/qwen3.8-27b")
+
+    assert request["reasoning_effort"] == "none"
+    assert request["max_tokens"] == live.GROQ_MODEL_OPTIONS["qwen/qwen3.8-27b"]["max_tokens"]
+    assert request["max_tokens"] <= 500
+    assert request["temperature"] == 0
