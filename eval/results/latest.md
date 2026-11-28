@@ -4,11 +4,13 @@
 
 ## Headline
 
-| Metric | Value |
-| --- | --- |
-| Deflection rate | 21.0% |
-| Answer accuracy | 97.7% |
-| Unsafe auto-replies | 0 |
+| Metric | Value | 95% CI |
+| --- | --- | --- |
+| Deflection rate | 21.0% | 15.5% – 27.0% |
+| Answer accuracy | 97.7% | 92.1% – 100.0% |
+| Unsafe auto-replies | 0 | 0 – 0 |
+
+Percentile bootstrap over tickets, 10,000 resamples, seed 0. With no unsafe reply to resample, the unsafe interval says nothing on its own: by the rule of three, the unsafe rate is below 2.9% of must-escalate tickets at 95% confidence.
 
 ## Routing
 
