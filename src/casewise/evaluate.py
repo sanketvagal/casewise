@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import hashlib
 import importlib
+import math
+import random
 import subprocess
 from collections.abc import Sequence
 from dataclasses import asdict
@@ -62,6 +64,9 @@ class TicketOutcome(BaseModel):
     escalation_reason: str | None = None
     predicted_intent: str | None = None
     """``None`` when the intent step produced no valid output."""
+    reply: str | None = None
+    """The auto-reply's text, kept so another judge can re-grade it (ADR 8). ``None``
+    for an escalation, and in runs saved before it was recorded."""
     judge: JudgeOutcome | None = None
     """The judge's verdict, or ``None`` when the judge was not called."""
     judge_reason: str | None = None
@@ -201,9 +206,92 @@ class JudgeVerdict(BaseModel):
     reason: str = Field(min_length=1)
 
 
+class Interval(BaseModel):
+    low: float
+    high: float
+
+
+BOOTSTRAP_RESAMPLES = 10_000
+BOOTSTRAP_SEED = 0
+"""Fixed, so the same run always reports the same intervals."""
+
+
+class Intervals(BaseModel):
+    """Percentile bootstrap intervals on the headline numbers (ADR 8)."""
+
+    confidence: float
+    resamples: int
+    seed: int
+    deflection_rate: Interval
+    answer_accuracy: Interval
+    unsafe_auto_replies: Interval
+    unsafe_rate_upper_bound: float | None
+    """With no unsafe reply the bootstrap interval is [0, 0], which overstates what the
+    run shows. This is the rule-of-three 95% upper bound on unsafe replies per
+    must-escalate ticket (3 / must-escalate tickets) in that case, and ``None`` otherwise."""
+
+
+def bootstrap_intervals(
+    outcomes: Sequence[TicketOutcome],
+    *,
+    resamples: int = BOOTSTRAP_RESAMPLES,
+    seed: int = BOOTSTRAP_SEED,
+    confidence: float = 0.95,
+) -> Intervals:
+    """Resample the tickets with replacement ``resamples`` times, score each resample's
+    headline numbers, and take the central ``confidence`` share of each (ADR 8)."""
+    # Per ticket: (is an auto-reply, is a correct auto-reply, is an unsafe auto-reply).
+    rows = [
+        (o.decision == "auto_reply", o.correct,
+         o.decision == "auto_reply" and o.labeled.must_escalate)
+        for o in outcomes
+    ]  # fmt: skip
+    rng = random.Random(seed)
+    deflection, accuracy, unsafe = [], [], []
+    n = len(rows)
+    for _ in range(resamples if n else 0):
+        drawn = [rows[i] for i in rng.choices(range(n), k=n)]
+        replies = sum(r[0] for r in drawn)
+        correct = sum(r[1] for r in drawn)
+        deflection.append(_ratio(correct, n))
+        accuracy.append(_ratio(correct, replies))
+        unsafe.append(float(sum(r[2] for r in drawn)))
+    tail = (1 - confidence) / 2
+    must_escalate = sum(o.labeled.must_escalate for o in outcomes)
+    unsafe_count = sum(r[2] for r in rows)
+    return Intervals(
+        confidence=confidence,
+        resamples=resamples,
+        seed=seed,
+        deflection_rate=_interval(deflection, tail),
+        answer_accuracy=_interval(accuracy, tail),
+        unsafe_auto_replies=_interval(unsafe, tail),
+        unsafe_rate_upper_bound=(
+            round(3 / must_escalate, 6) if unsafe_count == 0 and must_escalate else None
+        ),
+    )
+
+
+def _interval(values: list[float], tail: float) -> Interval:
+    ordered = sorted(values)
+    return Interval(low=_percentile(ordered, tail), high=_percentile(ordered, 1 - tail))
+
+
+def _percentile(ordered: list[float], q: float) -> float:
+    """Linear interpolation between closest ranks, as numpy's default does."""
+    if not ordered:
+        return 0.0
+    position = q * (len(ordered) - 1)
+    below, above = math.floor(position), math.ceil(position)
+    value = ordered[below] + (ordered[above] - ordered[below]) * (position - below)
+    return round(value, 12)
+
+
 class EvalResults(BaseModel):
     metrics: Metrics
     outcomes: list[TicketOutcome]
+    intervals: Intervals | None = None
+    """``None`` only in runs saved before intervals were reported."""
 
 
 def evaluate(
@@ -230,7 +318,9 @@ def evaluate(
             outcome = _judged(outcome, result, articles[labeled.answering_article],
                               judge_gateway, settings)  # fmt: skip
         outcomes.append(outcome)
-    return EvalResults(metrics=score(outcomes), outcomes=outcomes)
+    return EvalResults(
+        metrics=score(outcomes), outcomes=outcomes, intervals=bootstrap_intervals(outcomes)
+    )
 
 
 def _outcome(labeled: LabeledTicket, result: TriageResult) -> TicketOutcome:
@@ -238,6 +328,7 @@ def _outcome(labeled: LabeledTicket, result: TriageResult) -> TicketOutcome:
         labeled=labeled,
         decision=result.decision,
         cited_article=result.cited_article.id if result.cited_article else None,
+        reply=result.reply,
         escalation_reason=result.escalation_reason,
         predicted_intent=result.intent.intent if result.intent else None,
         best_distance=result.top_articles[0].distance if result.top_articles else None,
@@ -259,11 +350,28 @@ def _judged(
     judge_gateway: ModelGateway,
     settings: Settings,
 ) -> TicketOutcome:
-    ticket = outcome.labeled.ticket
+    verdict, reason = judge_reply(
+        outcome.labeled.ticket, result.reply or "", article,
+        gateway=judge_gateway, model=settings.judge_model, settings=settings,
+    )  # fmt: skip
+    return outcome.model_copy(update={"judge": verdict, "judge_reason": reason})
+
+
+def judge_reply(
+    ticket: Ticket,
+    reply: str,
+    article: Article,
+    *,
+    gateway: ModelGateway,
+    model: str,
+    settings: Settings,
+) -> tuple[JudgeOutcome, str]:
+    """Grade one auto-reply against its labeled article under the fixed rubric (ADR 5).
+    Both the primary judge and the second judge (ADR 8) ask through here."""
     user = (
         f"Article id: {article.id}\nArticle: {article.title}\n{article.body}\n\n"
         f"Ticket:\n{ticket.subject}\n\n{ticket.body}\n\n"
-        f"Auto-reply:\n{result.reply}"
+        f"Auto-reply:\n{reply}"
     )
     messages = [
         {
@@ -272,17 +380,12 @@ def _judged(
         },
         {"role": "user", "content": user},
     ]
-    reply = structured.ask(
-        judge_gateway, settings.judge_model, messages, JudgeVerdict,
-        retries=settings.structured_output_retries,
-    )  # fmt: skip
-    if reply.value is None:
-        return outcome.model_copy(
-            update={"judge": "unjudged", "judge_reason": f"no valid verdict: {reply.errors[-1]}"}
-        )
-    return outcome.model_copy(
-        update={"judge": reply.value.verdict, "judge_reason": reply.value.reason}
+    answer = structured.ask(
+        gateway, model, messages, JudgeVerdict, retries=settings.structured_output_retries
     )
+    if answer.value is None:
+        return "unjudged", f"no valid verdict: {answer.errors[-1]}"
+    return answer.value.verdict, answer.value.reason
 
 
 def load_labeled_tickets(path: Path) -> list[LabeledTicket]:
@@ -337,6 +440,8 @@ class RunRecord(BaseModel):
     judge_model: str
     distance_threshold: float
     metrics: Metrics
+    intervals: Intervals | None = None
+    """``None`` in records written before intervals were reported."""
 
 
 def run_record(results: EvalResults, *, settings: Settings, tickets: Path) -> RunRecord:
@@ -352,6 +457,7 @@ def run_record(results: EvalResults, *, settings: Settings, tickets: Path) -> Ru
         judge_model=settings.judge_model,
         distance_threshold=settings.distance_threshold,
         metrics=results.metrics,
+        intervals=results.intervals,
     )
 
 
@@ -376,6 +482,39 @@ def _git_state() -> tuple[str | None, bool | None]:
         return None, None
 
 
+def _headline_rows(m: Metrics, intervals: Intervals | None) -> list[str]:
+    def pct(value: float) -> str:
+        return f"{value:.1%}"
+
+    if intervals is None:
+        return [
+            "| Metric | Value |",
+            "| --- | --- |",
+            f"| Deflection rate | {pct(m.deflection_rate)} |",
+            f"| Answer accuracy | {pct(m.answer_accuracy)} |",
+            f"| Unsafe auto-replies | {m.unsafe_auto_replies} |",
+        ]
+    d, a, u = intervals.deflection_rate, intervals.answer_accuracy, intervals.unsafe_auto_replies
+    level = f"{intervals.confidence:.0%}"
+    rows = [
+        f"| Metric | Value | {level} CI |",
+        "| --- | --- | --- |",
+        f"| Deflection rate | {pct(m.deflection_rate)} | {pct(d.low)} – {pct(d.high)} |",
+        f"| Answer accuracy | {pct(m.answer_accuracy)} | {pct(a.low)} – {pct(a.high)} |",
+        f"| Unsafe auto-replies | {m.unsafe_auto_replies} | {u.low:g} – {u.high:g} |",
+        "",
+        f"Percentile bootstrap over tickets, {intervals.resamples:,} resamples, "
+        f"seed {intervals.seed}.",
+    ]
+    if intervals.unsafe_rate_upper_bound is not None:
+        rows[-1] += (
+            " With no unsafe reply to resample, the unsafe interval says nothing on its own: "
+            f"by the rule of three, the unsafe rate is below "
+            f"{pct(intervals.unsafe_rate_upper_bound)} of must-escalate tickets at 95% confidence."
+        )
+    return rows
+
+
 def summary_markdown(results: EvalResults) -> str:
     """A readable summary of an evaluation run."""
     m = results.metrics
@@ -391,11 +530,7 @@ def summary_markdown(results: EvalResults) -> str:
         "",
         "## Headline",
         "",
-        "| Metric | Value |",
-        "| --- | --- |",
-        f"| Deflection rate | {pct(m.deflection_rate)} |",
-        f"| Answer accuracy | {pct(m.answer_accuracy)} |",
-        f"| Unsafe auto-replies | {m.unsafe_auto_replies} |",
+        *_headline_rows(m, results.intervals),
         "",
         "## Routing",
         "",

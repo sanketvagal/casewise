@@ -16,6 +16,12 @@ class Settings:
     judge_provider: str = "gemini"
     """Chat provider for the evaluation judge: a different model family from triage (ADR 5)."""
     judge_model: str = "gemini-3.5-flash-lite"
+    second_judge_provider: str = "groq"
+    """Chat provider for the second judge, which re-judges a sample of auto-replies to
+    measure how far the judge can be trusted (ADR 8)."""
+    second_judge_model: str = "qwen/qwen3.8-27b"
+    """A third model family: Alibaba's Qwen, beside OpenAI's gpt-oss in triage and
+    Google's Gemini as the primary judge."""
     generator_provider: str = "gemini"
     """Chat provider that writes the generated data: a different family from triage (ADR 6)."""
     generator_model: str = "gemini-3.5-flash-lite"
