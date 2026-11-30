@@ -24,26 +24,41 @@ class CachedGateway:
 
     Each entry is one JSON file named by the SHA-256 of its key. Embeddings are
     cached per text, so a batch only sends the provider the texts it has not seen.
+
+    With ``backfill_latency``, a chat hit recorded before latency was stored is sent to
+    the provider once more, only to time it: the entry keeps its text and token counts
+    and gains ``latency_ms`` (ADR 9).
     """
 
-    def __init__(self, cache_dir: Path, provider: ModelGateway | None = None) -> None:
+    def __init__(
+        self,
+        cache_dir: Path,
+        provider: ModelGateway | None = None,
+        *,
+        backfill_latency: bool = False,
+    ) -> None:
         self._dir = Path(cache_dir)
         self._provider = provider
+        self._backfill_latency = backfill_latency
 
     def chat(self, model: str, messages: Sequence[Message]) -> ChatResult:
         key = {"kind": "chat", "model": model, "messages": [dict(m) for m in messages]}
         cached = self._read(key)
         if cached is not None:
+            if self._backfill_latency and cached.get("latency_ms") is None:
+                timed = self._require_provider(key).chat(model, messages)
+                cached = {**cached, "latency_ms": timed.latency_ms}
+                self._write(key, cached)
             return ChatResult(**cached)
         result = self._require_provider(key).chat(model, messages)
-        self._write(
-            key,
-            {
-                "text": result.text,
-                "input_tokens": result.input_tokens,
-                "output_tokens": result.output_tokens,
-            },
-        )
+        value = {
+            "text": result.text,
+            "input_tokens": result.input_tokens,
+            "output_tokens": result.output_tokens,
+        }
+        if result.latency_ms is not None:
+            value["latency_ms"] = result.latency_ms
+        self._write(key, value)
         return result
 
     def embed(self, model: str, texts: Sequence[str]) -> list[list[float]]:

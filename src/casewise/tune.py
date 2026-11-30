@@ -23,6 +23,7 @@ from casewise.config import Settings
 from casewise.evaluate import EvalResults, LabeledTicket, TicketOutcome, evaluate, score
 from casewise.gateway import ModelGateway
 from casewise.generate import WEEK_1_START
+from casewise.triage import NO_CUT_OFF
 
 HELD_OUT_START = WEEK_1_START + timedelta(days=14)
 """Where weeks 3-4 begin. No ticket from here on may reach tuning."""
@@ -30,9 +31,6 @@ HELD_OUT_START = WEEK_1_START + timedelta(days=14)
 THRESHOLD_GRID: tuple[float, ...] = tuple(round(i * 0.01, 2) for i in range(101))
 """Candidate cosine-distance thresholds, 0.00 to 1.00 in steps of 0.01."""
 
-NO_CUT_OFF = 2.0
-"""The largest possible cosine distance: at this threshold every ticket passes the
-threshold check and its later steps are recorded."""
 
 OBJECTIVE = (
     "highest deflection rate with 0 unsafe auto-replies on weeks 1-2; "

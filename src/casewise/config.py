@@ -6,6 +6,10 @@ import os
 from dataclasses import dataclass, fields
 from pathlib import Path
 
+COMPONENTS = ("rules", "threshold", "grounding")
+"""Triage components an ablation can turn off (ADR 9): the safety rules, the retrieval
+threshold and the grounding check."""
+
 
 @dataclass(frozen=True)
 class Settings:
@@ -39,6 +43,18 @@ class Settings:
     """The safety rules: tickets that always escalate, whatever a model says."""
     cache_dir: Path = Path("cache")
     trace_dir: Path = Path("traces")
+    disabled: frozenset[str] = frozenset()
+    """Components turned off for an ablation (ADR 9), from :data:`COMPONENTS`. Empty in
+    production. ``CASEWISE_DISABLED`` takes a comma-separated list."""
+
+    def __post_init__(self) -> None:
+        unknown = sorted(set(self.disabled) - set(COMPONENTS))
+        if unknown:
+            raise ValueError(
+                f"Unknown component(s) to disable: {', '.join(unknown)}. "
+                f"Choose from: {', '.join(COMPONENTS)}"
+            )
+        object.__setattr__(self, "disabled", frozenset(self.disabled))
 
     @classmethod
     def from_env(cls, env: dict[str, str] | None = None) -> Settings:
@@ -46,6 +62,10 @@ class Settings:
         overrides = {}
         for field in fields(cls):
             raw = env.get(f"CASEWISE_{field.name.upper()}")
-            if raw is not None:
+            if raw is None:
+                continue
+            if isinstance(field.default, frozenset):
+                overrides[field.name] = frozenset(p.strip() for p in raw.split(",") if p.strip())
+            else:
                 overrides[field.name] = type(field.default)(raw)
         return cls(**overrides)

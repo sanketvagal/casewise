@@ -4,6 +4,7 @@ import pytest
 
 import replies as say
 from casewise import CachedGateway, CacheMiss, ScriptedGateway, Settings, Ticket, triage
+from casewise.gateway import ChatResult
 from paths import FIXTURE_KB
 
 TOPIC_VECTORS = {"password": [1.0, 0.0, 0.0], "appointment": [0.0, 1.0, 0.0]}
@@ -63,3 +64,51 @@ def test_cache_is_keyed_by_model(settings):
 
     with pytest.raises(CacheMiss):
         triage(TICKET, gateway=CachedGateway(settings.cache_dir), settings=other_model)
+
+
+class Timed:
+    """A provider whose answers carry a latency, counting the calls it gets."""
+
+    def __init__(self, text="answer", latency_ms=120.0):
+        self.text, self.latency_ms, self.calls = text, latency_ms, 0
+
+    def chat(self, model, messages):
+        self.calls += 1
+        return ChatResult(text=self.text, input_tokens=3, output_tokens=1,
+                          latency_ms=self.latency_ms)  # fmt: skip
+
+    def embed(self, model, texts):
+        raise AssertionError("not used")
+
+
+MESSAGES = [{"role": "user", "content": "hi"}]
+
+
+def test_a_recorded_latency_replays_with_its_answer(tmp_path):
+    CachedGateway(tmp_path, provider=Timed()).chat("m", MESSAGES)
+
+    replayed = CachedGateway(tmp_path).chat("m", MESSAGES)
+
+    assert replayed.latency_ms == 120.0
+
+
+def test_an_entry_without_latency_replays_with_none(tmp_path):
+    CachedGateway(tmp_path, provider=Timed(latency_ms=None)).chat("m", MESSAGES)
+
+    assert CachedGateway(tmp_path).chat("m", MESSAGES).latency_ms is None
+
+
+def test_backfill_times_an_old_entry_once_and_keeps_its_text_and_tokens(tmp_path):
+    CachedGateway(tmp_path, provider=Timed(text="original", latency_ms=None)).chat("m", MESSAGES)
+    retimed = Timed(text="a different answer", latency_ms=80.0)
+    backfill = CachedGateway(tmp_path, provider=retimed, backfill_latency=True)
+
+    first = backfill.chat("m", MESSAGES)
+    second = backfill.chat("m", MESSAGES)
+
+    assert first.text == "original"
+    assert first.input_tokens == 3
+    assert first.latency_ms == 80.0
+    assert second == first
+    assert retimed.calls == 1
+    assert CachedGateway(tmp_path).chat("m", MESSAGES).latency_ms == 80.0

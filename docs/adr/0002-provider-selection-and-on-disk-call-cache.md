@@ -28,7 +28,7 @@ Chat calls run at temperature 0. Sampling settings are fixed in code, not part o
 
 ## Consequences
 
-- A committed cache directory reproduces a run exactly, including token counts, so traces look the same under replay. Latency in a replayed trace is the replay's own, not the original call's.
+- A committed cache directory reproduces a run exactly, including token counts, so traces look the same under replay. Latency in a replayed trace is the replay's own, not the original call's. Since issue 08, each new entry also stores the provider's `latency_ms` for the call (outside the key), so the model comparison can report recorded latency under replay (ADR 9).
 - Any change to a prompt or model name is a cache miss. That is the intended behavior (a changed prompt is a new experiment) but it means prompt edits need a recording run with an API key before CI can replay them.
 - One file per call is easy to diff and inspect, and merges cleanly, at the cost of many small files. If the full evaluation makes this unwieldy, the storage can change behind `CachedGateway` without touching callers.
 - Because sampling settings are not in the key, changing them in code requires clearing the cache by hand. If they ever become configurable they must join the key.

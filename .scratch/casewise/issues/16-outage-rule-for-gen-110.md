@@ -21,3 +21,4 @@
 - [ ] Re-run `casewise eval` on weeks 3–4, appending a new history line; report the change in deflection, accuracy, unsafe and escalation recall against the issue 06 baseline
 - [ ] Check how many weeks 1–2 routine tickets the new rule escalates (ADR 6: rules already escalate 99 of 320 routine tickets)
 - [ ] Cache committed, so the new numbers replay with no API key
+- [ ] Re-run `casewise ablations` and `casewise compare` (issue 08 recorded them on the issue 06 baseline) and update ADR 9 if a conclusion changes

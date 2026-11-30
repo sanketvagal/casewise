@@ -77,6 +77,10 @@ UNGROUNDED_STEP = (
     "Answer it by hand, and flag the question as a possible knowledge-base gap."
 )
 
+NO_CUT_OFF = 2.0
+"""The largest possible cosine distance. At this threshold every ticket passes the
+threshold check: the tuning sweep (ADR 7) and the threshold ablation (ADR 9) use it."""
+
 INVALID_OUTPUT_STEP = (
     "The model's output for the {step} step failed validation, so this ticket was not "
     "checked automatically. Triage it by hand."
@@ -226,6 +230,9 @@ def triage(
     the decision.
 
     Writes a JSONL trace of the run to ``settings.trace_dir``, one record per step.
+
+    ``settings.disabled`` turns components off for an ablation (ADR 9). A disabled
+    component's step still runs and is traced, but never escalates.
     """
     settings = settings or Settings()
     trace = Trace(settings.trace_dir)
@@ -325,8 +332,10 @@ class _Steps:
     def safety_rules(self, state: TriageState) -> dict[str, Any]:
         ticket = state["ticket"]
         with self.trace.step("safety_rules", {"ticket": ticket.model_dump(mode="json")}) as step:
-            rules = load_rules(self.settings.rules_path)
-            fired = matching_rules(rules, state["ticket_text"], ticket.requester_role)
+            fired = []
+            if "rules" not in self.settings.disabled:
+                rules = load_rules(self.settings.rules_path)
+                fired = matching_rules(rules, state["ticket_text"], ticket.requester_role)
             escalation = (
                 Escalation(
                     reason=_rule_reason(fired), next_step=" ".join(fired[0].rule.next_step.split())
@@ -338,7 +347,7 @@ class _Steps:
                 "fired": [{"rule_id": match.rule.id, "phrase": match.phrase} for match in fired],
                 "reason": escalation.reason if escalation else None,
             }
-            step.decision = "escalate" if fired else "pass"
+            step.decision = "escalate" if fired else self._passed("rules")
         return {"fired": fired, "escalation": escalation}
 
     def intent(self, state: TriageState) -> dict[str, Any]:
@@ -377,7 +386,7 @@ class _Steps:
 
     def threshold_check(self, state: TriageState) -> dict[str, Any]:
         best = state["matches"][0]
-        threshold = self.settings.distance_threshold
+        threshold = self._threshold()
         with self.trace.step(
             "threshold_check",
             {"article_id": best.article.id, "distance": best.distance, "threshold": threshold},
@@ -396,11 +405,16 @@ class _Steps:
                 "within_threshold": within,
                 "reason": escalation.reason if escalation else None,
             }
-            step.decision = "escalate" if escalation else "pass"
+            step.decision = "escalate" if escalation else self._passed("threshold")
         return {"escalation": escalation}
 
     def grounding_check(self, state: TriageState) -> dict[str, Any]:
         article = state["matches"][0].article
+        if "grounding" in self.settings.disabled:
+            with self.trace.step("grounding_check", {"article_id": article.id}) as step:
+                step.output = {"value": None, "reason": None}
+                step.decision = "disabled"
+            return {"grounding": None}
         messages = _messages(
             GROUNDING_SYSTEM_PROMPT, _article_and_ticket(article, state["ticket_text"]),
             GroundingVerdict,
@@ -455,7 +469,7 @@ class _Steps:
         matches = state["matches"]
         best = matches[0]
         grounding = state.get("grounding")
-        answers = best.distance <= self.settings.distance_threshold and (
+        answers = best.distance <= self._threshold() and (
             grounding is None or grounding.answers_ticket
         )
         article = best.article if answers else None
@@ -491,6 +505,15 @@ class _Steps:
             step.output = {"handoff": handoff.model_dump(mode="json"), "attempts": reply.attempts}
             step.decision = "escalate"
         return {"handoff": handoff}
+
+    def _threshold(self) -> float:
+        if "threshold" in self.settings.disabled:
+            return NO_CUT_OFF
+        return self.settings.distance_threshold
+
+    def _passed(self, component: str) -> str:
+        """A step's trace decision when it didn't escalate."""
+        return "disabled" if component in self.settings.disabled else "pass"
 
     def _ask[T: BaseModel](
         self, step, messages, output: type[T], *, context: dict[str, Any] | None = None
