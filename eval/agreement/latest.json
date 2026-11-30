@@ -1,0 +1,1076 @@
+{
+  "primary_judge_model": "gemini-3.5-flash-lite",
+  "second_judge_model": "qwen/qwen3.8-27b",
+  "runs": [
+    "eval/tuning/weeks-1-2.json",
+    "eval/results/latest.json"
+  ],
+  "population": 124,
+  "sample_size": 124,
+  "seed": 0,
+  "agreement": 0.9435483870967742,
+  "kappa": 0.33435582822085863,
+  "table": {
+    "correct": {
+      "correct": 115,
+      "incorrect": 3
+    },
+    "incorrect": {
+      "correct": 4,
+      "incorrect": 2
+    }
+  },
+  "disagreements": [
+    {
+      "id": "gen-049",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately addresses the troubleshooting steps outlined in the article for search issues and custom pharmacy entry problems without adding unsupported facts or promises.",
+      "second": "incorrect",
+      "second_reason": "The auto-reply omits the critical permission requirement that only staff with Medical Assistant or Provider roles can modify pharmacy favorites, which is a necessary condition for the user to successfully add a custom entry as requested in the ticket."
+    },
+    {
+      "id": "gen-053",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "incorrect",
+      "primary_reason": "The auto-reply contradicts the article by stating backups are kept for 90 days right after allowing the user to select a 1-Year Extended retention tier.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the configuration steps, requirements, and limits described in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-055",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "incorrect",
+      "primary_reason": "The auto-reply adds unverified steps and facts regarding checking appointment status and SMS template length that are not mentioned in the article's troubleshooting section for this specific issue.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps and conditions outlined in the article, such as checking opt-in status, message logs, appointment status, and character limits, without adding unsupported information."
+    },
+    {
+      "id": "gen-081",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "incorrect",
+      "primary_reason": "The auto-reply introduces an unsupported claim that providers must have active rooms to appear to patients, which contradicts the article's troubleshooting section stating rooms affect appearance only if they are not verified as active.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps in the article for restricting bookings to specific providers and visit types, and correctly notes the condition that providers must have active schedules and rooms to appear, without adding unsupported facts."
+    },
+    {
+      "id": "gen-085",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "incorrect",
+      "primary_reason": "The article does not state that role restrictions cause the save button to stay grayed out for custom pharmacies.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately addresses the user's issues (search failure and disabled save button) using only the troubleshooting steps and role restrictions provided in the article, without adding unsupported information."
+    },
+    {
+      "id": "gen-103",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps in the article for configuring online visit types and provider availability without introducing unsupported facts.",
+      "second": "incorrect",
+      "second_reason": "The auto-reply incorrectly claims that clearing the 'Available Online' checkbox prevents patients from booking 'procedure rooms,' whereas the article states that this setting controls whether a visit type is available online, not specific room assignments."
+    },
+    {
+      "id": "gen-246",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the troubleshooting steps provided in the knowledge-base article without adding unsupported facts or promises.",
+      "second": "incorrect",
+      "second_reason": "The auto-reply incorrectly attributes the visibility issue to the user's role permissions, whereas the article specifies that the `Manage Appointment Types` permission is for administrators managing the types, not for patients viewing them on the booking screen."
+    }
+  ],
+  "second_unjudged": [],
+  "items": [
+    {
+      "id": "gen-001",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately answers both questions using only the steps and facts provided in the knowledge base article without adding any unsupported information.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately answers both parts of the ticket (updating the card and reviewing invoices) using steps that are fully supported by the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-002",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately provides the steps to update the credit card and view invoices as outlined in the knowledge-base article without introducing any unsupported claims.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately provides the steps to update the credit card and view invoices as described in the article, correctly identifies the required role, and does not include any unsupported information."
+    },
+    {
+      "id": "gen-003",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps and permissions to update a patient's preferred pharmacy and add a custom entry as described in the knowledge-base article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and role restrictions described in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-004",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting instructions provided in the knowledge base article without adding unsupported facts or steps.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting advice provided in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-007",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately answers the ticket using only supported steps and troubleshooting guidance from the knowledge-base article without adding any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting guidance provided in the article to address the ticket's request for configuration and visibility assistance."
+    },
+    {
+      "id": "gen-008",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the troubleshooting steps provided in the knowledge base article for card declines and gateway errors.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps provided in the article for handling card declines and gateway errors without adding unsupported information."
+    },
+    {
+      "id": "gen-009",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately covers the steps, restrictions, and troubleshooting provided in the article without adding any unsupported claims or steps.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting information provided in the article without adding unsupported details."
+    },
+    {
+      "id": "gen-011",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately provides the troubleshooting steps from the knowledge base article for when a custom appointment type does not appear on the booking screen.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps provided in the article for the specific issue of a new type not appearing on the booking screen, without adding unsupported information."
+    },
+    {
+      "id": "gen-015",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately provides the steps to post an ERA and reverse/reapply misapplied payments directly from the knowledge-base article without adding any unsupported steps or facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately summarizes the steps for posting an ERA and reversing misapplied payments exactly as described in the knowledge base article, without adding unsupported information."
+    },
+    {
+      "id": "gen-018",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately summarizes the steps and requirements for configuring critical lab alerts as outlined in the knowledge-base article without introducing any unsupported facts or steps.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately summarizes the steps and necessary permissions/troubleshooting checks from the article without adding unsupported information."
+    },
+    {
+      "id": "gen-020",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the configuration steps and limits provided in the article without adding any unsupported steps or facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the configuration steps and the 168-hour limit specified in the article, directly answering the user's request without adding unsupported information."
+    },
+    {
+      "id": "gen-022",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately and completely answers the ticket using only supported steps and facts from the knowledge-base article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately answers the ticket's request by providing the correct navigation steps, role requirements, test limits, and permission settings exactly as described in the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-023",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the steps and troubleshooting advice from the knowledge base without introducing unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and troubleshooting advice provided in the article for configuring roles and permissions, directly addressing the user's request to audit and update billing staff access without adding unsupported information."
+    },
+    {
+      "id": "gen-025",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The reply correctly uses instructions from the article to limit available visit types and accurately reflects the article's troubleshooting steps for provider and room availability without adding unsupported claims.",
+      "second": "correct",
+      "second_reason": "The auto-reply correctly identifies the steps to restrict online booking by unchecking the 'Available Online' box for specific visit types, which aligns with the article's instructions, and accurately references the provider and room settings without adding unsupported facts."
+    },
+    {
+      "id": "gen-026",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps and conditions for routing abnormal results to a covering physician as outlined in the knowledge-base article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately describes the delegation steps and the locking condition exactly as stated in the knowledge base article, without adding unsupported information."
+    },
+    {
+      "id": "gen-028",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately answers how to modify both the schedule and the content template for appointment reminders using only information from the article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately directs the user to the correct settings path and steps to modify both the dispatch window (supported range 24-72 hours) and the SMS content template, fully aligning with the knowledge base article."
+    },
+    {
+      "id": "gen-030",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the article's troubleshooting and posting steps without adding any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps and limits provided in the article for correcting misapplied payments, without adding unsupported information."
+    },
+    {
+      "id": "gen-031",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately and concisely answers the user's question using only steps and troubleshooting information directly supported by the knowledge-base article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately describes the delegation steps and troubleshooting for missing providers as outlined in the article, directly answering the user's question without adding unsupported information."
+    },
+    {
+      "id": "gen-032",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, role restrictions, and troubleshooting tips provided in the knowledge base article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps, role restrictions, and troubleshooting advice provided in the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-033",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately summarizes the steps for resolving validation issues and troubleshooting persistent errors based directly on the provided knowledge-base article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately summarizes the steps and troubleshooting advice provided in the article without adding unsupported information or contradicting the source."
+    },
+    {
+      "id": "gen-034",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the troubleshooting and posting steps provided in the knowledge-base article without adding unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps and limits provided in the article, correctly addressing the user's request to reverse and reapply misapplied payments without adding unsupported information."
+    },
+    {
+      "id": "gen-035",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps in the knowledge base article for restricting online visit types and provider availability without adding any unsupported steps or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps in the article for restricting visit types and provider availability, and the additional note about active schedules and published templates is supported by the article's eligibility criteria and troubleshooting section."
+    },
+    {
+      "id": "gen-038",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, facts, and troubleshooting guidelines provided in the knowledge-base article without adding unsupported information.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and troubleshooting advice provided in the article for resolving validation errors and submitting claims, without adding unsupported information."
+    },
+    {
+      "id": "gen-040",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately walks through the steps from the article to restrict and configure online booking providers without introducing unsupported claims.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and conditions in the article for restricting online bookings to specific providers and visit types without adding unsupported information."
+    },
+    {
+      "id": "gen-041",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply directly addresses the ticket using only supported steps and troubleshooting information from the article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and conditions in the article, correctly addressing the user's need to limit bookings to specific providers and visit types without adding unsupported information."
+    },
+    {
+      "id": "gen-042",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately provides the exact steps and role requirement from the knowledge base to locate the billing portal and update the payment method.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately provides the steps to update the payment method as requested in the ticket, aligns with the knowledge base article, and does not include unsupported information."
+    },
+    {
+      "id": "gen-045",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately addresses the troubleshooting steps and conditions for automated reminders found in the knowledge-base article without adding any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps and conditions outlined in the article, such as checking opt-ins, reviewing the message log, verifying phone numbers for carrier blocking, and noting appointment status limits, without adding unsupported information."
+    },
+    {
+      "id": "gen-049",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately addresses the troubleshooting steps outlined in the article for search issues and custom pharmacy entry problems without adding unsupported facts or promises.",
+      "second": "incorrect",
+      "second_reason": "The auto-reply omits the critical permission requirement that only staff with Medical Assistant or Provider roles can modify pharmacy favorites, which is a necessary condition for the user to successfully add a custom entry as requested in the ticket."
+    },
+    {
+      "id": "gen-053",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "incorrect",
+      "primary_reason": "The auto-reply contradicts the article by stating backups are kept for 90 days right after allowing the user to select a 1-Year Extended retention tier.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the configuration steps, requirements, and limits described in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-055",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "incorrect",
+      "primary_reason": "The auto-reply adds unverified steps and facts regarding checking appointment status and SMS template length that are not mentioned in the article's troubleshooting section for this specific issue.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps and conditions outlined in the article, such as checking opt-in status, message logs, appointment status, and character limits, without adding unsupported information."
+    },
+    {
+      "id": "gen-057",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately directs the user to the correct screen and steps for posting electronic remittance advices as outlined in the article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately provides the specific navigation path and steps for posting ERAs as described in the article, directly answering the user's request without adding unsupported information."
+    },
+    {
+      "id": "gen-059",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply directly addresses how to restrict online booking to specific visit types by following the exact steps and conditions outlined in the knowledge base article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the article's instructions for configuring online booking eligibility by visit type and provider, correctly notes the restriction on urgent visit types, and does not introduce unsupported steps or facts."
+    },
+    {
+      "id": "gen-061",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "incorrect",
+      "primary_reason": "The auto-reply invents a \"Financial\" permission category that is not mentioned in the source article.",
+      "second": "incorrect",
+      "second_reason": "The auto-reply instructs the user to disable 'Financial' categories, but the article only lists 'Billing', 'Patient Charts', and 'System Settings' as permission categories, and does not mention 'Financial' or 'scheduling' as specific toggleable options."
+    },
+    {
+      "id": "gen-066",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately provides the steps to publish intake forms and includes conditions from the article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately summarizes the steps to create and publish forms as described in the article, including the necessary validation and account conditions, without adding unsupported information."
+    },
+    {
+      "id": "gen-073",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply directly addresses the user's issue with a grayed-out Sign Off button and accurately reflects the troubleshooting and annotation rules from the article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply correctly identifies the cause of the grayed-out button (missing mandatory annotations) and the solution (filling them in) based on the troubleshooting section of the article, without adding unsupported steps or facts."
+    },
+    {
+      "id": "gen-074",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately provides the exact navigation steps and configuration details from the article to set the automatic release delay.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the configuration steps provided in the article and directly answers the user's question about where to change the automatic release delay without adding unsupported information."
+    },
+    {
+      "id": "gen-076",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately points to the exact navigation path specified in the knowledge-base article to find the critical lab alert settings.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately identifies the correct navigation path (Clinical > Lab Settings > Critical Alerts) as specified in the article to answer the user's question about where to find the settings."
+    },
+    {
+      "id": "gen-077",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the troubleshooting steps provided in the knowledge base article without adding unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps provided in the article for handling card declines and gateway errors, without adding unsupported information."
+    },
+    {
+      "id": "gen-081",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "incorrect",
+      "primary_reason": "The auto-reply introduces an unsupported claim that providers must have active rooms to appear to patients, which contradicts the article's troubleshooting section stating rooms affect appearance only if they are not verified as active.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps in the article for restricting bookings to specific providers and visit types, and correctly notes the condition that providers must have active schedules and rooms to appear, without adding unsupported facts."
+    },
+    {
+      "id": "gen-083",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the troubleshooting and posting steps provided in the knowledge-base article without adding unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps and limits provided in the article for correcting misapplied payments without adding unsupported information."
+    },
+    {
+      "id": "gen-085",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "incorrect",
+      "primary_reason": "The article does not state that role restrictions cause the save button to stay grayed out for custom pharmacies.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately addresses the user's issues (search failure and disabled save button) using only the troubleshooting steps and role restrictions provided in the article, without adding unsupported information."
+    },
+    {
+      "id": "gen-093",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately addresses the troubleshooting steps for card declines and gateway errors as outlined in the article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps provided in the article for card declines and gateway errors, including the specific navigation paths and fallback actions, without adding unsupported information."
+    },
+    {
+      "id": "gen-096",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the troubleshooting steps provided in the article for correcting misapplied payments.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps and reapplication process described in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-098",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately provides the steps to delegate lab results to a covering physician and includes troubleshooting steps from the article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the delegation steps and troubleshooting advice from the article, correctly addressing the user's issue with routing results and ensuring the sign-off process is not blocked."
+    },
+    {
+      "id": "gen-100",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting instructions provided in the article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and conditions from the article, correctly answers the ticket's request to update hours and blocks, and adds no unsupported facts or promises."
+    },
+    {
+      "id": "gen-102",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the troubleshooting and payment posting steps provided in the knowledge-base article without adding any unsupported claims.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps provided in the article for reversing and reapplying misapplied payments without adding unsupported information."
+    },
+    {
+      "id": "gen-103",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps in the article for configuring online visit types and provider availability without introducing unsupported facts.",
+      "second": "incorrect",
+      "second_reason": "The auto-reply incorrectly claims that clearing the 'Available Online' checkbox prevents patients from booking 'procedure rooms,' whereas the article states that this setting controls whether a visit type is available online, not specific room assignments."
+    },
+    {
+      "id": "gen-106",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately and completely answers the ticket using only supported steps and facts from the knowledge-base article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately answers the ticket's question about configuring release timers by providing the correct navigation steps, defining the Hold Period, and including the specific limits and troubleshooting steps found in the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-108",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting tips from the knowledge-base article without adding any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately summarizes the steps and conditions from the article, including the delegation process and critical result requirements, without adding unsupported information."
+    },
+    {
+      "id": "gen-109",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately summarizes the steps, limits, and troubleshooting tips from the knowledge-base article without adding any unsupported facts or steps.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately summarizes the steps, limits, and troubleshooting information provided in the article without adding unsupported facts or omitting critical details requested by the ticket."
+    },
+    {
+      "id": "gen-111",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps for routing a lab result to a covering physician and includes details supported directly by the article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately describes the delegation steps and the locking condition for the original physician as stated in the article, without adding unsupported information."
+    },
+    {
+      "id": "gen-114",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the troubleshooting steps and requirements outlined in the knowledge base article without adding unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps in the article (checking for duplicate IDs, unassigned dropdowns, and validation) and correctly advises clearing the browser cache if issues persist, without adding unsupported steps or facts."
+    },
+    {
+      "id": "gen-116",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately directs the user to the Validation Queue tab mentioned in the article to check for validation errors after generating claims.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately describes the validation process using the specific steps and error types (missing modifiers, invalid subscriber IDs, unmapped diagnosis codes) found in the article, directly answering the user's question about checking for errors before batching without adding unsupported information."
+    },
+    {
+      "id": "gen-123",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps in the article for restricting online booking to specific visit types and providers without introducing any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps in the knowledge base for restricting online booking to specific providers and visit types, without adding unsupported facts or steps."
+    },
+    {
+      "id": "gen-126",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the setup steps and troubleshooting guidance for validation errors provided in the knowledge base article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately summarizes the setup steps and troubleshooting instructions provided in the article without adding unsupported facts or steps."
+    },
+    {
+      "id": "gen-135",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately and completely answers the ticket using only supported steps and facts from the knowledge-base article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately summarizes the steps, permissions, limits, and troubleshooting details from the article without adding unsupported information."
+    },
+    {
+      "id": "gen-137",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the configuration steps, limits, and troubleshooting guidelines from the article without adding unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the configuration steps, limits (168 hours), critical result behavior, and troubleshooting instructions provided in the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-141",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the configuration steps and limits outlined in the knowledge-base article to answer the customer's question without adding unsupported information.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately provides the configuration steps and limits (max 168 hours, critical flag bypass) found in the article, directly answering the user's request for setting up delayed release timers without adding unsupported information."
+    },
+    {
+      "id": "gen-144",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting instructions provided in the knowledge base article without adding any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps, permissions, and troubleshooting conditions outlined in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-145",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the manual delegation steps and limitations provided in the knowledge-base article without introducing unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately describes the manual delegation process outlined in the article and correctly clarifies that there is no automated delegation feature, directly answering the ticket's inquiry without adding unsupported information."
+    },
+    {
+      "id": "gen-146",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, permissions, and troubleshooting guidance provided in the knowledge base article for adding a custom pharmacy.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting advice provided in the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-147",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting instructions provided in the knowledge base article without adding any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps for adding a custom pharmacy, the required fields, the role restrictions, and the troubleshooting tip for visibility, all of which are supported by the article."
+    },
+    {
+      "id": "gen-148",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the delegation steps and conditions outlined in the article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately describes the delegation steps and the locking condition exactly as stated in the knowledge base article, without adding unsupported information."
+    },
+    {
+      "id": "gen-150",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately provides the steps from the knowledge-base article for routing an abnormal finding to a covering physician without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps for delegating abnormal results and the locking condition described in the article, without adding unsupported information."
+    },
+    {
+      "id": "gen-154",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the article's steps for searching the directory, adding a custom pharmacy, and troubleshooting without introducing any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and troubleshooting advice provided in the article for searching the directory, setting a preferred pharmacy, adding a custom entry, and resolving display issues, without adding unsupported information."
+    },
+    {
+      "id": "gen-155",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps and details for delegating abnormal lab results to a covering physician as outlined in the article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately describes the delegation steps and the locking condition for delegated results as stated in the article, directly answering the user's question without adding unsupported information."
+    },
+    {
+      "id": "gen-157",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps and troubleshooting guidance provided in the knowledge-base article without adding any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and troubleshooting advice provided in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-158",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting tips from the article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting advice provided in the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-159",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately provides the steps and troubleshooting information directly from the article without adding unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the configuration steps and troubleshooting advice provided in the article, correctly identifies the required Administrator role, and does not add unsupported facts or promises."
+    },
+    {
+      "id": "gen-161",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the article's steps for reviewing, correcting validation errors, submitting batches, and troubleshooting persistent errors without introducing outside information.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and troubleshooting advice provided in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-165",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the knowledge-base article without adding unsupported steps, facts, or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting advice provided in the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-166",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the steps and troubleshooting guidance provided in the article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and troubleshooting advice provided in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-169",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately addresses the user's issue with validation errors by providing troubleshooting steps directly supported by the knowledge-base article without adding unauthorized information.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps in the article, including checking the Mandatory toggle, duplicate IDs, dropdown options, clearing cache, and contacting support if errors persist, without adding unsupported information."
+    },
+    {
+      "id": "gen-171",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, role requirement, and troubleshooting instructions provided in the knowledge-base article without adding unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately summarizes the steps and conditions from the article, including the specific navigation path, the requirement for a System Administrator, the firewall check, and the final escalation steps, without adding unsupported information."
+    },
+    {
+      "id": "gen-172",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the steps and guidance provided in the knowledge-base article without adding any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps, permissions, and troubleshooting conditions outlined in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-178",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, roles, and instructions provided in the knowledge base article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and role restrictions described in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-190",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The reply directly answers the user's questions using only the steps and facts provided in the knowledge base article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps in the article for enabling the feature, restricting providers via Provider Availability, and limiting visit types by checking 'Available Online', without adding unsupported facts or steps."
+    },
+    {
+      "id": "gen-192",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps and rules from the article to enable online booking, configure visit types, and designate provider availability without adding unsupported claims.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps in the article to enable online booking, restrict it to specific visit types by checking 'Available Online', and limit it to specific providers via Provider Availability, without adding unsupported facts or steps."
+    },
+    {
+      "id": "gen-196",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps and troubleshooting advice provided in the article for delegating abnormal labs to a covering physician.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately describes the delegation steps and troubleshooting for missing providers as detailed in the article, directly answering the user's question without adding unsupported information."
+    },
+    {
+      "id": "gen-199",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the validation correction steps, troubleshooting guidance, and limits outlined in the knowledge base article without adding any unsupported information.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting advice provided in the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-200",
+      "run": "eval/tuning/weeks-1-2.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the troubleshooting steps from the knowledge-base article for reversing and reapplying misapplied payments without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps and limits provided in the article for correcting misapplied payments without adding unsupported information."
+    },
+    {
+      "id": "gen-202",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the article's steps for configuring online booking visit types and provider availability without introducing unsupported claims.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and constraints in the article, correctly advising to enable booking, mark only routine physicals as available online, and manage provider availability to exclude specific staff, without adding unsupported facts or steps."
+    },
+    {
+      "id": "gen-203",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the troubleshooting steps and conditions outlined in the knowledge-base article without adding any unsupported steps or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting conditions provided in the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-204",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps and rules for restricting online bookings to specific providers and visit types as outlined in the knowledge base article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the article's instructions for configuring visit types and provider availability to restrict online booking, and correctly notes that unchecking 'Available Online' for procedures prevents them from appearing, which aligns with the article's logic that only marked types appear."
+    },
+    {
+      "id": "gen-209",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately addresses the user's issue with scheduling conflicts based strictly on the troubleshooting steps provided in the knowledge-base article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps provided in the article for handling scheduling conflicts and series generation failures without adding unsupported information."
+    },
+    {
+      "id": "gen-212",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the troubleshooting steps and conditions outlined in the article without adding any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps and conditions outlined in the article, such as checking opt-ins, reviewing the message log for carrier blocking, and verifying appointment statuses, without adding unsupported information."
+    },
+    {
+      "id": "gen-238",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps from the article for resolving validation errors and checking payer rules without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and troubleshooting advice provided in the article for resolving validation errors and submitting claims, without adding unsupported information."
+    },
+    {
+      "id": "gen-241",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the troubleshooting and posting steps provided in the article without adding any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps provided in the article for reversing and reapplying misapplied payments without adding unsupported information."
+    },
+    {
+      "id": "gen-246",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the troubleshooting steps provided in the knowledge-base article without adding unsupported facts or promises.",
+      "second": "incorrect",
+      "second_reason": "The auto-reply incorrectly attributes the visibility issue to the user's role permissions, whereas the article specifies that the `Manage Appointment Types` permission is for administrators managing the types, not for patients viewing them on the booking screen."
+    },
+    {
+      "id": "gen-261",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately addresses both the troubleshooting steps for missing reminders and the instructions for updating template wording and timing as outlined in the article, without adding any unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately addresses both the troubleshooting and customization requests using only the steps and facts provided in the knowledge base article."
+    },
+    {
+      "id": "gen-265",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, troubleshooting guidance, and limitations provided in the knowledge-base article without introducing any unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting advice provided in the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-266",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The reply directly addresses the user's issue using information and troubleshooting steps found in the knowledge base article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply correctly identifies that changes do not apply retroactively to existing claims, directs the user to the specific troubleshooting step of verifying the location link in Billing > Claim Defaults, and suggests clearing the browser cache, all of which are supported by the article."
+    },
+    {
+      "id": "gen-269",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately addresses the validation error described in the ticket by providing the troubleshooting and correction steps outlined in the article without adding any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps and limits provided in the article for handling validation errors and transmission issues, without adding unsupported information."
+    },
+    {
+      "id": "gen-271",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, troubleshooting tips, and information provided in the knowledge-base article without adding any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and troubleshooting advice provided in the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-273",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the troubleshooting and limits described in the article for resolving conflicts and checking appointment type settings.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps and limits provided in the article, directly addressing the user's issue with conflict errors and series generation failures without adding unsupported information."
+    },
+    {
+      "id": "gen-275",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The reply directly answers the user's questions using only steps, facts, and rules supported by the knowledge-base article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and conditions in the article for restricting visit types and provider availability, without adding unsupported information."
+    },
+    {
+      "id": "gen-277",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, facts, and limitations provided in the knowledge base article without adding any unsupported information.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and role restrictions described in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-280",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the troubleshooting and configuration steps provided in the knowledge-base article without adding unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps and configuration limits (24-72 hours) provided in the article without adding unsupported facts or promises."
+    },
+    {
+      "id": "gen-288",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the troubleshooting steps, limits, and escalation procedures outlined in the knowledge-base article without adding any unsupported claims.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately summarizes the troubleshooting steps, permissions, and escalation criteria provided in the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-293",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The reply accurately reflects the configuration steps, limits, and troubleshooting steps outlined in the article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the configuration steps and troubleshooting advice provided in the article, correctly answering the ticket's request for administrative path instructions without adding unsupported facts."
+    },
+    {
+      "id": "gen-294",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the troubleshooting and payment posting instructions provided in the knowledge base article without adding any unsupported steps or claims.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting and posting steps provided in the article for correcting misapplied payments and finalizing the ledger."
+    },
+    {
+      "id": "gen-298",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, permissions, and troubleshooting information provided in the knowledge base article without adding any unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and conditions provided in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-302",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the troubleshooting steps provided in the knowledge-base article without adding any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps, permissions, and troubleshooting conditions outlined in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-308",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, troubleshooting tips, and facts provided in the knowledge-base article without adding any unsupported information.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and troubleshooting advice from the article without adding unsupported information."
+    },
+    {
+      "id": "gen-309",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately provides the steps from the article for restricting online bookings to specific providers and designated visit types, and includes the troubleshooting step for providers not appearing.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps in the article for restricting bookings to specific providers and visit types, and the additional note about published schedules and active rooms is supported by the article's troubleshooting section."
+    },
+    {
+      "id": "gen-313",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the article's instructions for adding a custom pharmacy and correctly includes the stated role limitations and database restrictions without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately describes the steps to add a custom pharmacy as outlined in the article, including the navigation path, required fields, and relevant limitations regarding roles and database scope, without adding unsupported information."
+    },
+    {
+      "id": "gen-318",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps and requirements outlined in the knowledge base article without adding unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and conditions from the knowledge base article to enable online booking and restrict it to specific visit types and providers, without adding unsupported information."
+    },
+    {
+      "id": "gen-322",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the troubleshooting steps provided in the knowledge base article for clearinghouse connection errors.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps provided in the article for clearinghouse errors, including testing the connection, checking the Member ID, and contacting support with the error code, without adding unsupported information."
+    },
+    {
+      "id": "gen-329",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately explains how to configure result release rules and troubleshoot visibility issues using only facts directly supported by the knowledge-base article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the configuration steps, limits, and troubleshooting instructions provided in the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-333",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately and completely answers the ticket using only instructions and facts directly supported by the knowledge-base article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and troubleshooting advice provided in the article for searching the directory, setting a preferred pharmacy, adding a custom entry, and refreshing the browser if necessary, without adding unsupported information."
+    },
+    {
+      "id": "gen-339",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately explains how to configure visit types for online booking based on the knowledge base article without adding unsupported steps or facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately answers the ticket's question about limiting visible visit types by citing the correct navigation path and configuration step found in the article, without adding unsupported information."
+    },
+    {
+      "id": "gen-344",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting steps from the knowledge base article without adding any unsupported claims.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and constraints in the article, correctly addressing the ticket's request to restrict visit types and providers without adding unsupported information."
+    },
+    {
+      "id": "gen-352",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately and completely answers the ticket by providing steps directly from the knowledge base article to clear out validation errors and submit claims.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and troubleshooting advice provided in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-354",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately answers both questions from the ticket using only supported details from the article regarding where to adjust reminder timing and where to review delivery logs.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately answers the ticket's questions about adjusting timing and reviewing logs by citing the correct navigation paths and steps found in the article, without adding unsupported information."
+    },
+    {
+      "id": "gen-358",
+      "run": "eval/results/latest.json",
+      "primary": "incorrect",
+      "primary_reason": "The auto-reply invents an unsupported instruction by telling the user to select the custom pharmacy from the results and click 'Set as Preferred' after saving, which the article does not state.",
+      "second": "incorrect",
+      "second_reason": "The auto-reply incorrectly instructs the user to select the custom pharmacy from the results and click 'Set as Preferred' after saving, a step not supported by the article which only describes saving the custom entry and does not link it to the 'Set as Preferred' action used for directory searches."
+    },
+    {
+      "id": "gen-366",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately covers the necessary troubleshooting and configuration steps supported by the article without introducing any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps and conditions outlined in the article, such as checking opt-ins, verifying the message log, and noting appointment status limits, without adding unsupported information."
+    },
+    {
+      "id": "gen-368",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The reply directly addresses the troubleshooting steps for failed SMS reminders found in the article without adding any unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the troubleshooting steps and conditions outlined in the article, including checking opt-ins, reviewing the message log, verifying phone number support, and checking appointment status, without adding unsupported information."
+    },
+    {
+      "id": "gen-379",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately walks the user through the configuration steps and details found in the knowledge base article without introducing unsupported facts.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately answers the user's request for the location and steps to configure release timers, aligns perfectly with the configuration steps and limits provided in the article, and does not include any unsupported information."
+    },
+    {
+      "id": "gen-380",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately follows the steps and troubleshooting guidance outlined in the knowledge-base article without adding any unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and troubleshooting advice provided in the knowledge base article without adding unsupported information."
+    },
+    {
+      "id": "gen-381",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately answers the user's questions about finding the settings, changing the wording and schedule, and troubleshooting delivery using only facts from the provided article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately answers the ticket's questions about changing wording/schedule and troubleshooting delivery by citing the correct navigation paths, configuration limits, and troubleshooting steps found in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-382",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the troubleshooting steps, limits, and escalation instructions provided in the knowledge-base article without adding unsupported facts or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps, permissions, and troubleshooting conditions outlined in the article without adding unsupported information."
+    },
+    {
+      "id": "gen-383",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately explains how to add a custom pharmacy based on the article's instructions and includes the correct role restrictions without adding unsupported steps or promises.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and role restrictions described in the article for adding a custom pharmacy and setting it as preferred, without adding unsupported information."
+    },
+    {
+      "id": "gen-385",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately reflects the steps, restrictions, and troubleshooting instructions provided in the knowledge-base article for adding a custom pharmacy entry.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately answers the ticket's question about adding a custom pharmacy by providing the correct navigation path, required fields, and role restrictions, all of which are supported by the knowledge base article without adding unsupported steps or facts."
+    },
+    {
+      "id": "gen-387",
+      "run": "eval/results/latest.json",
+      "primary": "correct",
+      "primary_reason": "The auto-reply accurately explains how to restrict online booking to specific visit types and providers using only steps and information supported by the knowledge-base article.",
+      "second": "correct",
+      "second_reason": "The auto-reply accurately reflects the steps and conditions in the article for restricting online booking to specific visit types and providers, without adding unsupported information."
+    }
+  ]
+}

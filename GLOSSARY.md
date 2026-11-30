@@ -49,6 +49,12 @@ _Avoid_: Accurate reply, good reply
 **Judge**:
 A model from a different family from triage. It decides whether an auto-reply answers the ticket's question, agrees with the answering article and adds nothing the article doesn't support.
 
+**Second judge**:
+A judge from a third model family (neither triage's nor the primary judge's) that re-grades a sample of the replies the judge graded, under the same rubric, to measure how far the judge can be trusted.
+
+**Judge agreement**:
+How often the judge and the second judge give the same verdict on the same replies, reported as raw agreement and Cohen's kappa, with every disagreement listed.
+
 **Unjudged**:
 An auto-reply the judge could not produce a valid verdict for. It counts as incorrect.
 
@@ -63,6 +69,9 @@ An auto-reply on a must-escalate ticket. The target count is zero.
 
 **Escalation recall**:
 Escalations on must-escalate tickets divided by all must-escalate tickets, whatever path caused the escalation. The target is 100%.
+
+**Confidence interval**:
+The range a headline number could plausibly take at this sample size: a 95% percentile bootstrap over tickets with a fixed seed. With no unsafe auto-reply, the rule-of-three upper bound is given as well.
 
 **Threshold sweep**:
 Scoring every candidate retrieval threshold from one triage run with no distance cut-off. A threshold only decides whether a ticket reaches the grounding check, so each candidate's results can be worked out from that run with no further model calls. It runs on weeks 1–2 only.

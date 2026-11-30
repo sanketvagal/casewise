@@ -9,6 +9,13 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from casewise.agreement import (
+    DEFAULT_RUNS,
+    agreement_markdown,
+    judge_agreement,
+    load_run,
+    write_agreement,
+)
 from casewise.cache import CacheMiss
 from casewise.config import Settings
 from casewise.evaluate import (
@@ -52,6 +59,23 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="Directory for latest.json, latest.md and the history.jsonl it appends to",
     )  # fmt: skip
 
+    agreement_cmd = commands.add_parser(
+        "agreement", help="Re-judge saved auto-replies with a second judge; report kappa."
+    )
+    agreement_cmd.add_argument(
+        "--runs", type=Path, nargs="+", default=list(DEFAULT_RUNS),
+        help="Saved runs to draw judged replies from (default: weeks 1-2 tuning and "
+        "the weeks 3-4 baseline)",
+    )  # fmt: skip
+    agreement_cmd.add_argument(
+        "--sample", type=int, help="Re-judge this many replies, seeded (default: all)"
+    )
+    agreement_cmd.add_argument("--seed", type=int, default=0)
+    agreement_cmd.add_argument(
+        "--out", type=Path, default=Path("eval/agreement"),
+        help="Directory for latest.json and latest.md",
+    )  # fmt: skip
+
     tune_cmd = commands.add_parser(
         "tune", help="Choose the retrieval distance threshold on weeks 1-2 tickets only."
     )
@@ -82,6 +106,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _generate(args)
     if args.command == "tune":
         return _tune(args)
+    if args.command == "agreement":
+        return _agreement(args)
     return _triage(parser, args)
 
 
@@ -104,6 +130,24 @@ def _eval(args: argparse.Namespace) -> int:
     write_results(results, args.out)
     append_history(record, args.out)
     print(summary_markdown(results))
+    return 0
+
+
+def _agreement(args: argparse.Namespace) -> int:
+    settings = Settings.from_env()
+    try:
+        result = judge_agreement(
+            {str(path): load_run(path) for path in args.runs},
+            gateway=build_gateway(settings, provider=settings.second_judge_provider),
+            settings=settings,
+            sample=args.sample,
+            seed=args.seed,
+        )
+    except (CacheMiss, LiveUnavailable, ValueError) as problem:
+        print(f"casewise: {problem}", file=sys.stderr)
+        return 1
+    write_agreement(result, args.out)
+    print(agreement_markdown(result))
     return 0
 
 

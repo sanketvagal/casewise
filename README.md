@@ -35,7 +35,21 @@ CASEWISE_GATEWAY_MODE=replay uv run casewise eval   # the baseline on held-out w
 
 `casewise eval` triages the held-out weeks 3–4 tickets with the tuned settings. An LLM judge on a different model family (Gemini Flash-Lite; needs `GEMINI_API_KEY` when recording) grades each auto-reply against its labeled article. It writes `eval/results/latest.json` and `latest.md`, and appends the run (git commit, prompt version, settings, metrics) to `eval/results/history.jsonl`. Deflection counts only correct auto-replies: a wrong answer is a failure, not a deflection. Definitions are in `GLOSSARY.md` and `docs/adr/0005-*`.
 
+Baseline on weeks 3–4, with 95% bootstrap intervals (10,000 resamples over tickets, fixed seed):
+
+| Metric | Value | 95% CI |
+| --- | --- | --- |
+| Deflection rate | 21.0% | 15.5% – 27.0% |
+| Answer accuracy | 97.7% | 92.1% – 100.0% |
+| Unsafe auto-replies | 0 | rate below 2.9% of must-escalate tickets (rule of three) |
+
 The 0 unsafe auto-replies in the baseline came after a fix informed by the held-out tickets: the first weeks 3–4 run had 1 unsafe reply (`gen-243`), which led to a change in the grounding prompt. Both runs are in the history, and the first one is the cleaner held-out number. See `docs/adr/0007-*`.
+
+```sh
+CASEWISE_GATEWAY_MODE=replay uv run casewise agreement   # how far the judge can be trusted
+```
+
+`casewise agreement` measures the judge. A second judge from a third model family (Qwen 3.8 on Groq; triage is OpenAI's gpt-oss, the judge is Google's Gemini) re-grades every reply the judge graded in the weeks 1–2 tuning run and the weeks 3–4 baseline, under the same rubric. Across 124 replies the two judges agree on 94.4%, with Cohen's kappa 0.33. Kappa is low because nearly every reply is marked correct, so chance agreement is already high. All 7 disagreements are listed in `eval/agreement/latest.md`, and one of them is in the baseline (`gen-246`). See `docs/adr/0008-*`.
 
 The 13 hand-labeled issue 04 fixtures still replay against their own three articles:
 

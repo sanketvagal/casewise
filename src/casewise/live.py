@@ -37,6 +37,23 @@ cache by hand. "medium" is Groq's documented default, pinned so a change of defa
 Groq's side cannot silently change recorded behavior."""
 
 
+GROQ_DEFAULT_OPTIONS: dict[str, Any] = {
+    "reasoning_effort": GROQ_REASONING_EFFORT,
+    # The answer is in message.content either way; this keeps the reasoning text out
+    # of the response. gpt-oss rejects reasoning_format, so it is unset.
+    "include_reasoning": False,
+}
+"""Request options for Groq models with no entry in ``GROQ_MODEL_OPTIONS``."""
+
+GROQ_MODEL_OPTIONS: dict[str, dict[str, Any]] = {
+    # The second judge (ADR 8). Groq's free tier allows Qwen 1,000 output tokens a
+    # minute and reserves max_tokens per request, so a reasoning request never fits.
+    # Without reasoning, like the Flash-Lite primary judge, a verdict is ~60 tokens.
+    "qwen/qwen3.8-27b": {"reasoning_effort": "none", "max_tokens": 300},
+}
+"""Per-model request options. Fixed in code and not part of the cache key (ADR 2)."""
+
+
 GROQ_RETRIES = 8
 """Retries the Groq SDK makes after a rate-limit or server error before giving up."""
 
@@ -66,10 +83,7 @@ def _groq_chat() -> ChatFn:
             model=model,
             messages=[dict(m) for m in messages],
             temperature=0,
-            # The answer is in message.content either way; this keeps the reasoning
-            # text out of the response. gpt-oss rejects reasoning_format, so it is unset.
-            reasoning_effort=GROQ_REASONING_EFFORT,
-            include_reasoning=False,
+            **GROQ_MODEL_OPTIONS.get(model, GROQ_DEFAULT_OPTIONS),
         )
         return ChatResult(
             text=response.choices[0].message.content or "",
@@ -181,7 +195,7 @@ def build_gateway(settings: Settings, *, provider: str | None = None) -> ModelGa
     """Build the gateway the configuration asks for (see ``Settings.gateway_mode``).
 
     ``provider`` overrides ``settings.provider``: the evaluation judge passes
-    ``settings.judge_provider``.
+    ``settings.judge_provider`` and the second judge ``settings.second_judge_provider``.
     """
     provider = provider or settings.provider
     if settings.gateway_mode == "replay":

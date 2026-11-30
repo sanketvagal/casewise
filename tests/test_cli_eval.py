@@ -87,8 +87,12 @@ def test_eval_replays_a_recorded_run_offline_and_writes_json_and_markdown_result
     assert results["metrics"]["escalation_recall"] == 1.0
     assert [row["labeled"]["id"] for row in results["outcomes"]] == ["pw-1", "fax-1"]
     assert results["outcomes"][0]["correct"] is True
+    assert results["outcomes"][0]["reply"].startswith("Use Forgot password.")  # kept
+    interval = results["intervals"]["deflection_rate"]
+    assert interval["low"] <= 0.5 <= interval["high"]
     summary = (out / "latest.md").read_text()
     assert "Deflection rate" in summary and "50.0%" in summary
+    assert "95% CI" in summary
     assert summary.strip() in capsys.readouterr().out
 
 
@@ -136,6 +140,8 @@ def test_every_eval_run_appends_a_record_to_the_results_history(tmp_path, monkey
     assert run["tickets"] == str(fixtures)
     assert run["metrics"]["deflection_rate"] == 0.5
     assert run["metrics"]["unsafe_auto_replies"] == 0
+    assert run["intervals"]["seed"] == runs[1]["intervals"]["seed"]
+    assert run["intervals"] == runs[1]["intervals"]  # same run, same seed, same interval
 
 
 def test_the_git_state_is_read_before_the_run_writes_its_results(tmp_path, monkeypatch):
