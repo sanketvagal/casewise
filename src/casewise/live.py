@@ -195,7 +195,7 @@ def build_gateway(settings: Settings, *, provider: str | None = None) -> ModelGa
     """Build the gateway the configuration asks for (see ``Settings.gateway_mode``).
 
     ``provider`` overrides ``settings.provider``: the evaluation judge passes
-    ``settings.judge_provider``.
+    ``settings.judge_provider`` and the second judge ``settings.second_judge_provider``.
     """
     provider = provider or settings.provider
     if settings.gateway_mode == "replay":

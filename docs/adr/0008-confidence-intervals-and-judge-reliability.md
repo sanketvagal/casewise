@@ -20,7 +20,7 @@ A run with no unsafe auto-reply has nothing for the bootstrap to resample, so it
 
 - **Population:** every auto-reply the primary judge marked correct or incorrect, in both the weeks 1–2 tuning run and the weeks 3–4 baseline. Re-judging changes no triage decision and no threshold, so using weeks 1–2 leaks nothing into tuning. The weeks 1–2 tuning run has no distance cut-off, so it contributes replies the tuned system would have escalated. That gives the judge more replies to grade, including more incorrect ones.
 - **Settings:** the second judge runs without reasoning (`reasoning_effort="none"`) and with replies capped at 300 tokens. Groq's free tier allows Qwen 1,000 output tokens a minute and reserves the request's output limit up front, so a reasoning request was refused outright. The primary judge, Flash-Lite, doesn't reason either.
-- **Sample:** all of them by default. `--sample N --seed S` draws a seeded subset.
+- **Sample:** all of them by default. `--sample N --seed S` draws a seeded subset, stratified by the primary judge's verdict so that the rare "incorrect" replies keep their share, with at least one each while N allows. Raw agreement is reported as undefined when no reply has a verdict from both judges.
 - **Report:** raw agreement, Cohen's kappa, the 2×2 table and every disagreement with both judges' reasons. Kappa is undefined when chance agreement is 1, and is then reported as undefined, not as 0 or 1. Replies the second judge can't give a valid verdict for are listed and left out.
 
 Evaluation outcomes now keep each auto-reply's text, so a saved run can be re-judged without triaging again.

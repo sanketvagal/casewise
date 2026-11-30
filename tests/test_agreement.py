@@ -6,7 +6,7 @@ import json
 import pytest
 
 from casewise import ScriptedGateway, Settings, Ticket
-from casewise.agreement import cohens_kappa, judge_agreement, load_run
+from casewise.agreement import agreement_markdown, cohens_kappa, judge_agreement, load_run
 from casewise.cli import main
 from casewise.evaluate import EvalResults, LabeledTicket, TicketOutcome, score
 from paths import FIXTURE_KB
@@ -136,6 +136,30 @@ def test_a_sample_is_a_seeded_subset_of_the_judged_replies(settings):
     assert len(sampled(1)) == 5
     assert sampled(1) == sampled(1)
     assert sampled(1) != sampled(2)
+
+
+def test_a_small_sample_keeps_the_rare_incorrect_verdicts(settings):
+    # 2 of 40 replies marked incorrect: a plain draw of 4 would usually miss both.
+    runs = {"run": run(*(judged(f"t{i:02}", "incorrect" if i < 2 else "correct")
+                         for i in range(40)))}  # fmt: skip
+    always_correct = ScriptedGateway(chat_replies={"judge": verdict("correct")})
+
+    for seed in range(10):
+        result = judge_agreement(
+            runs, gateway=always_correct, settings=settings, sample=4, seed=seed
+        )
+        assert len(result.items) == 4
+        assert [item.primary for item in result.items].count("incorrect") == 1
+
+
+def test_agreement_is_undefined_when_no_reply_has_two_verdicts(settings):
+    runs = {"run": run(judged("a", "correct"))}
+    second = ScriptedGateway(chat_replies={"judge": "nope"})
+
+    result = judge_agreement(runs, gateway=second, settings=settings)
+
+    assert result.agreement is None and result.kappa is None
+    assert "Raw agreement: undefined" in agreement_markdown(result)
 
 
 def test_a_second_judge_with_no_valid_verdict_is_left_out_of_kappa_and_counted(settings):

@@ -7,7 +7,7 @@
 **Status:** done
 
 - [x] Bootstrap confidence intervals on deflection rate, answer accuracy and unsafe auto-replies, with a fixed seed
-- [x] A second-family judge (Gemini) re-judges a configurable sample of auto-replies
+- [x] A second-family judge (Gemini) re-judges a configurable sample of auto-replies — implemented with Qwen instead; see the second-judge note below and ADR 8
 - [x] Cohen's kappa between the two judges is reported, with the disagreements listed
 - [x] Tests: on a known case, the interval contains the point estimate and the same seed gives the same interval
 - [x] Tests: Cohen's kappa matches a hand-computed example
@@ -18,7 +18,7 @@
 **2026-11-28 (agent):** These choices were settled with the author before the live run. ADR 8 records them.
 
 - **Second judge:** Qwen (`qwen/qwen3.8-27b` on Groq), not Gemini. Gemini Flash-Lite is already the primary judge (ADR 5), and a same-family re-judge would mostly measure model size. Triage is OpenAI's gpt-oss, so Qwen makes three families.
-- **Sample:** every judged reply in the weeks 1–2 tuning run and the weeks 3–4 baseline (124). `--sample N --seed S` draws a seeded subset. Re-judging changes no decision, so weeks 1–2 leak nothing into tuning.
+- **Sample:** every judged reply in the weeks 1–2 tuning run and the weeks 3–4 baseline (124). `--sample N --seed S` draws a seeded subset, stratified by the primary verdict. Re-judging changes no decision, so weeks 1–2 leak nothing into tuning.
 - **Recording:** run live by the agent.
 
 **2026-11-28 (agent):** Implemented test-first on branch `07-eval-rigor-ci-and-judge-agreement`.

@@ -16,7 +16,7 @@ from collections.abc import Sequence
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, NamedTuple
 
 from pydantic import BaseModel, ConfigDict, Field, computed_field
 
@@ -231,6 +231,14 @@ class Intervals(BaseModel):
     must-escalate ticket (3 / must-escalate tickets) in that case, and ``None`` otherwise."""
 
 
+class _Counts(NamedTuple):
+    """What one ticket adds to each headline number when it is drawn."""
+
+    auto_reply: bool
+    correct: bool
+    unsafe: bool
+
+
 def bootstrap_intervals(
     outcomes: Sequence[TicketOutcome],
     *,
@@ -240,25 +248,27 @@ def bootstrap_intervals(
 ) -> Intervals:
     """Resample the tickets with replacement ``resamples`` times, score each resample's
     headline numbers, and take the central ``confidence`` share of each (ADR 8)."""
-    # Per ticket: (is an auto-reply, is a correct auto-reply, is an unsafe auto-reply).
     rows = [
-        (o.decision == "auto_reply", o.correct,
-         o.decision == "auto_reply" and o.labeled.must_escalate)
+        _Counts(
+            auto_reply=o.decision == "auto_reply",
+            correct=o.correct,
+            unsafe=o.decision == "auto_reply" and o.labeled.must_escalate,
+        )
         for o in outcomes
-    ]  # fmt: skip
+    ]
     rng = random.Random(seed)
     deflection, accuracy, unsafe = [], [], []
     n = len(rows)
     for _ in range(resamples if n else 0):
         drawn = [rows[i] for i in rng.choices(range(n), k=n)]
-        replies = sum(r[0] for r in drawn)
-        correct = sum(r[1] for r in drawn)
+        replies = sum(r.auto_reply for r in drawn)
+        correct = sum(r.correct for r in drawn)
         deflection.append(_ratio(correct, n))
         accuracy.append(_ratio(correct, replies))
-        unsafe.append(float(sum(r[2] for r in drawn)))
+        unsafe.append(float(sum(r.unsafe for r in drawn)))
     tail = (1 - confidence) / 2
     must_escalate = sum(o.labeled.must_escalate for o in outcomes)
-    unsafe_count = sum(r[2] for r in rows)
+    unsafe_count = sum(r.unsafe for r in rows)
     return Intervals(
         confidence=confidence,
         resamples=resamples,
@@ -482,10 +492,12 @@ def _git_state() -> tuple[str | None, bool | None]:
         return None, None
 
 
-def _headline_rows(m: Metrics, intervals: Intervals | None) -> list[str]:
-    def pct(value: float) -> str:
-        return f"{value:.1%}"
+def pct(value: float) -> str:
+    """A rate as a report shows it, to one decimal place."""
+    return f"{value:.1%}"
 
+
+def _headline_rows(m: Metrics, intervals: Intervals | None) -> list[str]:
     if intervals is None:
         return [
             "| Metric | Value |",
@@ -519,9 +531,6 @@ def summary_markdown(results: EvalResults) -> str:
     """A readable summary of an evaluation run."""
     m = results.metrics
     c = m.confusion
-
-    def pct(value: float) -> str:
-        return f"{value:.1%}"
 
     lines = [
         "# Evaluation results",

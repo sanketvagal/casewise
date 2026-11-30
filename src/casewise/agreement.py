@@ -11,15 +11,17 @@ import json
 import random
 from collections.abc import Mapping, Sequence
 from pathlib import Path
+from typing import get_args
 
 from pydantic import BaseModel
 
 from casewise.config import Settings
-from casewise.evaluate import EvalResults, JudgeOutcome, TicketOutcome, judge_reply
+from casewise.evaluate import EvalResults, JudgeOutcome, TicketOutcome, judge_reply, pct
 from casewise.gateway import ModelGateway
-from casewise.kb import load_articles
+from casewise.kb import Article, load_articles
 
-VERDICTS = ("correct", "incorrect")
+VERDICTS = tuple(v for v in get_args(JudgeOutcome) if v != "unjudged")
+"""The verdicts kappa is computed over: every judge outcome but ``unjudged``."""
 
 DEFAULT_RUNS = (Path("eval/tuning/weeks-1-2.json"), Path("eval/results/latest.json"))
 """The tuning run on weeks 1-2 and the baseline on weeks 3-4. Re-judging changes no
@@ -63,7 +65,8 @@ class AgreementResult(BaseModel):
     sample_size: int
     """Replies both judges gave a verdict, which agreement and kappa are computed over."""
     seed: int
-    agreement: float
+    agreement: float | None
+    """``None`` when no reply has a verdict from both judges."""
     kappa: float | None
     """``None`` when undefined (see :func:`cohens_kappa`)."""
     table: dict[str, dict[str, int]]
@@ -85,8 +88,9 @@ def judge_agreement(
     """Re-judge auto-replies from ``runs`` with the second judge and compare verdicts.
 
     The population is every auto-reply the primary judge marked correct or incorrect.
-    ``sample`` draws that many of them, seeded by ``seed``; ``None`` re-judges them all.
-    Replies are re-judged in ticket id order.
+    ``sample`` draws that many of them, seeded by ``seed`` and stratified by the primary
+    verdict (see :func:`_stratified_sample`); ``None`` re-judges them all. Replies are
+    re-judged in ticket id order.
     """
     settings = settings or Settings()
     population = sorted(
@@ -103,7 +107,7 @@ def judge_agreement(
         )
     chosen = population
     if sample is not None and sample < len(population):
-        picked = set(random.Random(seed).sample(range(len(population)), sample))
+        picked = _stratified_sample([o.judge for _, o in population], sample, seed)
         chosen = [pair for i, pair in enumerate(population) if i in picked]
 
     articles = {article.id: article for article in load_articles(settings.kb_dir)}
@@ -112,9 +116,9 @@ def judge_agreement(
     primary = [item.primary for item in graded]
     second = [item.second for item in graded]
     table = {p: {s: 0 for s in VERDICTS} for p in VERDICTS}
-    for p, s in zip(primary, second, strict=True):
-        table[p][s] += 1
-    agree = sum(p == s for p, s in zip(primary, second, strict=True))
+    for primary_verdict, second_verdict in zip(primary, second, strict=True):
+        table[primary_verdict][second_verdict] += 1
+    agree = sum(item.primary == item.second for item in graded)
     return AgreementResult(
         primary_judge_model=settings.judge_model,
         second_judge_model=settings.second_judge_model,
@@ -122,7 +126,7 @@ def judge_agreement(
         population=len(population),
         sample_size=len(graded),
         seed=seed,
-        agreement=agree / len(graded) if graded else 0.0,
+        agreement=agree / len(graded) if graded else None,
         kappa=cohens_kappa(primary, second),
         table=table,
         disagreements=[item for item in graded if item.primary != item.second],
@@ -131,14 +135,42 @@ def judge_agreement(
     )
 
 
-def _rejudge(name: str, outcome: TicketOutcome, articles, gateway, settings) -> RejudgedReply:
+def _stratified_sample(verdicts: Sequence[str], sample: int, seed: int) -> set[int]:
+    """Indices of ``sample`` items, drawn per verdict in proportion to its share.
+
+    Every verdict present gets at least one item while ``sample`` allows. "Incorrect" is
+    rare, so a plain random draw of a few replies could miss it entirely, leaving kappa
+    undefined or swung by one reply.
+    """
+    strata = {v: [i for i, x in enumerate(verdicts) if x == v] for v in VERDICTS}
+    strata = {v: members for v, members in strata.items() if members}
+    share = {v: sample * len(members) / len(verdicts) for v, members in strata.items()}
+    quota = {v: min(len(strata[v]), max(1, int(share[v]))) for v in strata}
+    while sum(quota.values()) > sample:  # only when sample < number of verdicts present
+        quota[max(quota, key=quota.__getitem__)] -= 1
+    by_remainder = sorted(strata, key=lambda v: share[v] - quota[v], reverse=True)
+    while sum(quota.values()) < sample:
+        for v in by_remainder:
+            if quota[v] < len(strata[v]) and sum(quota.values()) < sample:
+                quota[v] += 1
+    rng = random.Random(seed)
+    return {i for v, members in strata.items() for i in rng.sample(members, quota[v])}
+
+
+def _rejudge(
+    run: str,
+    outcome: TicketOutcome,
+    articles: Mapping[str, Article],
+    gateway: ModelGateway,
+    settings: Settings,
+) -> RejudgedReply:
     verdict, reason = judge_reply(
         outcome.labeled.ticket, outcome.reply or "", articles[outcome.labeled.answering_article],
         gateway=gateway, model=settings.second_judge_model, settings=settings,
     )  # fmt: skip
     return RejudgedReply(
         id=outcome.labeled.id,
-        run=name,
+        run=run,
         primary=outcome.judge,
         primary_reason=outcome.judge_reason,
         second=verdict,
@@ -162,6 +194,7 @@ def write_agreement(result: AgreementResult, out_dir: Path) -> None:
 def agreement_markdown(result: AgreementResult) -> str:
     t = result.table
     kappa = "undefined" if result.kappa is None else f"{result.kappa:.3f}"
+    agreement = "undefined" if result.agreement is None else pct(result.agreement)
     lines = [
         "# Judge agreement",
         "",
@@ -172,7 +205,7 @@ def agreement_markdown(result: AgreementResult) -> str:
         f"auto-replies, {result.sample_size} re-judged with a verdict from both (seed "
         f"{result.seed}).",
         "",
-        f"- Raw agreement: {result.agreement:.1%}",
+        f"- Raw agreement: {agreement}",
         f"- Cohen's kappa: {kappa}",
         "",
         "| Primary \\ Second | correct | incorrect |",
