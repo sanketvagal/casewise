@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "gemini-3.5-flash-lite",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: grounding_check: article 'troubleshoot-lab-interface' does not answer the ticket: The article explains how clinic staff can restart and troubleshoot lab interface connections themselves via the admin console, whereas the ticket explicitly asks support to investigate and fix the missing feed. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: none\n\nTicket:\nMissing lab feed connection\n\nHello support, I noticed this morning that my lab results feed seems to have stopped updating. I checked the connection settings in the diagnostic module, but everything looks correct on my end. Could someone take a look at our interface to see why incoming feeds are missing today?"
+   }
+  ]
+ },
+ "value": {
+  "text": "```json\n{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out and letting us know that your lab results feed has stopped updating. A member of the support team is currently handling your request to investigate the missing feed.\"\n}\n```",
+  "input_tokens": 319,
+  "output_tokens": 54,
+  "latency_ms": 598.6025000165682
+ }
+}
