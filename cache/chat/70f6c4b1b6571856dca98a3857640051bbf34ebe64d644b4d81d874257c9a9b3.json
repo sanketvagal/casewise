@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for reaching out. I understand you\u2019re encountering issues with pharmacy directory listings and adding custom pharmacy entries. A member of our support team is reviewing this for you.\\n\\nIn the meantime, you can try the following steps from our knowledge base:\\n\\n1. Navigate to **Patients > Chart > Demographics** and select the **Pharmacy** tab.\\n2. Click **Search Directory** and query the national e\u2011prescribing database using the pharmacy name, NPI, or zip code.\\n3. If the pharmacy does not appear, verify the zip code or try searching by phone number alone.\\n4. To add a custom pharmacy, click **Add Custom Pharmacy**, complete the required fields (Name, Address, Phone, and Fax), and click **Save Entry**.\\n5. If the custom pharmacy does not appear in the drop\u2011down menu when prescribing, refresh your browser cache using **Ctrl+F5** (or **Cmd+Shift+R** on Mac) and ensure all mandatory address fields were completed.\\n\\nWe\u2019ll continue to investigate the issue and will follow up with you.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 613,
-  "output_tokens": 624
+  "output_tokens": 624,
+  "latency_ms": 1687.249
  }
 }

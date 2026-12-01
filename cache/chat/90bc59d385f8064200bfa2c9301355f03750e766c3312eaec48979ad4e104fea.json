@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out and letting us know about the connection dropouts you\u2019re experiencing when querying state prescription monitoring databases. I understand how important reliable access to medication history is for your workflow.\\n\\nI\u2019ve escalated this issue to a member of our support team who specializes in prescription and e\u2011prescribing functionality. They will investigate the problem and get back to you as soon as possible.\\n\\nIf you have any additional details or screenshots that might help with the investigation, please feel free to share them.\\n\\nThank you for your patience.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 327,
-  "output_tokens": 220
+  "output_tokens": 220,
+  "latency_ms": 821.207
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article provides step-by-step instructions for updating provider working hours and adding calendar availability blocks, directly addressing the ticket's request.\"\n}",
   "input_tokens": 555,
-  "output_tokens": 157
+  "output_tokens": 157,
+  "latency_ms": 645.898
  }
 }

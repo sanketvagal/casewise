@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi [Customer Name],\\n\\nThank you for reaching out and letting us know about the difficulties you\u2019re experiencing with the out\u2011of\u2011stock medication notifications and substitution workflow. I\u2019m sorry for the inconvenience and the impact this is having on your clinical workflow.\\n\\nI\u2019ve escalated this issue to a member of our support team who specializes in e\u2011prescribing functionality. They will review the details you\u2019ve provided and investigate the behavior you described.\\n\\nWe appreciate your patience while we look into this. If you have any additional information or screenshots that might help, please feel free to share them.\\n\\nBest regards,\\n[Your Name]\\nSupport Team\"\n}",
   "input_tokens": 436,
-  "output_tokens": 232
+  "output_tokens": 232,
+  "latency_ms": 899.843
  }
 }

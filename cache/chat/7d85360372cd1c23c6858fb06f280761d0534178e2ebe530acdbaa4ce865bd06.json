@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article details how to enable online booking and restrict it by marking specific visit types as 'Available Online' and selecting which providers accept online requests.\"\n}",
   "input_tokens": 531,
-  "output_tokens": 137
+  "output_tokens": 137,
+  "latency_ms": 536.548
  }
 }

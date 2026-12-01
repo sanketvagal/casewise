@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for letting us know about the lab order that was rejected due to a missing ICD\u201110 code. I understand how important it is to get this resolved quickly. A member of our support team is reviewing the details and will be in touch with you shortly.\\n\\nWe appreciate your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 330,
-  "output_tokens": 236
+  "output_tokens": 236,
+  "latency_ms": 534.8159999999999
  }
 }

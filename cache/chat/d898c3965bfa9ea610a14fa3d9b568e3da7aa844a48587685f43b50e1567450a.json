@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"post-payments-and-remittances\",\n  \"reply\": \"First reverse the incorrect split allocation: go to **Billing > Ledger History**, find the transaction and click **Reverse Allocation**. Then return to **Billing > Payment Processing**, open the **Unposted Remittances** tab, select the ERA or check batch, and either use **Match Invoices** or manually enter the correct amounts against each service line. Finally click **Post & Close** to finalize.\"\n}",
   "input_tokens": 509,
-  "output_tokens": 242
+  "output_tokens": 242,
+  "latency_ms": 803.301
  }
 }

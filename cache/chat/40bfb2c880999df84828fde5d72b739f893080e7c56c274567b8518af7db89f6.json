@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article details how to update tax ID and location, explains that changes affect new drafts, and provides troubleshooting to verify billing location linkage, directly addressing the user's issue.\"\n}",
   "input_tokens": 649,
-  "output_tokens": 223
+  "output_tokens": 223,
+  "latency_ms": 948.0079999999999
  }
 }

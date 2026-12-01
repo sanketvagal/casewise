@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nI\u2019m sorry you\u2019re experiencing an outage with the claims and denials system. A member of our support team is aware of the issue and is actively investigating it. We\u2019ll keep you posted as soon as we have more information.\\n\\nThank you for your patience.\"\n}",
   "input_tokens": 328,
-  "output_tokens": 181
+  "output_tokens": 181,
+  "latency_ms": 624.2710000000001
  }
 }

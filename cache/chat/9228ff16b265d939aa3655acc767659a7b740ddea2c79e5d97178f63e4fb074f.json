@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi Dr. Vance,\\n\\nThank you for reaching out. I understand you need to update a patient\u2019s pharmacy information and add a new custom pharmacy entry. A member of our support team is handling your request.\\n\\nIn the meantime, you can add a custom pharmacy and set it as the patient\u2019s preferred location by following these steps:\\n\\n1. Navigate to **Patients > Chart > Demographics** and select the **Pharmacy** tab.\\n2. Click **Search Directory** to query the national e\u2011prescribing database using the pharmacy name, NPI, or zip code.\\n3. If the pharmacy does not appear, click **Add Custom Pharmacy**, complete the required fields (Name, Address, Phone, and Fax), and click **Save Entry**.\\n4. After the entry is saved, select the new pharmacy from the results list and click **Set as Preferred** to update the patient\u2019s record.\\n5. If the custom pharmacy does not appear in the drop\u2011down menu when prescribing, refresh your browser cache using `Ctrl+F5` (or `Cmd+Shift+R` on Mac) and verify that all mandatory address fields were completed.\\n\\nIf you encounter any issues during this process, please let us know and we\u2019ll be happy to assist further.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 684,
-  "output_tokens": 471
+  "output_tokens": 471,
+  "latency_ms": 1606.682
  }
 }

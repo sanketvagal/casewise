@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": false,\n  \"reason\": \"The article explains how to correct validation errors but does not explain the specific V-402 error code the ticket asks about.\"\n}",
   "input_tokens": 636,
-  "output_tokens": 313
+  "output_tokens": 313,
+  "latency_ms": 1056.847
  }
 }

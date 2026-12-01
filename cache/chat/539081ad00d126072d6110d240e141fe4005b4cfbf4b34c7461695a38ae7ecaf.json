@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article gives step-by-step instructions for searching the pharmacy directory and adding a custom pharmacy entry, exactly matching the ticket's request.\"\n}",
   "input_tokens": 601,
-  "output_tokens": 112
+  "output_tokens": 112,
+  "latency_ms": 707.0840000000001
  }
 }

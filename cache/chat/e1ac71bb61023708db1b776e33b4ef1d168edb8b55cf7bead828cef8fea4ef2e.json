@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out. I understand you\u2019re looking for the report that tracks recent insurance claim denials for your billing review meeting. I\u2019ve escalated this to a member of our support team, and they\u2019ll be reviewing your request.\\n\\nWe\u2019ll get back to you as soon as possible.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 334,
-  "output_tokens": 266
+  "output_tokens": 266,
+  "latency_ms": 741.928
  }
 }

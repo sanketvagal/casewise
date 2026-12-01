@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"create-custom-appointment-types\",\n  \"reply\": \"If a custom visit type isn\u2019t showing on the booking screen, first verify that the type is enabled for the relevant facility under **Settings > Scheduling > Locations**. If it is enabled there, confirm your user role has the **Manage Appointment Types** permission (Settings > Staff > Roles). Enabling the type for the location or adding the permission will make it visible to patients.\"\n}",
   "input_tokens": 510,
-  "output_tokens": 216
+  "output_tokens": 216,
+  "latency_ms": 801.338
  }
 }

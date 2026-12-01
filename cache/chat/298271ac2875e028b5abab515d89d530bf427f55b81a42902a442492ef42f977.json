@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article provides step\u2011by\u2011step instructions for updating provider working hours and adding time\u2011off blocks, directly addressing the request to fix incorrect schedule and add missing blocks.\"\n}",
   "input_tokens": 564,
-  "output_tokens": 221
+  "output_tokens": 221,
+  "latency_ms": 606.989
  }
 }

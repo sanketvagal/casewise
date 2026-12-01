@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out about the patient portal account lockout. I understand how important it is to get the patient back into their portal quickly. A member of our support team is reviewing your request and will work on resetting the credentials and clearing the lock.\\n\\nWe\u2019ll be in touch as soon as we have an update.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 335,
-  "output_tokens": 203
+  "output_tokens": 203,
+  "latency_ms": 539.203
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains how result release timers work, where to configure them, and why some results appear instantly, directly addressing the user's confusion.\"\n}",
   "input_tokens": 647,
-  "output_tokens": 119
+  "output_tokens": 119,
+  "latency_ms": 586.7639999999999
  }
 }

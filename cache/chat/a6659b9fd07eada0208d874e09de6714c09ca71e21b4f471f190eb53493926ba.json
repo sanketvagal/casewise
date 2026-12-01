@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"update-practice-settings-and-locations\",\n  \"confidence\": 0.97\n}",
   "input_tokens": 717,
-  "output_tokens": 137
+  "output_tokens": 137,
+  "latency_ms": 624.187
  }
 }

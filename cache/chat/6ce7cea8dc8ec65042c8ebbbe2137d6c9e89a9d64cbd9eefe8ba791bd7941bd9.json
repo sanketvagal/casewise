@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"schedule-recurring-visits\",\n  \"reply\": \"When the system finds a conflict while creating a recurring series, it shows a conflict\u2011resolution prompt. Use that prompt to either skip the conflicting date, assign the visit to a covering provider, or manually pick a new time slot for that occurrence before saving the rest of the series. If the entire series fails to generate, check that the selected appointment type is allowed for recurring bookings under Settings\u202f>\u202fAppointment Types.\"\n}",
   "input_tokens": 641,
-  "output_tokens": 229
+  "output_tokens": 229,
+  "latency_ms": 659.555
  }
 }

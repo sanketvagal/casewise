@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article provides troubleshooting steps specifically for clearinghouse errors encountered during real-time insurance eligibility checks.\"\n}",
   "input_tokens": 554,
-  "output_tokens": 201
+  "output_tokens": 201,
+  "latency_ms": 794.2900000000001
  }
 }

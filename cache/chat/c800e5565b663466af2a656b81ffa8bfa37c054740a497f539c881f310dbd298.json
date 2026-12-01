@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for bringing this to our attention. I understand how critical it is to resolve the claim denials so you can update secondary insurance and keep patients moving through exam rooms. A member of our support team is now looking into the issue.\\n\\nWe\u2019ll keep you updated as we work on a resolution.\\n\\nThank you for your patience.\"\n}",
   "input_tokens": 356,
-  "output_tokens": 168
+  "output_tokens": 168,
+  "latency_ms": 588.506
  }
 }

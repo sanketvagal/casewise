@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out. I understand how frustrating a denied claim and the appeal process can be. A member of our support team is reviewing your request and will get back to you shortly to help you navigate the next steps.\\n\\nWe appreciate your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 390,
-  "output_tokens": 155
+  "output_tokens": 155,
+  "latency_ms": 752.992
  }
 }

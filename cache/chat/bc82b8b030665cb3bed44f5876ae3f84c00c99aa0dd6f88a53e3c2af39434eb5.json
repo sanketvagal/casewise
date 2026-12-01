@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-online-appointment-booking\",\n  \"reply\": \"To limit online booking to routine physicals only, follow these steps:\\n1. Go to **Settings > Patient Portal > Booking Rules** and ensure **Allow Online Appointment Booking** is enabled.\\n2. Open **Scheduling > Visit Types**, select the routine physical visit type, and check **Available Online**. Make sure all other visit types (especially urgent ones) are unchecked.\\n3. In **Settings > Schedule > Provider Availability**, select only the providers you want to appear for online booking and deselect any you wish to exclude.\\nThese settings will restrict the public link to routine physicals and the chosen providers only.\"\n}",
   "input_tokens": 520,
-  "output_tokens": 269
+  "output_tokens": 269,
+  "latency_ms": 884.071
  }
 }

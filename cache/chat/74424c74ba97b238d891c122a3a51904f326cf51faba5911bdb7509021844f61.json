@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out. I understand you need to reset your password before it expires and would like guidance on configuring stricter password complexity rules for your practice. A member of our support team is reviewing your request and will get back to you shortly.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 372,
-  "output_tokens": 153
+  "output_tokens": 153,
+  "latency_ms": 742.125
  }
 }

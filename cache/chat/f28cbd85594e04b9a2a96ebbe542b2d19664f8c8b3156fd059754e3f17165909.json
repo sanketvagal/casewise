@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out and letting us know about your need to set up a cancellation queue with automated notifications for the next patient on the waitlist. We understand how important this functionality is for your practice.\\n\\nA member of our support team is reviewing your request and will be in touch with you shortly to discuss the best way to configure this within the system.\\n\\nIf you have any additional details you\u2019d like to share in the meantime, please feel free to reply to this message.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 363,
-  "output_tokens": 281
+  "output_tokens": 281,
+  "latency_ms": 729.9499999999999
  }
 }

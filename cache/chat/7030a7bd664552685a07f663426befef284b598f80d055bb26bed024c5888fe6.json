@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"configure-roles-and-permissions\",\n  \"confidence\": 0.97\n}",
   "input_tokens": 714,
-  "output_tokens": 92
+  "output_tokens": 92,
+  "latency_ms": 432.082
  }
 }

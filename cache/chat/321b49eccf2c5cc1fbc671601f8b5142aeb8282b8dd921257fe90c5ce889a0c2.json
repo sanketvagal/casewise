@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out about the issue with rescheduling the appointment. I understand that the reschedule button is currently greyed out and you need to move the appointment to a different provider slot.\\n\\nA member of our support team is reviewing your request and will get back to you shortly.\\n\\nThank you for your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 335,
-  "output_tokens": 210
+  "output_tokens": 210,
+  "latency_ms": 902.837
  }
 }

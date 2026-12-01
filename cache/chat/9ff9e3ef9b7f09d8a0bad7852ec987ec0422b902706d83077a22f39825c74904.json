@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for reaching out and letting us know about the difficulties you\u2019re experiencing with the out\u2011of\u2011stock medication substitution workflow. I understand how frustrating this can be for your providers.\\n\\nI\u2019ve escalated this issue to a member of our support team who will review the details and investigate the behavior you described. They will be in touch with you shortly to gather any additional information needed and to work toward a resolution.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 405,
-  "output_tokens": 202
+  "output_tokens": 202,
+  "latency_ms": 658.4140000000001
  }
 }

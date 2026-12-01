@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"answers_ticket\": true, \"reason\": \"The article includes troubleshooting steps for failed SMS reminders, directly addressing the user's problem of reminders not being sent.\"}",
   "input_tokens": 608,
-  "output_tokens": 196
+  "output_tokens": 196,
+  "latency_ms": 682.294
  }
 }

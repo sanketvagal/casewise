@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"troubleshoot-lab-interface\",\n  \"confidence\": 0.97\n}",
   "input_tokens": 786,
-  "output_tokens": 85
+  "output_tokens": 85,
+  "latency_ms": 496.93
  }
 }

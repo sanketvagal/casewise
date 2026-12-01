@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains how to search the pharmacy directory, add a new/custom pharmacy if not found, and set it as the patient's preferred pharmacy, directly addressing the request.\"\n}",
   "input_tokens": 583,
-  "output_tokens": 149
+  "output_tokens": 149,
+  "latency_ms": 570.239
  }
 }

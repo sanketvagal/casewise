@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-automated-reminders\",\n  \"reply\": \"Make sure each patient has a verified mobile number and the communication opt\u2011in is enabled. Then open Reports\u202f>\u202fMessage Log to see if any reminders show a \u2018Failed\u2019 status; if they do, check whether the failure is due to carrier blocking and confirm the phone number supports SMS. To adjust the send time, go to Settings\u202f>\u202fCommunications\u202f>\u202fReminders and set the dispatch window to any value between 24\u201172\u202fhours before the appointment, then click Save Changes.\"\n}",
   "input_tokens": 556,
-  "output_tokens": 352
+  "output_tokens": 352,
+  "latency_ms": 1009.4069999999999
  }
 }

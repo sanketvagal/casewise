@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": false,\n  \"reason\": \"The article explains how to search and add custom pharmacy entries but does not provide instructions for removing outdated pharmacies from the directory.\"\n}",
   "input_tokens": 584,
-  "output_tokens": 180
+  "output_tokens": 180,
+  "latency_ms": 646.146
  }
 }

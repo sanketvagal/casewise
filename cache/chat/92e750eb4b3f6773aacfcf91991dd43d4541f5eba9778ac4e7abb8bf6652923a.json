@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for contacting us. I understand that you need guidance on correcting an electronic lab requisition that was rejected due to a missing diagnosis code before resubmitting it to the reference lab. A member of our support team is reviewing your request and will be in touch shortly.\"\n}",
   "input_tokens": 341,
-  "output_tokens": 160
+  "output_tokens": 160,
+  "latency_ms": 603.413
  }
 }

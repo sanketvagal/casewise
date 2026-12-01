@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out about the locked patient portal account. I understand how frustrating that can be. A member of our support team is looking into this for you.\\n\\nWe\u2019ll be in touch soon with an update.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 341,
-  "output_tokens": 176
+  "output_tokens": 176,
+  "latency_ms": 682.703
  }
 }

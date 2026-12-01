@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out. I understand you\u2019re looking to create a new staff profile for a medical assistant and adjust user roles and permissions. A member of our support team is reviewing your request and will be in touch shortly to assist you further.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 379,
-  "output_tokens": 164
+  "output_tokens": 164,
+  "latency_ms": 614.341
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out about the pharmacy substitution messaging workflow. I understand how important it is to handle out\u2011of\u2011stock medication alerts correctly. A member of our support team is reviewing your request and will get back to you shortly.\\n\\nWe appreciate your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 337,
-  "output_tokens": 160
+  "output_tokens": 160,
+  "latency_ms": 670.786
  }
 }

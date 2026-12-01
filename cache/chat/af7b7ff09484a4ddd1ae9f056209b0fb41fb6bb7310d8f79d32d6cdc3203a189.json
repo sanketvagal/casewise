@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for contacting us. We understand you\u2019re looking for guidance on how to route incoming diagnostic results to covering physicians when the primary physician is unavailable. A member of our support team is reviewing your request and will be in touch with you shortly.\"\n}",
   "input_tokens": 321,
-  "output_tokens": 172
+  "output_tokens": 172,
+  "latency_ms": 638.159
  }
 }

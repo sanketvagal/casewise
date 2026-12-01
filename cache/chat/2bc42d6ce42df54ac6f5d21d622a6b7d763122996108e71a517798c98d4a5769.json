@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"answers_ticket\": true, \"reason\": \"The article provides step\u2011by\u2011step instructions for updating the practice address, tax ID, and provider NPI numbers and includes troubleshooting to ensure the changes appear on outgoing claims.\"}",
   "input_tokens": 634,
-  "output_tokens": 167
+  "output_tokens": 167,
+  "latency_ms": 622.097
  }
 }

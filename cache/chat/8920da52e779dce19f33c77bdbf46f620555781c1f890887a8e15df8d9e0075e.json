@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains how to set up recurring appointments and includes a troubleshooting section for scheduling conflicts, directly addressing the user's issue with the recurring series error.\"\n}",
   "input_tokens": 679,
-  "output_tokens": 237
+  "output_tokens": 237,
+  "latency_ms": 666.0709999999999
  }
 }

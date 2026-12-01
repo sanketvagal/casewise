@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"verify-insurance-eligibility\",\n  \"reply\": \"Please go to Settings\u202f>\u202fBilling Integration and click **Test Clearinghouse Connection**. Then verify that the patient\u2019s Member ID contains no spaces or special characters. If the error still occurs, send us the exact error code displayed so we can investigate further.\"\n}",
   "input_tokens": 516,
-  "output_tokens": 229
+  "output_tokens": 229,
+  "latency_ms": 567.237
  }
 }

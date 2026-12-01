@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out about the issues you\u2019re experiencing with the state prescription monitoring program queries. I\u2019ve escalated this to a member of our support team, and they are currently looking into the problem.\\n\\nIn the meantime, you may want to verify a couple of settings that can affect query success:\\n\\n1. Ensure your National Provider Identifier (NPI) and DEA numbers are correctly entered under **Settings > Provider Profile**.\\n2. If the state PMP gateway is offline, a notification banner will appear in the application\u2014please wait about fifteen minutes before retrying the query.\\n\\nIf you\u2019ve already checked these items and the issue persists, our support specialist will investigate further and follow up with you.\\n\\nThank you for your patience.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 510,
-  "output_tokens": 354
+  "output_tokens": 354,
+  "latency_ms": 1295.018
  }
 }

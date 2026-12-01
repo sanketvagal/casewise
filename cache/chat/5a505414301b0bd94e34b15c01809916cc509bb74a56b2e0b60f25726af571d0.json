@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"schedule-recurring-visits\",\n  \"confidence\": 0.97\n}",
   "input_tokens": 772,
-  "output_tokens": 84
+  "output_tokens": 84,
+  "latency_ms": 387.957
  }
 }

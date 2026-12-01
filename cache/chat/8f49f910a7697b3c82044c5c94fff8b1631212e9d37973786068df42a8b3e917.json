@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"post-payments-and-remittances\",\n  \"reply\": \"To correct the misapplied insurance check, go to **Billing > Ledger History**, find the transaction, and click **Reverse Allocation**. After the reversal, reapply the funds to the correct service lines using the standard posting steps (Billing > Payment Processing \u2192 Unposted Remittances \u2192 Match Invoices \u2192 Post & Close).\"\n}",
   "input_tokens": 489,
-  "output_tokens": 168
+  "output_tokens": 168,
+  "latency_ms": 608.844
  }
 }

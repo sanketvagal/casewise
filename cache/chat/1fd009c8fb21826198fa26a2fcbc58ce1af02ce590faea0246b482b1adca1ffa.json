@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for bringing this to our attention. I understand how frustrating it must be to see patients able to select visit types that you have disabled in the portal settings. A member of our support team is reviewing the issue and will investigate why the configuration changes are not being applied as expected.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 366,
-  "output_tokens": 181
+  "output_tokens": 181,
+  "latency_ms": 718.51
  }
 }

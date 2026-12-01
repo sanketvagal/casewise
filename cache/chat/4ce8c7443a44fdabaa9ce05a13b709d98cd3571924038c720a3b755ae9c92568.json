@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-provider-calendar\",\n  \"reply\": \"Sure! To update a provider\u2019s working hours and add calendar blocks:\\n1. Go to **Settings > Scheduling > Provider Hours**.\\n2. Choose the clinician from the **Provider** dropdown.\\n3. Edit the weekly schedule by setting start/end times or checking **Day Off** for non\u2011working days.\\n4. For one\u2011time blocks, click **Add Block**, set the start and end timestamps, and pick a reason.\\n5. Click **Save Changes**.\\nIf the availability still looks wrong, clear your browser cache and confirm there are no conflicting group\u2011schedule overrides under **Settings > Scheduling > Facility Hours**, and that the provider\u2019s time zone matches the clinic\u2019s main location.\"\n}",
   "input_tokens": 517,
-  "output_tokens": 216
+  "output_tokens": 216,
+  "latency_ms": 670.941
  }
 }

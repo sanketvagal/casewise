@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-portal-result-visibility\",\n  \"reply\": \"Result visibility is controlled by release rules under **Settings\u202f>\u202fPatient Portal\u202f>\u202fResult Rules**. Click **Add Rule**, choose the lab category (e.g., Pathology or Imaging), set the **Hold Period** in hours (up to 168\u202fh), enable **Auto\u2011Release**, and Save. The timer applies to all clinicians unless an order\u2011level override exists; critical\u2011flagged results skip the hold and need manual sign\u2011off. If a result isn\u2019t appearing after the timer, check **Reports\u202f>\u202fPortal Log** for the auto\u2011release job and, if needed, use **Resend to Portal** from the patient\u2019s chart.\"\n}",
   "input_tokens": 609,
-  "output_tokens": 248
+  "output_tokens": 248,
+  "latency_ms": 758.484
  }
 }

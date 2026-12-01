@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"process-medication-renewal-requests\",\n  \"confidence\": 0.97\n}",
   "input_tokens": 746,
-  "output_tokens": 121
+  "output_tokens": 121,
+  "latency_ms": 546.209
  }
 }

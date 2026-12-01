@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out. I understand you\u2019d like to move an existing appointment to a different time slot and provider while preserving the attached notes. A member of our support team is reviewing your request and will get back to you shortly.\\n\\nWe appreciate your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 342,
-  "output_tokens": 194
+  "output_tokens": 194,
+  "latency_ms": 620.568
  }
 }

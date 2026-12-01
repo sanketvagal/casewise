@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for bringing this to our attention. I\u2019m sorry you\u2019re experiencing the system freeze when trying to attach scanned PDF lab reports. I\u2019ve escalated this issue to our support team, and a specialist is currently reviewing the situation.\\n\\nWe appreciate your patience while we investigate further. If you have any additional details you\u2019d like to share, please feel free to reply to this message.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 364,
-  "output_tokens": 212
+  "output_tokens": 212,
+  "latency_ms": 640.1869999999999
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"troubleshoot-lab-interface\",\n  \"reply\": \"Open Admin\u202f>\u202fInterfaces\u202f>\u202fLab Connectivity, find the vendor and click Diagnostics to run a live ping. If the status is offline, select Action\u202f>\u202fRestart Service and wait about three minutes for the queue to clear. Only a System Administrator can perform the restart. If the status stays red, confirm your firewall allows outbound traffic on port\u202f443 to the gateway IP. Should the feed still not populate, record the event\u2011log error code and submit a support ticket with the specimen requisition numbers for the missing labs.\"\n}",
   "input_tokens": 584,
-  "output_tokens": 357
+  "output_tokens": 357,
+  "latency_ms": 900.539
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article outlines the claim generation process and provides troubleshooting steps for validation errors and clearinghouse issues, directly addressing the ticket's problem.\"\n}",
   "input_tokens": 650,
-  "output_tokens": 186
+  "output_tokens": 186,
+  "latency_ms": 852.271
  }
 }

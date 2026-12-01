@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for reaching out. We understand your question about out-of-stock prescription alerts and the handling of alternative therapeutic agents. A member of our support team is reviewing your request and will be in touch.\"\n}",
   "input_tokens": 360,
-  "output_tokens": 176
+  "output_tokens": 176,
+  "latency_ms": 552.166
  }
 }

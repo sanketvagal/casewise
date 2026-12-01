@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains how to enable online booking, mark specific visit types as online eligible, and control which providers appear by setting provider availability, directly addressing the request to restrict certain visit types and providers.\"\n}",
   "input_tokens": 556,
-  "output_tokens": 173
+  "output_tokens": 173,
+  "latency_ms": 559.41
  }
 }

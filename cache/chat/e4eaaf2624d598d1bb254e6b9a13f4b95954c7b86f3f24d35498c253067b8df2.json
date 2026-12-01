@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article provides the exact steps and settings needed to configure and adjust threshold parameters for critical lab value notifications.\"\n}",
   "input_tokens": 590,
-  "output_tokens": 132
+  "output_tokens": 132,
+  "latency_ms": 638.734
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nWe understand you\u2019re looking to query external medication history and prescription monitoring data for a patient. A member of our support team is reviewing your request.\\n\\nIn the meantime, you can retrieve the information directly from the clinical workspace by following these steps:\\n\\n1. Open the patient\u2019s chart and go to **Clinical > Medications**.\\n2. Click **Query External History** in the toolbar.\\n3. When prompted, complete the identity verification and select **Authorize & Submit**.\\n4. Review the consolidated report that shows prior fills and any controlled\u2011substance data.\\n\\nPlease note that you must have active prescribing credentials (NPI and DEA numbers) and have completed identity proofing. If the query fails or you receive an access error, verify that your NPI and DEA numbers are correctly entered under **Settings > Provider Profile**. If the state PMP gateway is offline, a notification banner will appear; you can wait about fifteen minutes before trying again.\\n\\nIf you continue to experience issues, our support team will investigate further.\\n\\nThank you for your patience.\"\n}",
   "input_tokens": 510,
-  "output_tokens": 427
+  "output_tokens": 427,
+  "latency_ms": 1197.644
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains where to configure visit types for online booking and how to limit which ones appear on the patient portal.\"\n}",
   "input_tokens": 542,
-  "output_tokens": 150
+  "output_tokens": 150,
+  "latency_ms": 535.3919999999999
  }
 }

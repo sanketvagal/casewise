@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-automated-reminders\",\n  \"reply\": \"To troubleshoot missing reminders, first open each patient\u2019s profile and confirm the communication opt\u2011in is enabled. Then go to **Reports > Message Log** and look for a \u2018Failed\u2019 status; if it\u2019s due to carrier blocking, verify the phone number supports SMS. For persistent failures, provide the patient ID and timestamp to support. To update wording and timing, navigate to **Settings > Communications > Reminders**, select **Edit** next to SMS or Email, modify the template using allowed merge tags (e.g., [PatientName], [AppointmentTime]), set the dispatch window between 24\u201172 hours before the visit, and click **Save Changes**.\"\n}",
   "input_tokens": 610,
-  "output_tokens": 260
+  "output_tokens": 260,
+  "latency_ms": 907.571
  }
 }

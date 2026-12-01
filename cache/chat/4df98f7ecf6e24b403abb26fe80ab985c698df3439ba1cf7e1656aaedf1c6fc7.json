@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for reaching out. I\u2019m sorry to hear that the prescription was sent to a pharmacy that has closed. I\u2019ve escalated this to our support team and a member will be reviewing it.\\n\\nIn the meantime, you can update the patient\u2019s preferred pharmacy by following these steps:\\n\\n1. Navigate to **Patients > Chart > Demographics** and select the **Pharmacy** tab.\\n2. Click **Search Directory** and locate the correct pharmacy using the pharmacy name, NPI, or zip code.\\n3. Select the appropriate facility from the results list and click **Set as Preferred**.\\n4. If the pharmacy is not in the directory, click **Add Custom Pharmacy**, complete the required fields (Name, Address, Phone, and Fax), and click **Save Entry**.\\n5. After saving, refresh your browser cache (Ctrl+F5 on Windows or Cmd+Shift+R on Mac) to ensure the new entry appears when prescribing.\\n\\nPlease note that only staff with Medical Assistant or Provider roles can modify pharmacy favorites, and custom pharmacies are limited to your clinic\u2019s database until verified by network administrators.\\n\\nIf you encounter any further issues, please let us know.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 610,
-  "output_tokens": 626
+  "output_tokens": 626,
+  "latency_ms": 1218.1029999999998
  }
 }

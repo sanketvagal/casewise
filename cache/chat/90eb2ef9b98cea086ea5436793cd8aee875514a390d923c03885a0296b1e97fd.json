@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"query-medication-history\",\n  \"confidence\": 0.95\n}",
   "input_tokens": 709,
-  "output_tokens": 130
+  "output_tokens": 130,
+  "latency_ms": 505.82000000000005
  }
 }

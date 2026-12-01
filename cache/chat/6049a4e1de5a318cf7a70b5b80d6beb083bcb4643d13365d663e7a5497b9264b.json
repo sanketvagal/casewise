@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"draft\":\"Hello,\\n\\nThank you for reaching out. I understand you\u2019d like to update the credit card on file for your monthly subscription and review an invoice discrepancy from last month. A member of our support team is handling your request and will be in touch with you shortly.\\n\\nWe appreciate your patience.\"}",
   "input_tokens": 374,
-  "output_tokens": 231
+  "output_tokens": 231,
+  "latency_ms": 882.7620000000001
  }
 }

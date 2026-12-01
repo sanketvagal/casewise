@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for contacting us about the pharmacy refill substitution workflow. We understand you\u2019re looking for guidance on handling notifications when a prescribed medication is out of stock and how to switch to an alternative without rebuilding the order.\\n\\nA member of our support team is reviewing your request and will be in touch shortly.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 356,
-  "output_tokens": 223
+  "output_tokens": 223,
+  "latency_ms": 705.407
  }
 }

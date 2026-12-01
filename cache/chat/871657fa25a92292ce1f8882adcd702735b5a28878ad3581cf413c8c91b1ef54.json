@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"generate-and-submit-claims\",\n  \"reply\": \"Please open the **Validation Queue** tab in Claim Center and review the flagged claims. Correct any highlighted errors (missing modifiers, invalid subscriber IDs, unmapped diagnosis codes) and click **Save & Re\u2011validate**. Ensure the claims are within 90 days of service and that you are not exceeding the 500\u2011claim batch limit. If the validation error persists even after correcting the data, go to **Billing > Payer Rules** to confirm the payer\u2019s current electronic format requirements, and then check the **Clearinghouse Log** under **Reports** for any rejection codes that may indicate the cause.\"\n}",
   "input_tokens": 612,
-  "output_tokens": 269
+  "output_tokens": 269,
+  "latency_ms": 846.3810000000001
  }
 }

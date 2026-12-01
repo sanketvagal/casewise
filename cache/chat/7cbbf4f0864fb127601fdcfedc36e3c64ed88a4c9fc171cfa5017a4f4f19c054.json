@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out about the automated text and email reminders not being delivered to patients. I\u2019m sorry you\u2019re experiencing this issue. A member of our support team is looking into it and will follow up with you as soon as we have more information.\\n\\nWe appreciate your patience while we investigate.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 327,
-  "output_tokens": 189
+  "output_tokens": 189,
+  "latency_ms": 542.9300000000001
  }
 }

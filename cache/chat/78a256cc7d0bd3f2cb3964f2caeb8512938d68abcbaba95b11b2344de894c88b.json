@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-provider-calendar\",\n  \"reply\": \"Please update your schedule in Settings\u202f>\u202fScheduling\u202f>\u202fProvider Hours. Select your name, adjust the weekly start/end times or mark \\\"Day Off\\\" for the days you are not working, then click \\\"Add Block\\\" to create the afternoon admin block with the appropriate reason. Save the changes. If the calendar still shows the wrong availability, clear your browser cache and verify that no conflicting Facility Hours overrides exist and that your primary time zone matches the clinic\u2019s main location.\"\n}",
   "input_tokens": 526,
-  "output_tokens": 206
+  "output_tokens": 206,
+  "latency_ms": 1231.264
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains how to set up recurring appointments and includes specific troubleshooting steps for conflict errors, directly addressing the user's issue.\"\n}",
   "input_tokens": 621,
-  "output_tokens": 204
+  "output_tokens": 204,
+  "latency_ms": 755.28
  }
 }

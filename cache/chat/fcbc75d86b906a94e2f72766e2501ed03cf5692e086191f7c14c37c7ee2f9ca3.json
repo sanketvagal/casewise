@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article provides step-by-step instructions to limit online booking to selected providers and specific visit types, directly addressing the ticket's request.\"\n}",
   "input_tokens": 557,
-  "output_tokens": 211
+  "output_tokens": 211,
+  "latency_ms": 765.199
  }
 }

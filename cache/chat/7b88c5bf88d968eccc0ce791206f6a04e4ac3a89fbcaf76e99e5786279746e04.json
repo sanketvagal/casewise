@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for letting us know about the issue you\u2019re experiencing with posting payments and ERAs. I\u2019m sorry to hear how disruptive this is for your billing team. A member of our support team is now looking into the problem.\\n\\nWe\u2019ll keep you updated as we investigate.\\n\\nThank you for your patience,\\n[Support Team]\"\n}",
   "input_tokens": 391,
-  "output_tokens": 176
+  "output_tokens": 176,
+  "latency_ms": 480.589
  }
 }

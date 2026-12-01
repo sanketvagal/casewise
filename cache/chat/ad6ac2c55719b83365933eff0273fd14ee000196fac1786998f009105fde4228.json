@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains how to adjust reminder timing and where to view delivery logs, directly addressing the user's request.\"\n}",
   "input_tokens": 622,
-  "output_tokens": 156
+  "output_tokens": 156,
+  "latency_ms": 531.1289999999999
  }
 }

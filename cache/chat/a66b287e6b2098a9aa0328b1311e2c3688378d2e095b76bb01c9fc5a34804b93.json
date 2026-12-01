@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"update-practice-settings-and-locations\",\n  \"reply\": \"Changes to your practice address and Tax ID only affect new claim drafts. Verify that the correct location is linked in **Billing > Claim Defaults**; if it\u2019s still pointing to the old address, update it there and save. After that, clear your browser cache and submit a new draft\u2014existing claims won\u2019t be updated retroactively.\"\n}",
   "input_tokens": 611,
-  "output_tokens": 272
+  "output_tokens": 272,
+  "latency_ms": 864.3420000000001
  }
 }

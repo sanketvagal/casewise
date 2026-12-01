@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for contacting us. I understand you\u2019d like to reset a staff member\u2019s password and enforce stronger password complexity rules across your practice. A member of our support team is reviewing your request and will be in touch with you shortly.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 336,
-  "output_tokens": 209
+  "output_tokens": 209,
+  "latency_ms": 615.255
  }
 }

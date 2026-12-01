@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-online-appointment-booking\",\n  \"reply\": \"To restrict which visit types and providers appear in the patient portal, follow these steps:\\n1. Go to **Settings > Patient Portal > Booking Rules** and turn on **Allow Online Appointment Booking**.\\n2. In **Scheduling > Visit Types**, select each routine visit type you want patients to book and check **Available Online**. Leave the box unchecked for any visit types you want to hide (e.g., urgent or restricted types).\\n3. Under **Settings > Schedule > Provider Availability**, mark only the staff members who should accept online requests. Do not select providers you wish to exclude.\\n4. Ensure each included provider has an active, published schedule template and active rooms (Settings > Facility > Rooms).\\nPatients will then only see the visit types marked \u201cAvailable Online\u201d and the providers you designated, and bookings will be limited to 24\u202fhours\u201360\u202fdays in advance.\\nIf a provider still appears, verify their schedule template is published and their room is active.\"\n}",
   "input_tokens": 518,
-  "output_tokens": 334
+  "output_tokens": 334,
+  "latency_ms": 946.251
  }
 }

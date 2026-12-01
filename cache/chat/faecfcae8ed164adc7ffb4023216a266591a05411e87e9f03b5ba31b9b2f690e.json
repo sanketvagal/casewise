@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-online-appointment-booking\",\n  \"reply\": \"To limit what patients can book, follow these steps:\\n1. Open **Settings > Patient Portal > Booking Rules** and turn on **Allow Online Appointment Booking**.\\n2. Go to **Scheduling > Visit Types**, select each routine visit you want available, and check **Available Online** (leave other visit types unchecked).\\n3. In **Settings > Schedule > Provider Availability**, choose the staff members who should appear for online requests.\\nMake sure each selected provider has a published schedule and active rooms (Settings > Facility > Rooms).\"\n}",
   "input_tokens": 538,
-  "output_tokens": 248
+  "output_tokens": 248,
+  "latency_ms": 834.862
  }
 }

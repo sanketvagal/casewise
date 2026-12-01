@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out about updating your pharmacy directory. I understand that one of your local pharmacies has closed and you need to remove the outdated entry and add a new custom pharmacy for your patients.\\n\\nA member of our support team is reviewing your request and will get back to you shortly.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 357,
-  "output_tokens": 171
+  "output_tokens": 171,
+  "latency_ms": 800.6809999999999
  }
 }

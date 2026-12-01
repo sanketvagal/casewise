@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for contacting us and letting us know about the difficulty you\u2019re experiencing with assigning incoming lab results while Dr. Smith is out. We understand how important this is for your workflow. A member of our support team is reviewing your request and will follow up with you shortly.\"\n}",
   "input_tokens": 397,
-  "output_tokens": 186
+  "output_tokens": 186,
+  "latency_ms": 635.728
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"draft\":\"Thank you for contacting us. We understand you\u2019d like to know how to route abnormal lab results to covering physicians while the primary doctor is out of the office. A member of our support team is reviewing your request and will follow up with you shortly.\"}",
   "input_tokens": 341,
-  "output_tokens": 171
+  "output_tokens": 171,
+  "latency_ms": 706.93
  }
 }

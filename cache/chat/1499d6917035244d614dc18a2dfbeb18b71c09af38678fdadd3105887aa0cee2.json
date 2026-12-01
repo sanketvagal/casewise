@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for letting us know about the issue you\u2019re experiencing with updating provider identifiers and location addresses. I\u2019m sorry for the inconvenience this is causing.\\n\\nI\u2019ve escalated this to our support team, and a member will be looking into it right away. We\u2019ll keep you posted as we investigate.\\n\\nThank you for your patience.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 332,
-  "output_tokens": 174
+  "output_tokens": 174,
+  "latency_ms": 692.391
  }
 }

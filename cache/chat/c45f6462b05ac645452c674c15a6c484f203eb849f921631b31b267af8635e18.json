@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for contacting us. We understand you\u2019re looking for guidance on the standard protocol for routing abnormal incoming laboratory results to covering physicians for review and electronic sign\u2011off. A member of our support team is reviewing your inquiry and will follow up with you shortly.\"\n}",
   "input_tokens": 348,
-  "output_tokens": 202
+  "output_tokens": 202,
+  "latency_ms": 790.864
  }
 }

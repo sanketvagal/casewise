@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for contacting us about rescheduling a patient appointment and transferring it to a different practitioner while preserving the associated chart notes. I understand how important it is to keep the patient\u2019s information intact.\\n\\nA member of our support team is reviewing your request and will follow up with you shortly.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 320,
-  "output_tokens": 203
+  "output_tokens": 203,
+  "latency_ms": 586.966
  }
 }

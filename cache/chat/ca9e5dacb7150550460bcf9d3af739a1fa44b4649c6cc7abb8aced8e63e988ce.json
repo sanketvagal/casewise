@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"draft\":\"Hello,\\n\\nThank you for bringing the patient portal message routing issue to our attention. We understand how important it is to have clinical messages directed to the appropriate staff members. A member of our support team is reviewing your request and will follow up with you shortly.\\n\\nBest regards,\\n[Support Team]\"}",
   "input_tokens": 346,
-  "output_tokens": 195
+  "output_tokens": 195,
+  "latency_ms": 779.6650000000001
  }
 }

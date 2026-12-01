@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-automated-reminders\",\n  \"reply\": \"First verify each patient\u2019s profile has a verified mobile number and the opt\u2011in for SMS is enabled. Then open **Reports > Message Log** for the affected appointments; if the log shows a \u2018Failed\u2019 status, it may be due to carrier blocking or an unsupported phone number. Also confirm the appointment isn\u2019t marked \u2018Cancelled\u2019 or \u2018Arrived\u2019, as reminders won\u2019t send in those cases. If the numbers and statuses are correct and the log still shows failures, provide the patient IDs and timestamps to support for further investigation.\"\n}",
   "input_tokens": 570,
-  "output_tokens": 214
+  "output_tokens": 214,
+  "latency_ms": 760.9860000000001
  }
 }

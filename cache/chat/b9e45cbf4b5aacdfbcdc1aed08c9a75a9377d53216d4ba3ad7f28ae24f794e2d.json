@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article provides specific troubleshooting steps to diagnose and restart a stalled lab interface feed, directly addressing the reported feed interruption.\"\n}",
   "input_tokens": 573,
-  "output_tokens": 157
+  "output_tokens": 157,
+  "latency_ms": 907.015
  }
 }

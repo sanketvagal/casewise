@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"attach-external-lab-reports\",\n  \"confidence\": 0.97\n}",
   "input_tokens": 813,
-  "output_tokens": 116
+  "output_tokens": 116,
+  "latency_ms": 659.525
  }
 }

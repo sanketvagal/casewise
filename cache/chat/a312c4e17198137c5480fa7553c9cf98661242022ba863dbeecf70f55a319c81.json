@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for bringing this to our attention. I\u2019m sorry to hear that the prescription was sent to the wrong pharmacy due to outdated directory information. A member of our support team is reviewing the issue and will work to correct it as quickly as possible.\\n\\nWe appreciate your patience while we investigate and resolve this matter.\\n\\nIf you have any additional details you\u2019d like to share, please feel free to reply to this message.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 329,
-  "output_tokens": 189
+  "output_tokens": 189,
+  "latency_ms": 721.784
  }
 }

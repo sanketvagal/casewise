@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"draft\":\"Hi there,\\n\\nThank you for contacting us about restricting online booking options. I understand you\u2019d like to limit the visit types and providers that patients can select through the portal. A member of our support team is reviewing your request and will be in touch with you shortly.\\n\\nBest regards,\\n[Your Support Team]\"}",
   "input_tokens": 356,
-  "output_tokens": 179
+  "output_tokens": 179,
+  "latency_ms": 766.667
  }
 }

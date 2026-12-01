@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"troubleshoot-lab-interface\",\n  \"reply\": \"Open Admin\u202f>\u202fInterfaces\u202f>\u202fLab Connectivity, select the vendor and click **Diagnostics** to run a live ping. If the test shows the connection offline, use **Action\u202f>\u202fRestart Service** and wait three minutes for the queue to flush. If the status stays red or results still do not appear, confirm your firewall allows outbound traffic on port\u202f443 to the gateway IP. Should the problem persist, record the event\u2011log error code and include the specimen requisition numbers when you submit a support ticket.\"\n}",
   "input_tokens": 535,
-  "output_tokens": 393
+  "output_tokens": 393,
+  "latency_ms": 934.216
  }
 }

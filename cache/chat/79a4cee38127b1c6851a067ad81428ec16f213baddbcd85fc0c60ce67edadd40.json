@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for reaching out and letting us know about the issue you\u2019re experiencing with the medication substitution alerts. I\u2019m sorry for the inconvenience this has caused you.\\n\\nI\u2019ve escalated this to a member of our support team who specializes in prescription and e\u2011prescribing workflows. They will investigate the problem and work on a resolution.\\n\\nWe\u2019ll keep you updated as soon as we have more information.\\n\\nThank you for your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 392,
-  "output_tokens": 202
+  "output_tokens": 202,
+  "latency_ms": 692.466
  }
 }

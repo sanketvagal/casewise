@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article details the exact administrative path and steps to configure automated delay timers for result release, directly addressing the request.\"\n}",
   "input_tokens": 587,
-  "output_tokens": 155
+  "output_tokens": 155,
+  "latency_ms": 539.6659999999999
  }
 }

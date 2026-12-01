@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Dear [Customer Name],\\n\\nThank you for bringing this prescription transmission issue to our attention. We understand the seriousness of an incorrect medication strength being sent to the pharmacy and appreciate the steps you have already taken with the pharmacist.\\n\\nA member of our support team is now reviewing the transmission logs and investigating how the substitution occurred. We will keep you informed as soon as we have more information.\\n\\nIf you have any additional details that might help our investigation, please feel free to share them.\\n\\nThank you for your patience while we look into this matter.\\n\\nSincerely,\\n[Support Team]\"\n}",
   "input_tokens": 383,
-  "output_tokens": 248
+  "output_tokens": 248,
+  "latency_ms": 831.551
  }
 }

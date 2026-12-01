@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-online-appointment-booking\",\n  \"reply\": \"To enable online booking and restrict it to certain visit types and providers:\\n1. Open **Settings > Patient Portal > Booking Rules** and turn on **Allow Online Appointment Booking**.\\n2. Go to **Scheduling > Visit Types**, pick each visit type you want available, and check **Available Online**.\\n3. Then navigate to **Settings > Schedule > Provider Availability** and select the staff members who should accept online requests.\\nMake sure each provider has an active schedule and their rooms are active under **Settings > Facility > Rooms**.\"\n}",
   "input_tokens": 493,
-  "output_tokens": 236
+  "output_tokens": 236,
+  "latency_ms": 664.403
  }
 }

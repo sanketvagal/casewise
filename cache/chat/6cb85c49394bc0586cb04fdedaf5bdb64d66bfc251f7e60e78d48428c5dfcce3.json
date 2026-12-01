@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for contacting us. We understand you need assistance with tracking and managing denied insurance claims, including using our reporting tools to categorize denials and attach clinical documentation for resubmission. A member of our support team is reviewing your request and will be in touch shortly.\"\n}",
   "input_tokens": 374,
-  "output_tokens": 179
+  "output_tokens": 179,
+  "latency_ms": 573.067
  }
 }

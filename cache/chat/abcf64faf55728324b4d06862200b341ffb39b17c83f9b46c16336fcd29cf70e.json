@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for contacting us. We understand you\u2019ve identified an incorrect fee on your recent statement. A member of our support team is reviewing your account and will follow up with you shortly.\"\n}",
   "input_tokens": 316,
-  "output_tokens": 154
+  "output_tokens": 154,
+  "latency_ms": 531.842
  }
 }

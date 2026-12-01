@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out and letting us know about the potential misattachment of a patient document. We understand how important this is and want to assure you that a member of our support team is reviewing the situation and will follow up with you shortly.\\n\\nIn the meantime, please refrain from making any further changes to the attachment until we provide further guidance.\\n\\nThank you for your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 431,
-  "output_tokens": 272
+  "output_tokens": 272,
+  "latency_ms": 828.707
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"configure-provider-calendar\",\n  \"confidence\": 0.7\n}",
   "input_tokens": 703,
-  "output_tokens": 245
+  "output_tokens": 245,
+  "latency_ms": 942.803
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains how to mark only specific visit types as online eligible and how to designate which providers are available for online booking, directly addressing the request to limit visit types and exclude certain providers.\"\n}",
   "input_tokens": 558,
-  "output_tokens": 216
+  "output_tokens": 216,
+  "latency_ms": 735.63
  }
 }

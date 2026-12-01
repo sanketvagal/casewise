@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"search-update-pharmacy-directory\",\n  \"reply\": \"To change a patient\u2019s preferred pharmacy, go to Patients\u202f>\u202fChart\u202f>\u202fDemographics and open the Pharmacy tab. Click **Search Directory** and look up the pharmacy by name, NPI, or zip code. Choose the correct facility from the results and press **Set as Preferred**. If the new location isn\u2019t in the database, click **Add Custom Pharmacy**, fill in Name, Address, Phone, and Fax, then click **Save Entry**. After adding, refresh the browser (Ctrl+F5 or Cmd+Shift+R) if the pharmacy doesn\u2019t appear in the prescribing drop\u2011down.\"\n}",
   "input_tokens": 563,
-  "output_tokens": 192
+  "output_tokens": 192,
+  "latency_ms": 669.643
  }
 }

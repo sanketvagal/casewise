@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for reaching out. I understand how frustrating it is to lose your medication favorites after the recent update. A member of our support team is reviewing your case.\\n\\nIn the meantime, you can try the following steps to attempt to restore your personal favorites list:\\n\\n1. Navigate to **Tools > Preferences > Restore Defaults**.\\n2. Select **Reload Personal Prescribing Lists** and click **Confirm**.\\n\\nIf the list remains empty after performing these steps, please let us know and we can work with your IT help desk to verify your user profile permissions.\\n\\nWe appreciate your patience while we investigate further.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 548,
-  "output_tokens": 448
+  "output_tokens": 448,
+  "latency_ms": 916.8349999999999
  }
 }

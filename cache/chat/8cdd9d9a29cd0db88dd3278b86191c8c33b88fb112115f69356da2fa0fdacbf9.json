@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for bringing this to our attention. I\u2019m sorry you\u2019re encountering an error when trying to query the state prescription monitoring program. A member of our support team is reviewing the issue.\\n\\nIn the meantime, you can verify a few settings that often resolve this type of error:\\n\\n1. Confirm that your National Provider Identifier (NPI) and DEA numbers are correctly entered in **Settings > Provider Profile**.\\n2. Check the top of the medication workspace for any notification banner indicating that the state PMP gateway is offline. If you see such a banner, please wait about fifteen minutes before attempting the query again.\\n\\nIf those items are already correct and the problem persists, our support specialist will investigate further.\\n\\nThank you for your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 571,
-  "output_tokens": 393
+  "output_tokens": 393,
+  "latency_ms": 1117.916
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for contacting us. I understand how critical it is to have the lab alert thresholds set correctly, especially when patients are waiting. A member of our support team is reviewing your request and will work with you to resolve the issue.\\n\\nIn the meantime, you can verify or adjust the critical lab notification rules by following these steps:\\n\\n1. Navigate to **Clinical > Lab Settings > Critical Alerts**.\\n2. Click **Add Rule** in the top right corner (or edit an existing rule if you need to change parameters).\\n3. Select the target lab test from the dropdown menu (e.g., *Serum Potassium*).\\n4. Enter the desired low and high boundaries in the **Threshold Parameters** fields.\\n5. Check the box for **Instant Staff Notification** and assign the alert to the appropriate role or provider queue.\\n6. Click **Save Rule**.\\n\\nIf alerts are still not routing as expected, please verify that the user profile notifications are enabled under **My Profile > Notifications**, and confirm that the lab vendor\u2019s LOINC code matches the configuration exactly.\\n\\nWe appreciate your patience while we look into this. Please let us know if you need any further assistance.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 601,
-  "output_tokens": 542
+  "output_tokens": 542,
+  "latency_ms": 1688.592
  }
 }

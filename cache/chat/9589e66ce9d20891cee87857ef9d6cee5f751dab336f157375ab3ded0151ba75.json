@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"generate-and-submit-claims\",\n  \"reply\": \"Open the **Validation Queue** tab in Claim Center, locate the flagged claims, and use the editor to correct the secondary\u2011insurance fields. After fixing each error, click **Save & Re\u2011validate**. If the errors persist even with correct data, go to **Billing > Payer Rules** and confirm that the payer\u2019s electronic format requirements are current. Once all claims validate, select them and choose **Batch & Submit**.\"\n}",
   "input_tokens": 591,
-  "output_tokens": 251
+  "output_tokens": 251,
+  "latency_ms": 981.328
  }
 }

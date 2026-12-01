@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"We understand how critical this situation is and appreciate you bringing it to our attention. A member of our support team is now reviewing the issue and will be in touch with you shortly to address the misapplied payments and remittance posting errors.\"\n}",
   "input_tokens": 350,
-  "output_tokens": 152
+  "output_tokens": 152,
+  "latency_ms": 501.70099999999996
  }
 }
