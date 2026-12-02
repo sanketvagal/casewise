@@ -12,3 +12,21 @@
 - [ ] Both tables are committed as results, and their caches are committed
 - [ ] Tests: turning off a component changes the results on a fixture built to show its effect
 - [ ] ADR written for what the ablations showed (or didn't)
+
+## Comments
+
+**2026-11-30, decisions from the grilling session**
+
+- Run on today's system (issue 06 baseline, threshold 0.30); issue 16 re-runs these tables after it lands.
+- Weeks 3–4 only (200 tickets).
+- "Off" means: safety rules: skip the rules node only. Threshold: `NO_CUT_OFF` (2.0), so every best match reaches grounding. Grounding: skip the check, so a match within the threshold drafts straight away. One component off per row, plus the full system.
+- Comparison: gpt-oss-120b (Groq) vs `gemini-3.5-flash-lite`, same prompts and threshold, untuned per provider; invalid-output escalations reported.
+- Gemini judges both rows; Qwen re-judges every Gemini-row auto-reply and that row reports both accuracies. Self-family bias (and Gemini-generated data) disclosed.
+- Cost: list price (dated, sourced) × recorded triage tokens; judge excluded; free tiers noted.
+- Latency: `latency_ms` stored in cache entries (final attempt only, no backoff); old gpt-oss entries backfilled by a timing-only pass that keeps cached answers.
+- `casewise ablations` / `casewise compare` write `eval/ablations/` and `eval/comparison/`; neither appends to `history.jsonl`.
+- One ADR (0009) after the results.
+
+**2026-11-30, progress**
+
+Groq's free-tier daily limit (200k tokens/24h) stopped the latency backfill with 94 gpt-oss calls left. Chose to wait for free quota rather than pay.
