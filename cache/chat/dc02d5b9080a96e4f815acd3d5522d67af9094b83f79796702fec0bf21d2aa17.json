@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out about sending monthly billing statements and updating the reminder text. I\u2019ve passed your request along to a member of our support team, and they\u2019ll be looking into it shortly.\\n\\nWe\u2019ll get back to you as soon as we have more information.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 340,
-  "output_tokens": 191
+  "output_tokens": 191,
+  "latency_ms": 781.142
  }
 }

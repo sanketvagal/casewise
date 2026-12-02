@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-automated-reminders\",\n  \"reply\": \"Please verify that each patient has a verified mobile number or email and that opt\u2011in is enabled in their profile. Then go to Settings\u202f>\u202fCommunications\u202f>\u202fReminders, edit the SMS and Email templates if needed, and ensure the dispatch window is set (24\u201172\u202fhours). Check Reports\u202f>\u202fMessage Log for any \u2018Failed\u2019 entries\u2014if failures are due to carrier blocking, confirm the phone numbers support SMS. Remember reminders are not sent for appointments marked Cancelled or Arrived. If issues persist after these checks, provide the patient IDs and timestamps so we can investigate further.\"\n}",
   "input_tokens": 578,
-  "output_tokens": 236
+  "output_tokens": 236,
+  "latency_ms": 852.113
  }
 }

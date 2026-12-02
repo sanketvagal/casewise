@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for bringing this issue to our attention. I\u2019m sorry to hear that the prescription refill and medication substitution system is crashing for your providers. A member of our support team is now reviewing the situation and will work to resolve it as quickly as possible.\\n\\nWe appreciate your patience while we investigate the cause of the crashes. If you have any additional details or notice any patterns that might help us, please feel free to share them.\\n\\nThank you,\\n[Support Team]\"\n}",
   "input_tokens": 376,
-  "output_tokens": 211
+  "output_tokens": 211,
+  "latency_ms": 730.009
  }
 }

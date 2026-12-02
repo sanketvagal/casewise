@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"configure-critical-lab-alerts\",\n  \"confidence\": 0.86\n}",
   "input_tokens": 773,
-  "output_tokens": 233
+  "output_tokens": 233,
+  "latency_ms": 888.161
  }
 }

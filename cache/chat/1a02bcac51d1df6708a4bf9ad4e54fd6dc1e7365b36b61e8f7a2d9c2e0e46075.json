@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"answers_ticket\":true,\"reason\":\"The article explains how to check and troubleshoot SMS reminder settings, which directly addresses the ticket about patients not receiving reminder messages.\"}",
   "input_tokens": 564,
-  "output_tokens": 128
+  "output_tokens": 128,
+  "latency_ms": 532.869
  }
 }

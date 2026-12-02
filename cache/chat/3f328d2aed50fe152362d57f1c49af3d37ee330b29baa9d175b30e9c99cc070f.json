@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out and letting us know about the difficulty you\u2019re experiencing while trying to update the pharmacy directory and add a custom pharmacy. I\u2019m sorry for the frustration this has caused.\\n\\nA member of our support team is reviewing your case and will be in touch.\\n\\nIn the meantime, you may want to verify the steps outlined in our knowledge\u2011base article on updating patient pharmacy favorites:\\n\\n1. Go to **Patients > Chart > Demographics** and open the **Pharmacy** tab.\\n2. To search the national e\u2011prescribing directory, click **Search Directory** and enter the pharmacy name, NPI, or zip code.\\n3. Choose the correct facility from the results and click **Set as Preferred**.\\n4. If the pharmacy isn\u2019t listed, click **Add Custom Pharmacy**, fill in the required fields (Name, Address, Phone, Fax), and click **Save Entry**.\\n\\n**Troubleshooting tips from the article:**\\n- If the search returns no results, double\u2011check the zip code or try searching by phone number alone.\\n- If a newly added custom pharmacy does not appear in the drop\u2011down when prescribing, refresh your browser cache using `Ctrl+F5` (or `Cmd+Shift+R` on Mac) and make sure all mandatory address fields are completed.\\n\\nIf you\u2019ve already tried these steps and are still encountering the generic database error, our support specialist will investigate further.\\n\\nThank you for your patience, and we\u2019ll be in touch soon.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 645,
-  "output_tokens": 643
+  "output_tokens": 643,
+  "latency_ms": 1614.806
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains how to add a custom pharmacy entry when a location is not found in the directory, directly addressing the ticket's request.\"\n}",
   "input_tokens": 582,
-  "output_tokens": 117
+  "output_tokens": 117,
+  "latency_ms": 643.399
  }
 }

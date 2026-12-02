@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"configure-portal-result-visibility\",\n  \"confidence\": 0.98\n}",
   "input_tokens": 797,
-  "output_tokens": 101
+  "output_tokens": 101,
+  "latency_ms": 446.563
  }
 }

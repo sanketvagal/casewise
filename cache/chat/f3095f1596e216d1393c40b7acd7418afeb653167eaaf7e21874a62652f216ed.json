@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out about tracking claim denials and attaching clinical notes for appeals. I\u2019ve escalated your request to a member of our support team, and they will be reviewing the details shortly.\\n\\nWe appreciate your patience while we look into the appropriate reporting section for denial trends and the process for adding the necessary documentation.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 356,
-  "output_tokens": 204
+  "output_tokens": 204,
+  "latency_ms": 634.735
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out about configuring your data backup schedule and compliance archive settings. I understand that navigating the administration settings can be confusing, and I\u2019m sorry you\u2019re experiencing difficulty with this.\\n\\nI\u2019ve escalated your request to a member of our support team who will review the details and get back to you with the appropriate guidance.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 389,
-  "output_tokens": 181
+  "output_tokens": 181,
+  "latency_ms": 768.23
  }
 }

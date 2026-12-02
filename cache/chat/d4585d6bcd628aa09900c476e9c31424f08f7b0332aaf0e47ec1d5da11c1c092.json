@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"troubleshoot-lab-interface\",\n  \"reply\": \"Please have a System Administrator open Admin\u202f>\u202fInterfaces\u202f>\u202fLab Connectivity, run the Diagnostics ping, and if the status is offline click Action\u202f>\u202fRestart Service. Wait three minutes for the queue to flush and refresh the dashboard. If the status remains red, confirm that your firewall allows outbound traffic on port\u202f443 to the gateway IP, then capture the error code from the event log and include the specimen requisition numbers in a support ticket.\"\n}",
   "input_tokens": 531,
-  "output_tokens": 195
+  "output_tokens": 195,
+  "latency_ms": 660.5490000000001
  }
 }

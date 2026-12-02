@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for contacting us about the medication out\u2011of\u2011stock alert and the process for handling substitution messaging and switching prescriptions within the patient chart. I understand how important it is to manage these situations efficiently.\\n\\nA member of our support team is reviewing your request and will get back to you shortly to assist further.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 354,
-  "output_tokens": 183
+  "output_tokens": 183,
+  "latency_ms": 576.112
  }
 }

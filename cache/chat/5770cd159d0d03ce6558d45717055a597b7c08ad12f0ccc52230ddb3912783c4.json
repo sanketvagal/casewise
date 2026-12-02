@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article provides step\u2011by\u2011step instructions for locating and configuring the delayed release timers for lab results in the patient portal.\"\n}",
   "input_tokens": 654,
-  "output_tokens": 144
+  "output_tokens": 144,
+  "latency_ms": 472.219
  }
 }

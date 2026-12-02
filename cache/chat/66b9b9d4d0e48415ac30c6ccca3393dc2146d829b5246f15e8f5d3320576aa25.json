@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out about updating the credit card on file for your subscription. I understand you\u2019d like to replace the expiring card before the next invoice is generated. A member of our support team is reviewing your request and will be in touch with you shortly.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 367,
-  "output_tokens": 218
+  "output_tokens": 218,
+  "latency_ms": 779.75
  }
 }

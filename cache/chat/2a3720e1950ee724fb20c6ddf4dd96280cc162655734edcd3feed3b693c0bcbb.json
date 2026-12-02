@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"answers_ticket\":true,\"reason\":\"The article explains where to edit text/email reminder wording and schedule, and includes troubleshooting steps for delivery issues, directly addressing the ticket's requests.\"}",
   "input_tokens": 601,
-  "output_tokens": 128
+  "output_tokens": 128,
+  "latency_ms": 641.633
  }
 }

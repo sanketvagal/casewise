@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out. I understand you\u2019d like to verify your data backup frequency settings, locate your signed Business Associate Agreement, and adjust your compliance archive parameters. A member of our support team is reviewing your request and will be in touch shortly.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 352,
-  "output_tokens": 208
+  "output_tokens": 208,
+  "latency_ms": 657.0070000000001
  }
 }

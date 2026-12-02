@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nWe understand you\u2019re having trouble locating a newly opened pharmacy in the directory. A member of our support team is reviewing your request.\\n\\nIn the meantime, you can add a custom pharmacy entry by following these steps:\\n\\n1. Navigate to **Patients > Chart > Demographics** and select the **Pharmacy** tab.\\n2. Click **Add Custom Pharmacy**.\\n3. Complete the required fields (Name, Address, Phone, and Fax).\\n4. Click **Save Entry**.\\n\\nIf the custom pharmacy does not appear in the drop\u2011down menu when prescribing, try refreshing your browser cache using `Ctrl+F5` (or `Cmd+Shift+R` on Mac) and verify that all mandatory address fields were filled out.\\n\\nIf you continue to experience issues, please let us know and we\u2019ll investigate further.\\n\\nThank you for your patience.\"\n}",
   "input_tokens": 633,
-  "output_tokens": 368
+  "output_tokens": 368,
+  "latency_ms": 1572.245
  }
 }

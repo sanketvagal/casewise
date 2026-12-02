@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for contacting us about adding patients to the cancellation waitlist and having the system automatically notify the next person when an opening becomes available. I\u2019ve passed your request along to a member of our support team, and they\u2019ll be reviewing the details.\\n\\nWe\u2019ll be in touch as soon as we have more information.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 332,
-  "output_tokens": 207
+  "output_tokens": 207,
+  "latency_ms": 598.934
  }
 }

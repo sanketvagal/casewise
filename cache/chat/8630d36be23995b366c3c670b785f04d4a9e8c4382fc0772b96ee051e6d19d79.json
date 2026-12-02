@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"search-update-pharmacy-directory\",\n  \"reply\": \"To add a pharmacy that isn\u2019t in the national directory, open the patient\u2019s chart (Patients > Chart > Demographics) and go to the Pharmacy tab. Click **Add Custom Pharmacy**, fill in the required fields (Name, Address, Phone, Fax), and then click **Save Entry**. After saving, you can set it as the patient\u2019s preferred pharmacy. Only staff with Medical Assistant or Provider roles can perform this action.\"\n}",
   "input_tokens": 583,
-  "output_tokens": 165
+  "output_tokens": 165,
+  "latency_ms": 666.1899999999999
  }
 }

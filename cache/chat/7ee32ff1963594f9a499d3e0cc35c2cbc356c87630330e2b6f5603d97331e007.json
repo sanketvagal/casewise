@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for letting us know about the issue you\u2019re encountering with the state prescription monitoring program query. I understand how important this is for your front desk workflow. A member of our support team is reviewing the access errors and will investigate the problem.\\n\\nWe\u2019ll be in touch as soon as we have more information.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 331,
-  "output_tokens": 209
+  "output_tokens": 209,
+  "latency_ms": 775.4440000000001
  }
 }

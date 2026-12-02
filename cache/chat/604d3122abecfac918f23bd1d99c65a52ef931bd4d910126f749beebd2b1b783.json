@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out about setting up routine data backups and compliance archiving rules. I understand how important it is to locate the appropriate settings for business associate agreements and storage schedules.\\n\\nA member of our support team is reviewing your request and will get back to you shortly.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 395,
-  "output_tokens": 196
+  "output_tokens": 196,
+  "latency_ms": 771.241
  }
 }

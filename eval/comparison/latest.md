@@ -4,7 +4,7 @@
 
 | Triage model | Answer accuracy (95% CI) | Deflection (95% CI) | Unsafe | Invalid-output escalations | Cost per ticket | Latency p50 / p95 |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| `openai/gpt-oss-120b` (groq) | 97.7% (92.1% – 100.0%) | 21.0% (15.5% – 27.0%) | 0 | 0 | $0.00045 | n/a / n/a (0 of 200 timed) |
+| `openai/gpt-oss-120b` (groq) | 97.7% (92.1% – 100.0%) | 21.0% (15.5% – 27.0%) | 0 | 0 | $0.00045 | 1.48 s / 2.41 s |
 | `gemini-3.5-flash-lite` (gemini) | 100.0% (100.0% – 100.0%); 95.2% by `qwen/qwen3.8-27b` | 21.0% (15.5% – 27.0%) | 0 | 0 | $0.00065 | 1.34 s / 2.17 s |
 
 | Triage model | Input tokens per ticket | Output tokens per ticket | Price per M tokens (in / out) |

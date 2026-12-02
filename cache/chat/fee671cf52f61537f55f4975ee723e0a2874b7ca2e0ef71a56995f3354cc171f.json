@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out about the electronic lab order rejections and the difficulty attaching the required ICD-10 diagnosis codes. A member of our support team is reviewing your request and will be in touch shortly.\\n\\nWe appreciate your patience.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 391,
-  "output_tokens": 217
+  "output_tokens": 217,
+  "latency_ms": 631.599
  }
 }
