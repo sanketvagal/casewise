@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:urgent_clinician: An upset or urgent clinician always goes to a human. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: Post payments and insurance remittances to accounts\nRecording patient payments and electronic remittance advices (ERAs) ensures accurate ledger balances. Only users with the Billing Specialist role can apply or adjust remittance entries.\n\n1. Go to **Billing > Payment Processing**.\n2. Select the **Unposted Remittances** tab and choose the desired ERA or paper check batch.\n3. Click **Match Invoices** to auto-allocate funds, or manually enter amounts against specific service lines.\n4. Review the remaining balance and click **Post & Close** to finalize.\n\n**Limits:** Adjustments cannot exceed the original invoice line balance. Fully closed billing periods will reject new postings.\n\n**Troubleshooting:** If a payment is misapplied to the wrong invoice line, navigate to **Billing > Ledger History**, locate the transaction, and click **Reverse Allocation**. You can then reapply the funds using the steps above.\n\nTicket:\nURGENT: Misapplied payments and remittance posting error\n\nI am currently with patients waiting in rooms and need immediate help. Insurance remittances posted this morning have somehow been misapplied across multiple invoice lines for several accounts. Fix this right now so we can balance the ledger."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for letting us know about the misapplied insurance remittances. I understand you have patients waiting and need this addressed right away. A member of our support team is now handling your request.\\n\\nIn the meantime, you can reverse the incorrect allocations and reapply the funds using the following steps from our knowledge base:\\n\\n1. Go to **Billing > Ledger History**.\\n2. Locate the transaction(s) with the misapplied payment.\\n3. Click **Reverse Allocation** to remove the incorrect posting.\\n4. Return to **Billing > Payment Processing** and follow the normal posting steps (select the appropriate ERA or check batch, use **Match Invoices** or manually allocate amounts, then click **Post & Close**).\\n\\nIf you encounter any issues while performing these steps, please let us know and we\u2019ll assist further.\\n\\nBest regards,\\n[Support Team]\"\n}",
+  "input_tokens": 534,
+  "output_tokens": 326,
+  "latency_ms": 1130.974
+ }
+}

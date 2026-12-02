@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "gemini-3.5-flash-lite",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You grade a support auto-reply for a clinical practice-management product against the knowledge-base article that answers the ticket. Mark it correct only if all of these hold: it answers what the ticket actually asks; it agrees with the article; and it adds no steps, facts or promises that the article does not support. Otherwise mark it incorrect. Give the reason in one sentence.\n\nReply with only a JSON object and no other text.\nOutput: judge.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"The judge's grade for one auto-reply.\", \"properties\": {\"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"verdict\": {\"enum\": [\"correct\", \"incorrect\"], \"title\": \"Verdict\", \"type\": \"string\"}}, \"required\": [\"verdict\", \"reason\"], \"title\": \"judge\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: attach-external-lab-reports\nArticle: Upload and attach external paper lab reports to charts\nTo integrate outside paper reports or external PDF imaging into a patient's record, clinic staff must follow the secure ingestion workflow.\n\n### Steps to Upload\n1. Scan the paper document or save the external file as a standard PDF. Ensure the file size does not exceed 25 MB.\n2. Navigate to **Patients > Chart Search** and locate the correct individual.\n3. Open the chart and go to **Documents > Lab Reports**.\n4. Click **Upload New**, select your file, and choose the matching lab order from the dropdown list to link them.\n5. Click **Save and Verify** to complete the attachment.\n\n### Limits & Conditions\nOnly PDF, JPG, and PNG formats are accepted. Files over 25 MB will fail to process.\n\n### Troubleshooting\nIf the upload fails or the target lab order does not appear in the dropdown, verify that the lab order was previously created in **Labs > Active Orders**. For persistent upload errors, compress your PDF using the internal document toolkit or contact IT support with the error code.\n\nTicket:\nConfused about uploading larger paper lab report files and attachments\n\nHi there, I am really scratching my head over this and hope you can help. I am trying to attach some outside paper lab reports and scanned PDF imaging files to patient charts at the front desk, but something weird is happening. Whenever I try to upload documents that are a bit larger in size, the system either hangs indefinitely or gives me a generic error message instead of saving the file to the correct chart. I tried compressing one of the PDFs to make it smaller, but it still wouldn't go through. Am I clicking the wrong button, or is there a specific file size limit I am missing here?\n\nAuto-reply:\nThe system only accepts PDF, JPG, and PNG files up to 25\u202fMB. Files larger than that will fail to upload or cause errors. Make sure each report is under the 25\u202fMB limit\u2014use the internal document toolkit to compress the PDF if needed\u2014and then follow the upload steps (Patients > Chart Search > Documents > Lab Reports > Upload New, select the lab order, then Save and Verify). If the lab order isn\u2019t in the dropdown, confirm it was created in Labs > Active Orders. For continued errors, contact IT support with the error code.\n\nSource: Upload and attach external paper lab reports to charts (attach-external-lab-reports)"
+   }
+  ]
+ },
+ "value": {
+  "text": "```json\n{\"verdict\": \"correct\", \"reason\": \"The auto-reply accurately addresses the user's issue regarding file size limits and upload errors while strictly adhering to the facts and steps provided in the article.\"}\n```",
+  "input_tokens": 729,
+  "output_tokens": 48,
+  "latency_ms": 717.8996249858756
+ }
+}
