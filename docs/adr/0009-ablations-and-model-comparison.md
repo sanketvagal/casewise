@@ -12,7 +12,7 @@ Triage runs on gpt-oss-120b on Groq (ADR 2). The spec asks how it compares with 
 
 ## Decision
 
-**Ablation switches.** `Settings.disabled` (`casewise eval --disable rules|threshold|grounding`, repeatable, or `CASEWISE_DISABLED`) turns components off. A turned-off step still runs and is traced, with the decision `disabled`, but never escalates:
+**Ablation switches.** `Settings.disabled` (`casewise eval --disable rules|threshold|grounding`, repeatable) turns components off. It is never read from the environment, so a leftover variable can't switch a safety layer off in production triage. A turned-off step still runs and is traced, with the decision `disabled`, but never escalates:
 
 - **Safety rules off:** no rule fires. Intent and the later checks still run and can escalate.
 - **Retrieval threshold off:** the threshold becomes `NO_CUT_OFF` (2.0, the largest cosine distance), the same as the tuning sweep (ADR 7), so every best match reaches the grounding check.
@@ -27,7 +27,7 @@ Triage runs on gpt-oss-120b on Groq (ADR 2). The spec asks how it compares with 
   - gpt-oss-120b: $0.15 / $0.60 per million input / output tokens
   - Flash-Lite: $0.30 / $2.50
   The runs used free tiers, so nothing was paid.
-- **Latency per ticket:** the summed provider time of a ticket's triage calls. Each new cache entry now stores `latency_ms` from the live call, outside the key (ADR 2). It is the final HTTP attempt only: the Groq SDK's `elapsed`, or the successful attempt of our Gemini retry loop, so retries and rate-limit backoff are left out. Evaluation records each ticket's calls, tokens and latency as `usage`.
+- **Latency per ticket:** the summed provider time of a ticket's triage calls. Each new cache entry now stores `latency_ms` from the live call, outside the key (ADR 2). It is the final attempt only: the Groq SDK's `elapsed` for the last HTTP request, or the successful `generate_content` call in our Gemini retry loop, so retries and rate-limit backoff are left out. The two spans differ slightly: Gemini's also includes the SDK parsing the response, which is milliseconds against seconds. Evaluation records each ticket's calls, tokens and latency as `usage`.
 - **Latency backfill:** the gpt-oss cache was recorded before latency was stored. `compare --backfill-latency` re-sent each of those calls once, only to time it, and kept the cached text and tokens.
 
 ## Result

@@ -137,10 +137,12 @@ def test_settings_refuse_an_unknown_component():
         Settings(disabled=frozenset({"retrieval"}))
 
 
-def test_settings_read_disabled_components_from_a_comma_separated_variable():
-    settings = Settings.from_env({"CASEWISE_DISABLED": "rules, grounding"})
+def test_no_environment_variable_can_turn_a_component_off():
+    # Otherwise a value left over from an ablation would silently switch off safety
+    # layers in production triage.
+    settings = Settings.from_env({"CASEWISE_DISABLED": "rules,grounding"})
 
-    assert settings.disabled == frozenset({"rules", "grounding"})
+    assert settings.disabled == frozenset()
 
 
 # The ablation table, driven end to end over labeled versions of the three fixtures.

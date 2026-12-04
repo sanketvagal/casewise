@@ -65,7 +65,8 @@ def run_ablations(
             settings=replace(settings, disabled=disabled),
         )
         runs[name] = run
-        assert run.intervals is not None
+        if run.intervals is None:
+            raise ValueError(f"The {name!r} ablation run has no confidence intervals")
         rows.append(
             AblationRow(
                 name=name, disabled=sorted(disabled), metrics=run.metrics, intervals=run.intervals

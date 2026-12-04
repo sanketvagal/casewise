@@ -45,7 +45,9 @@ class CachedGateway:
         key = {"kind": "chat", "model": model, "messages": [dict(m) for m in messages]}
         cached = self._read(key)
         if cached is not None:
-            if self._backfill_latency and cached.get("latency_ms") is None:
+            # Timed once: an entry the provider couldn't time keeps latency_ms None and
+            # is not sent again.
+            if self._backfill_latency and "latency_ms" not in cached:
                 timed = self._require_provider(key).chat(model, messages)
                 cached = {**cached, "latency_ms": timed.latency_ms}
                 self._write(key, cached)

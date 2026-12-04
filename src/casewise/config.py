@@ -1,10 +1,14 @@
-"""Configuration. Every setting can be overridden by a ``CASEWISE_*`` environment variable."""
+"""Configuration. Every setting but ``disabled`` can be overridden by a ``CASEWISE_*``
+environment variable."""
 
 from __future__ import annotations
 
 import os
 from dataclasses import dataclass, fields
 from pathlib import Path
+
+_NOT_FROM_ENV = frozenset({"disabled"})
+"""Settings that :meth:`Settings.from_env` never reads."""
 
 COMPONENTS = ("rules", "threshold", "grounding")
 """Triage components an ablation can turn off (ADR 9): the safety rules, the retrieval
@@ -45,7 +49,8 @@ class Settings:
     trace_dir: Path = Path("traces")
     disabled: frozenset[str] = frozenset()
     """Components turned off for an ablation (ADR 9), from :data:`COMPONENTS`. Empty in
-    production. ``CASEWISE_DISABLED`` takes a comma-separated list."""
+    production. Set only by ``casewise eval --disable`` and ``casewise ablations``, never
+    from the environment, so a stray variable can't switch a safety layer off."""
 
     def __post_init__(self) -> None:
         unknown = sorted(set(self.disabled) - set(COMPONENTS))
@@ -62,10 +67,7 @@ class Settings:
         overrides = {}
         for field in fields(cls):
             raw = env.get(f"CASEWISE_{field.name.upper()}")
-            if raw is None:
+            if raw is None or field.name in _NOT_FROM_ENV:
                 continue
-            if isinstance(field.default, frozenset):
-                overrides[field.name] = frozenset(p.strip() for p in raw.split(",") if p.strip())
-            else:
-                overrides[field.name] = type(field.default)(raw)
+            overrides[field.name] = type(field.default)(raw)
         return cls(**overrides)

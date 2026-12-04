@@ -112,3 +112,14 @@ def test_backfill_times_an_old_entry_once_and_keeps_its_text_and_tokens(tmp_path
     assert second == first
     assert retimed.calls == 1
     assert CachedGateway(tmp_path).chat("m", MESSAGES).latency_ms == 80.0
+
+
+def test_backfill_sends_an_entry_the_provider_cannot_time_only_once(tmp_path):
+    CachedGateway(tmp_path, provider=Timed(latency_ms=None)).chat("m", MESSAGES)
+    untimeable = Timed(latency_ms=None)
+    backfill = CachedGateway(tmp_path, provider=untimeable, backfill_latency=True)
+
+    backfill.chat("m", MESSAGES)
+    backfill.chat("m", MESSAGES)
+
+    assert untimeable.calls == 1

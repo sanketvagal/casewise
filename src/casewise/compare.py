@@ -169,7 +169,8 @@ def _row(
             input_tokens * price.input_per_million + output_tokens * price.output_per_million
         ) / 1_000_000
     timed = sorted(u.latency_ms for u in usages if u.latency_ms is not None)
-    assert run.intervals is not None
+    if run.intervals is None:
+        raise ValueError(f"The {contender.chat_model} run has no confidence intervals")
     return ComparisonRow(
         provider=contender.provider,
         chat_model=contender.chat_model,
