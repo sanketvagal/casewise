@@ -135,3 +135,15 @@ A group of at least three escalated tickets that HDBSCAN places together by the 
 
 **Gap recall, gap precision**:
 How well the insights report found the simulated gaps without being told them. Recall: simulated gaps that are the majority topic of a cluster labeled a knowledge-base gap, over all simulated gaps. Precision: clusters labeled a gap whose majority topic is a simulated gap, over all clusters labeled a gap.
+
+## Closing the gaps
+
+**Gap-closing protocol**:
+How the articles the insights report calls for get written (ADR 12). Every cluster labeled a knowledge-base gap gets acted on, largest first. The generator model picks the spec topic it belongs under, then writes a new article for an uncovered topic or a new section for a covered one. Nothing used sees the simulated gaps or weeks 3–4.
+
+**Coverage-derived labels**:
+Labels re-derived from a ticket's topic and the knowledge base being evaluated, by the rule the generator labeled with: a covered topic's article answers its tickets; an uncovered topic's tickets have no answer and must escalate. On the original knowledge base they equal the generated labels.
+_Avoid_: Relabeling (nothing in `labels.jsonl` changes)
+
+**Before and after**:
+The same weeks 3–4 tickets evaluated on the knowledge base before and after the gap-closing articles were written, with everything else fixed. The change in deflection gets a paired bootstrap interval.
