@@ -23,7 +23,7 @@ from casewise.config import Settings
 from casewise.evaluate import EvalResults, LabeledTicket, TicketOutcome, evaluate, score
 from casewise.gateway import ModelGateway
 from casewise.generate import WEEK_1_START
-from casewise.triage import NO_CUT_OFF
+from casewise.triage import NO_CUT_OFF, Ticket
 
 HELD_OUT_START = WEEK_1_START + timedelta(days=14)
 """Where weeks 3-4 begin. No ticket from here on may reach tuning."""
@@ -42,7 +42,7 @@ _DECIDED_BEFORE_THRESHOLD = ("safety_rule:", "invalid_output:intent:")
 
 
 class HeldOutTickets(ValueError):
-    """Tuning was handed a ticket that is not from weeks 1-2."""
+    """Tuning or insights was handed a ticket that is not from weeks 1-2."""
 
 
 class SweepPoint(BaseModel):
@@ -79,7 +79,7 @@ def tune(
     from weeks 3-4.
     """
     settings = settings or Settings()
-    _refuse_held_out(labeled_tickets)
+    refuse_held_out([(t.id, t.ticket) for t in labeled_tickets], purpose="Tuning")
     run = evaluate(
         labeled_tickets,
         gateway=gateway,
@@ -156,22 +156,24 @@ def _point(threshold: float, metrics) -> SweepPoint:
     )
 
 
-def _refuse_held_out(labeled_tickets: Sequence[LabeledTicket]) -> None:
+def refuse_held_out(tickets: Sequence[tuple[str, Ticket]], *, purpose: str) -> None:
+    """Raise :class:`HeldOutTickets` if any ``(id, ticket)`` is not from weeks 1-2.
+    ``purpose`` names what is refusing, for the message."""
     # A timestamp with no time zone can't be placed on either side of the split, so it
     # is refused like an undated one.
     refused = [
-        t.id
-        for t in labeled_tickets
-        if t.ticket.timestamp is None
-        or t.ticket.timestamp.tzinfo is None
-        or t.ticket.timestamp >= HELD_OUT_START
+        id
+        for id, ticket in tickets
+        if ticket.timestamp is None
+        or ticket.timestamp.tzinfo is None
+        or ticket.timestamp >= HELD_OUT_START
     ]
     if refused:
         shown = ", ".join(refused[:5]) + (
             f" and {len(refused) - 5} more" if len(refused) > 5 else ""
         )
         raise HeldOutTickets(
-            f"Tuning only uses weeks 1-2 tickets (before {HELD_OUT_START:%Y-%m-%d}). "
+            f"{purpose} only uses weeks 1-2 tickets (before {HELD_OUT_START:%Y-%m-%d}). "
             f"These are undated, naive (no time zone) or held out: {shown}"
         )
 
