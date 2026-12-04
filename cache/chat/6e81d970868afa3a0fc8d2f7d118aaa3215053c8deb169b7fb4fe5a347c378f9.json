@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: none\n\nTicket:\nConfused about medication substitution workflow\n\nI'm a bit confused about how to handle out-of-stock medication substitutions. When a pharmacy calls saying a drug isn't available, I try to use the alternative therapeutic agent workflow, but the substitution messaging option is grayed out. Where am I supposed to click to route this correctly to the dispensing pharmacy?"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"draft\":\"Hi there,\\n\\nThank you for reaching out and letting us know about the difficulty you\u2019re encountering with the medication substitution workflow. I understand the substitution messaging option is grayed out when you try to use the alternative therapeutic agent workflow.\\n\\nA member of our support team is reviewing your case and will be in touch with you shortly.\\n\\nBest regards,\\n[Support Team]\"}",
+  "input_tokens": 359,
+  "output_tokens": 268,
+  "latency_ms": 782.629
+ }
+}

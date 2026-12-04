@@ -1,0 +1,188 @@
+{
+  "gaps": 15,
+  "found": [
+    "generate-patient-statements",
+    "handle-medication-substitution",
+    "manage-claim-denials-and-appeals",
+    "manage-patient-portal-accounts",
+    "manage-waiting-room-queue",
+    "place-electronic-lab-order"
+  ],
+  "missed": [
+    "create-and-manage-staff-accounts",
+    "manage-cancellation-waitlist",
+    "manage-insurance-fee-schedules",
+    "manage-secure-patient-messages",
+    "reschedule-patient-appointment",
+    "reset-staff-passwords",
+    "review-system-audit-logs",
+    "send-electronic-prescription",
+    "setup-controlled-substances"
+  ],
+  "recall": 0.4,
+  "gap_clusters": 13,
+  "gap_clusters_on_a_gap": 6,
+  "precision": 0.462,
+  "clusters": [
+    {
+      "name": "Out-of-Stock Medication Alert & Substitution Workflow",
+      "label": "kb_gap",
+      "size": 20,
+      "majority_topic": "handle-medication-substitution",
+      "majority_share": 1.0,
+      "is_gap": true
+    },
+    {
+      "name": "Routing abnormal lab results to covering physicians",
+      "label": "kb_gap",
+      "size": 14,
+      "majority_topic": "review-and-sign-lab-results",
+      "majority_share": 1.0,
+      "is_gap": false
+    },
+    {
+      "name": "External Lab Report Upload Failures",
+      "label": "product_defect",
+      "size": 10,
+      "majority_topic": "attach-external-lab-reports",
+      "majority_share": 1.0,
+      "is_gap": false
+    },
+    {
+      "name": "Accessing and exporting security audit logs / configuring compliance archives",
+      "label": "kb_gap",
+      "size": 8,
+      "majority_topic": "configure-data-backup-and-compliance",
+      "majority_share": 0.5,
+      "is_gap": false
+    },
+    {
+      "name": "Duplicate subscription charge on invoice",
+      "label": "kb_gap",
+      "size": 8,
+      "majority_topic": "manage-practice-subscription-billing",
+      "majority_share": 0.5,
+      "is_gap": false
+    },
+    {
+      "name": "Misapplied insurance remittance payments",
+      "label": "kb_gap",
+      "size": 7,
+      "majority_topic": "post-payments-and-remittances",
+      "majority_share": 1.0,
+      "is_gap": false
+    },
+    {
+      "name": "Medication favorites lost after system update",
+      "label": "product_defect",
+      "size": 6,
+      "majority_topic": "manage-medication-favorites",
+      "majority_share": 1.0,
+      "is_gap": false
+    },
+    {
+      "name": "Add custom pharmacy entries to the pharmacy directory",
+      "label": "kb_gap",
+      "size": 5,
+      "majority_topic": "search-update-pharmacy-directory",
+      "majority_share": 1.0,
+      "is_gap": false
+    },
+    {
+      "name": "Electronic lab order rejections due to missing or mismatched ICD-10 codes",
+      "label": "kb_gap",
+      "size": 5,
+      "majority_topic": "place-electronic-lab-order",
+      "majority_share": 1.0,
+      "is_gap": true
+    },
+    {
+      "name": "Patient portal password reset and account lockout issues",
+      "label": "kb_gap",
+      "size": 5,
+      "majority_topic": "manage-patient-portal-accounts",
+      "majority_share": 0.6,
+      "is_gap": true
+    },
+    {
+      "name": "External gateway integration failures",
+      "label": "product_defect",
+      "size": 5,
+      "majority_topic": "process-portal-patient-payments",
+      "majority_share": 0.6,
+      "is_gap": false
+    },
+    {
+      "name": "Online booking provider/visit type restriction not persisting",
+      "label": "product_defect",
+      "size": 4,
+      "majority_topic": "configure-online-appointment-booking",
+      "majority_share": 1.0,
+      "is_gap": false
+    },
+    {
+      "name": "Custom permission role auditing and financial data access control",
+      "label": "kb_gap",
+      "size": 4,
+      "majority_topic": "configure-roles-and-permissions",
+      "majority_share": 0.75,
+      "is_gap": false
+    },
+    {
+      "name": "Denied claim appeal attachment and reporting workflow",
+      "label": "kb_gap",
+      "size": 4,
+      "majority_topic": "manage-claim-denials-and-appeals",
+      "majority_share": 1.0,
+      "is_gap": true
+    },
+    {
+      "name": "Lab interface feed not populating charts",
+      "label": "product_defect",
+      "size": 4,
+      "majority_topic": "troubleshoot-lab-interface",
+      "majority_share": 1.0,
+      "is_gap": false
+    },
+    {
+      "name": "Billing statement template editing",
+      "label": "kb_gap",
+      "size": 3,
+      "majority_topic": "generate-patient-statements",
+      "majority_share": 0.667,
+      "is_gap": true
+    },
+    {
+      "name": "Cross‑patient data exposure in medication substitution, pharmacy directory, and lab order workflows",
+      "label": "product_defect",
+      "size": 3,
+      "majority_topic": "handle-medication-substitution",
+      "majority_share": 0.333,
+      "is_gap": true
+    },
+    {
+      "name": "Digital intake form validation errors",
+      "label": "kb_gap",
+      "size": 3,
+      "majority_topic": "create-online-intake-forms",
+      "majority_share": 1.0,
+      "is_gap": false
+    },
+    {
+      "name": "Waiting Room Queue Column Customization",
+      "label": "kb_gap",
+      "size": 3,
+      "majority_topic": "manage-waiting-room-queue",
+      "majority_share": 1.0,
+      "is_gap": true
+    },
+    {
+      "name": "Pharmacy directory routing and prescription transmission errors",
+      "label": "product_defect",
+      "size": 3,
+      "majority_topic": "search-update-pharmacy-directory",
+      "majority_share": 0.667,
+      "is_gap": false
+    }
+  ]
+}

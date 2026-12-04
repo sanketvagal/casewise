@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error, suspected_outage) Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: none\n\nTicket:\nCritical workflow breakdown regarding medication substitution alerts and out-of-stock messages\n\nOur providers are completely blocked by how the system handles pharmacy alerts for unavailable medications. When an out-of-stock notification arrives in our inbox, clicking the substitution link often leads to a blank screen or a generic error code instead of opening the alternative drug menu. We have tried clearing our browser cache, restarting workstations, and navigating through the main chart instead of the task center, but nothing works. This is causing massive delays in getting maintenance medications to our patients, and we urgently need someone to look into why these messaging pathways are failing."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for bringing this critical issue to our attention. I understand how the medication substitution alerts and out\u2011of\u2011stock messages are impacting your workflow and patient care. A member of our support team is now reviewing the details of the problem.\\n\\nWe will keep you updated as we investigate further.\\n\\nBest regards,\\n[Support Team]\"\n}",
+  "input_tokens": 422,
+  "output_tokens": 174,
+  "latency_ms": 726.872
+ }
+}
