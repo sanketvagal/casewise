@@ -4,14 +4,14 @@
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The evaluation accepts switches to turn off the safety rules, grounding check or retrieval threshold
-- [ ] The ablation table reports the headline numbers for the full system and for each component turned off
-- [ ] The model comparison reports accuracy, deflection, unsafe auto-replies, cost per ticket and latency for each provider
-- [ ] Both tables are committed as results, and their caches are committed
-- [ ] Tests: turning off a component changes the results on a fixture built to show its effect
-- [ ] ADR written for what the ablations showed (or didn't)
+- [x] The evaluation accepts switches to turn off the safety rules, grounding check or retrieval threshold
+- [x] The ablation table reports the headline numbers for the full system and for each component turned off
+- [x] The model comparison reports accuracy, deflection, unsafe auto-replies, cost per ticket and latency for each provider
+- [x] Both tables are committed as results, and their caches are committed
+- [x] Tests: turning off a component changes the results on a fixture built to show its effect
+- [x] ADR written for what the ablations showed (or didn't)
 
 ## Comments
 
@@ -35,3 +35,7 @@ Groq's free-tier daily limit (200k tokens/24h) stopped the latency backfill with
 
 - The comparison is complete, gpt-oss latency backfill included.
 - Ablations are partly recorded (Groq daily limit again): rules off 200/200, grounding off 199/200, threshold off 137/200. Re-running `casewise ablations` resumes from the cache.
+
+**2026-12-03, done**
+
+All ablation rows recorded; both tables replay identically with no API key. Results and reasoning in ADR 9: every layer stops at least one unsafe reply the others miss (rules 3, threshold 2, grounding 1), and gpt-oss-120b stays the triage model (same deflection and safety as Gemini Flash-Lite, ~30% cheaper per ticket, keeps the judge cross-family).
