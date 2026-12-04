@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out about reviewing your custom security roles and permission audits. I understand the importance of ensuring that billing staff have the appropriate access while protecting sensitive clinical notes.\\n\\nA member of our support team is looking into your request and will be in touch with you shortly.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 353,
-  "output_tokens": 185
+  "output_tokens": 185,
+  "latency_ms": 578.628
  }
 }

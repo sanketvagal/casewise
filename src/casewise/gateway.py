@@ -15,6 +15,10 @@ class ChatResult:
     text: str
     input_tokens: int
     output_tokens: int
+    latency_ms: float | None = None
+    """Wall-clock time of the provider request that produced this answer, without
+    retries or backoff. ``None`` when not measured: fakes, and cache entries recorded
+    before latency was stored (ADR 2)."""
 
 
 class ModelGateway(Protocol):

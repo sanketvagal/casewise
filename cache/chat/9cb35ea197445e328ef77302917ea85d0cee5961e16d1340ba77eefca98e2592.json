@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for letting us know about the issue with Dr. Smith's schedule showing incorrect working hours for next week. A member of our support team is reviewing the situation and will work on resolving it.\\n\\nWe\u2019ll keep you posted on any updates.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 322,
-  "output_tokens": 236
+  "output_tokens": 236,
+  "latency_ms": 742.995
  }
 }

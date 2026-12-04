@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for bringing this to our attention. I understand that lab results that normally arrive in your incoming queue have not been appearing since Tuesday, despite the integration indicator showing a green connection. A member of our support team is currently reviewing the situation.\\n\\nWe\u2019ll keep you informed as we investigate.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 416,
-  "output_tokens": 209
+  "output_tokens": 209,
+  "latency_ms": 845.376
  }
 }

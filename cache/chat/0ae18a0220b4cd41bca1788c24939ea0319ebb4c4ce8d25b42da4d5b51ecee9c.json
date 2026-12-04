@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"intent\":\"manage-practice-subscription-billing\",\"confidence\":0.96}",
   "input_tokens": 743,
-  "output_tokens": 111
+  "output_tokens": 111,
+  "latency_ms": 518.764
  }
 }

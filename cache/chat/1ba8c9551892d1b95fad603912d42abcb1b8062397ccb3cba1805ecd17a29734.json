@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out and letting us know about the issue you\u2019re experiencing with the medication history lookup. I understand how important it is to have that information quickly, especially when you have a patient waiting.\\n\\nI\u2019ve escalated this to a member of our support team who is now reviewing the problem. They will investigate the connection timeout you\u2019re seeing and work on a resolution.\\n\\nWe\u2019ll keep you updated as soon as we have more information.\\n\\nThank you for your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 391,
-  "output_tokens": 210
+  "output_tokens": 210,
+  "latency_ms": 735.803
  }
 }

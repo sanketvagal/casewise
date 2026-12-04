@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for bringing this to our attention. I\u2019m sorry to hear about the duplicate charge on your recent invoice. A member of our support team is reviewing the issue and will follow up with you shortly.\\n\\nWe appreciate your patience while we investigate this matter.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 350,
-  "output_tokens": 183
+  "output_tokens": 183,
+  "latency_ms": 584.948
  }
 }

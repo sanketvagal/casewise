@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-online-appointment-booking\",\n  \"reply\": \"1. Open **Settings > Patient Portal > Booking Rules** and turn on **Allow Online Appointment Booking**.\\n2. Go to **Scheduling > Visit Types**. For each visit type you want to allow, check **Available Online**; for procedures and any other types you want to block, leave the box unchecked.\\n3. Open **Settings > Schedule > Provider Availability** and select only the providers whose schedules should be visible for online booking.\\n4. Ensure the providers you selected have published schedule templates and active rooms (see the troubleshooting note if a provider is missing).\\nPatients will now be able to book only the enabled visit types with the designated providers, and procedures will not appear in the portal.\"\n}",
   "input_tokens": 482,
-  "output_tokens": 339
+  "output_tokens": 339,
+  "latency_ms": 998.6650000000001
  }
 }

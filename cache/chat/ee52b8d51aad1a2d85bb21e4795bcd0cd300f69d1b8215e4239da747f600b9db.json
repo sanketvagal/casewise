@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out to us regarding the workflow for handling pharmacy notifications when a prescribed medication is out of stock and submitting alternative therapeutic agent substitutions. A member of our support team is reviewing your request and will be in touch to assist you further.\\n\\nWe appreciate your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 345,
-  "output_tokens": 242
+  "output_tokens": 242,
+  "latency_ms": 748.684
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for reaching out and letting us know about the missing lab results from Quest. I understand how important this is for your workflow. A member of our support team is reviewing the issue and will investigate the connection on your behalf.\"\n}",
   "input_tokens": 407,
-  "output_tokens": 114
+  "output_tokens": 114,
+  "latency_ms": 750.481
  }
 }

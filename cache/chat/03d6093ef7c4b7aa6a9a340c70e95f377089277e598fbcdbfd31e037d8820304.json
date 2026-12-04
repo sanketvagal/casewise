@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out about the access error you're encountering when trying to view a patient's prescription history. I understand how important this is for your workflow. A member of our support team is reviewing your case and will be in touch to assist you further.\\n\\nWe appreciate your patience while we investigate this issue.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 327,
-  "output_tokens": 166
+  "output_tokens": 166,
+  "latency_ms": 602.629
  }
 }

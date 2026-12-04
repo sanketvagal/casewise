@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for letting us know about the issue with the waiting room queue display resetting the column layout. I understand how frustrating that can be, and I\u2019ve escalated this to our support team. A member of our team is now looking into it.\\n\\nWe\u2019ll keep you updated as we investigate further.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 376,
-  "output_tokens": 254
+  "output_tokens": 254,
+  "latency_ms": 753.5269999999999
  }
 }

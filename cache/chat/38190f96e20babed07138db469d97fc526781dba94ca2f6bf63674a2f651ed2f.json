@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for bringing this to our attention. I\u2019m sorry to hear that the prescription was sent to a closed pharmacy due to the directory overriding your selection. I understand how frustrating this must be for you and your patient.\\n\\nI\u2019ve escalated this issue to our support team, and a specialist will be reviewing the details right away. We\u2019ll investigate why the directory behaved this way and work on a resolution.\\n\\nIf you have any additional information that might help us, please feel free to share it.\\n\\nThank you for your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 389,
-  "output_tokens": 240
+  "output_tokens": 240,
+  "latency_ms": 842.831
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains how to troubleshoot delivery failures and how to access and edit reminder templates and timing, directly addressing both requests in the ticket.\"\n}",
   "input_tokens": 648,
-  "output_tokens": 135
+  "output_tokens": 135,
+  "latency_ms": 491.831
  }
 }

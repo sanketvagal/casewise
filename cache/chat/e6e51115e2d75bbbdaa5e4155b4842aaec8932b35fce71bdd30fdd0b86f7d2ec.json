@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article details how to review and correct validation errors in the Validation Queue and provides troubleshooting steps for persistent errors, directly addressing the request to clear validation errors for daily batch submissions.\"\n}",
   "input_tokens": 591,
-  "output_tokens": 231
+  "output_tokens": 231,
+  "latency_ms": 1060.6390000000001
  }
 }

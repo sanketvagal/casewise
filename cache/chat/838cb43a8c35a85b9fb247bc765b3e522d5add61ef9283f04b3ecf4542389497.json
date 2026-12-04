@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for contacting us about the denied insurance claims, the appeals process, and the reporting tools. We understand that you need assistance attaching supporting clinical documentation in the billing module, re\u2011filing the claims, and using the built\u2011in reporting features to monitor denial trends.\\n\\nA member of our support team is reviewing your request and will be in touch with you shortly to provide the appropriate guidance.\\n\\nThank you for your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 390,
-  "output_tokens": 230
+  "output_tokens": 230,
+  "latency_ms": 746.878
  }
 }

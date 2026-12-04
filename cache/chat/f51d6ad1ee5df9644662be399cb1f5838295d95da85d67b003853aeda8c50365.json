@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out about the issue you're experiencing with transmitting the electronic prescription. I understand how important it is to get this resolved quickly. A member of our support team is reviewing the details of the pharmacy information and the transmission error you described, and will be in touch to assist further.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 363,
-  "output_tokens": 174
+  "output_tokens": 174,
+  "latency_ms": 812.691
  }
 }

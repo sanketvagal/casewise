@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out about handling pharmacy notices when a prescribed medication is out of stock and sending a substitution through the system. I understand how important this is for your workflow. A member of our support team is reviewing your request and will be in touch with you shortly.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 332,
-  "output_tokens": 226
+  "output_tokens": 226,
+  "latency_ms": 907.021
  }
 }

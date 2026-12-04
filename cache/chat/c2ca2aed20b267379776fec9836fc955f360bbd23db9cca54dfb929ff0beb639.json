@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"intent\":\"post-payments-and-remittances\",\"confidence\":0.98}",
   "input_tokens": 733,
-  "output_tokens": 94
+  "output_tokens": 94,
+  "latency_ms": 703.832
  }
 }

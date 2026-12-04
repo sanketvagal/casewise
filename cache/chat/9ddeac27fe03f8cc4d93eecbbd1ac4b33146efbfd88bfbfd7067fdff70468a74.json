@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for contacting us. I understand you\u2019re seeing missing electronic lab results in patient charts and want to verify that the interface connection is functioning correctly. A member of our support team is reviewing your request.\\n\\nIn the meantime, you can use the administrative console to check the lab interface and restart the feed if needed:\\n\\n1. Navigate to **Admin > Interfaces > Lab Connectivity**.\\n2. Locate the affected vendor in the active connections list.\\n3. Click **Diagnostics** to run a live ping test.\\n4. If the status reads *offline*, select **Action > Restart Service**.\\n5. Wait three minutes for the queue to flush, then refresh the dashboard.\\n\\nIf the connection status remains red after a manual restart, please verify that your local firewall permits outbound traffic on port\u202f443 to the designated gateway IP. Should results still fail to appear, note the error code shown in the event log and be prepared to provide the specimen requisition numbers for the missing labs when we follow up.\\n\\nWe\u2019ll investigate further and keep you updated.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 563,
-  "output_tokens": 479
+  "output_tokens": 479,
+  "latency_ms": 1280.183
  }
 }

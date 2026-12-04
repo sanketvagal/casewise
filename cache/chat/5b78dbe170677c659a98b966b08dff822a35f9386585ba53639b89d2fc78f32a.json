@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"intent\":\"create-online-intake-forms\",\"confidence\":0.97}",
   "input_tokens": 756,
-  "output_tokens": 91
+  "output_tokens": 91,
+  "latency_ms": 384.549
  }
 }

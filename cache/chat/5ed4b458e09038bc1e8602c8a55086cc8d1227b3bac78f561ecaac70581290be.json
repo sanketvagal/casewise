@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out. We understand you\u2019d like guidance on handling pharmacy alerts for out\u2011of\u2011stock medications and performing therapeutic substitutions in the system. A member of our support team is reviewing your request and will be in touch shortly.\\n\\nWe appreciate your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 349,
-  "output_tokens": 194
+  "output_tokens": 194,
+  "latency_ms": 661.4440000000001
  }
 }

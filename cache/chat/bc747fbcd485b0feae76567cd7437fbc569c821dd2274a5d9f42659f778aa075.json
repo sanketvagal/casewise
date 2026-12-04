@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"answers_ticket\": true, \"reason\": \"The article explains how to add custom pharmacies by using the Add Custom Pharmacy option and completing required fields, directly addressing the request to manually create custom entries.\"}",
   "input_tokens": 588,
-  "output_tokens": 151
+  "output_tokens": 151,
+  "latency_ms": 605.102
  }
 }

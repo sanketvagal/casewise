@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for bringing this to our attention. I understand how concerning a duplicate charge can be, especially for a solo practice. A member of our support team is reviewing the details of your invoice and will follow up with you regarding this matter.\\n\\nWe appreciate your patience while we investigate.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 356,
-  "output_tokens": 195
+  "output_tokens": 195,
+  "latency_ms": 764.9449999999999
  }
 }

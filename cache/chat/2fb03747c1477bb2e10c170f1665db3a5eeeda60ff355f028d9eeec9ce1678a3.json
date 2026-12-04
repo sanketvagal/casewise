@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for letting us know about the credit card payment issues patients are experiencing on the portal. A member of our support team is reviewing the situation and will investigate further.\\n\\nWe appreciate your patience while we work on this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 338,
-  "output_tokens": 200
+  "output_tokens": 200,
+  "latency_ms": 879.325
  }
 }

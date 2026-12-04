@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"configure-automated-reminders\",\n  \"confidence\": 0.85\n}",
   "input_tokens": 704,
-  "output_tokens": 144
+  "output_tokens": 144,
+  "latency_ms": 388.262
  }
 }

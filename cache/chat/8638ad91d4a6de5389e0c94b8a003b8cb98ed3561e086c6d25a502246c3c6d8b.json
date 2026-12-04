@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out about tracking and reporting on denied claims. We understand you\u2019d like to see denial trends over the past few months. A member of our support team is reviewing your request and will follow up with you shortly.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 341,
-  "output_tokens": 199
+  "output_tokens": 199,
+  "latency_ms": 829.619
  }
 }

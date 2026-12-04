@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for contacting us. I understand you\u2019re seeing pharmacy renewal requests create a note rather than updating the patient\u2019s active medication list. A member of our support team is reviewing your case.\\n\\nIn the meantime, you can try the following steps to ensure renewals are linked to the active medication list:\\n\\n1. Navigate to **Clinical > Pharmacy Queue**.\\n2. Select the **Renewal Requests** tab to view pending items.\\n3. Click the patient\u2019s name to open the request and review the proposed medication against their chart.\\n4. Choose **Approve** (or **Deny** / **Modify** as appropriate). Approving will automatically update the patient\u2019s active medication list.\\n\\nIf an approved renewal still does not appear on the active medication list, verify the pharmacy transmission in **Reports > Audit Trail**. If the status shows an error, you may need to manually add the medication via **Charts > Medications** and then contact support for further assistance.\\n\\nWe appreciate your patience while we investigate this further.\"\n}",
   "input_tokens": 550,
-  "output_tokens": 393
+  "output_tokens": 393,
+  "latency_ms": 1440.223
  }
 }

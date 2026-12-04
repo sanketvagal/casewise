@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"configure-data-backup-and-compliance\",\n  \"confidence\": 0.97\n}",
   "input_tokens": 725,
-  "output_tokens": 146
+  "output_tokens": 146,
+  "latency_ms": 716.861
  }
 }

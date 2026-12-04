@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article details allocating payments across multiple invoice lines and includes troubleshooting steps to reverse and correctly reapply misapplied remittances, directly addressing the ticket's request.\"\n}",
   "input_tokens": 547,
-  "output_tokens": 223
+  "output_tokens": 223,
+  "latency_ms": 842.696
  }
 }

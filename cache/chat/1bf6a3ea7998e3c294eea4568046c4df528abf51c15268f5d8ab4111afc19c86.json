@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"answers_ticket\": true, \"reason\": \"The article explains exactly how to restrict visit types and provider availability for online booking by configuring booking rules, visit type settings, and provider availability.\"}",
   "input_tokens": 576,
-  "output_tokens": 141
+  "output_tokens": 141,
+  "latency_ms": 659.038
  }
 }

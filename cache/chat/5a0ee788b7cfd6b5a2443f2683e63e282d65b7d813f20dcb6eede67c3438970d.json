@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"configure-online-appointment-booking\",\n  \"confidence\": 0.97\n}",
   "input_tokens": 737,
-  "output_tokens": 97
+  "output_tokens": 97,
+  "latency_ms": 505.90100000000007
  }
 }

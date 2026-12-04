@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out. I understand you\u2019re experiencing issues when trying to upload larger paper lab report files to patient charts. A member of our support team is reviewing your case.\\n\\nIn the meantime, you may want to verify the following steps and limits for uploading external lab reports:\\n\\n1. Ensure the document is saved as a PDF (or JPG/PNG) and that the file size does not exceed **25\u202fMB**. Files larger than this limit will fail to process.\\n2. Scan or save the file, then go to **Patients > Chart Search** and locate the patient.\\n3. Open the chart, navigate to **Documents > Lab Reports**, and click **Upload New**.\\n4. Select your file and choose the appropriate lab order from the dropdown list.\\n5. Click **Save and Verify** to complete the attachment.\\n\\nIf the upload still fails after confirming the file is under 25\u202fMB, you may need to further compress the PDF using your internal document toolkit or check that the corresponding lab order exists in **Labs > Active Orders**.\\n\\nWe\u2019ll continue to investigate the issue and will follow up with any additional information.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 642,
-  "output_tokens": 413
+  "output_tokens": 413,
+  "latency_ms": 1862.922
  }
 }

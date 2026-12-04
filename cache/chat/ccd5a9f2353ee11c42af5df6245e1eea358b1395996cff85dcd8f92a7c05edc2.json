@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-automated-reminders\",\n  \"reply\": \"You can review and adjust your reminder settings by going to **Settings > Communications > Reminders**, where you can set the dispatch window (24\u201172\u202fhours before the visit) and edit the SMS template. To check whether messages were sent, open **Reports > Message Log** and look for the delivery status of each reminder. Also verify that each patient\u2019s profile has the communication opt\u2011in enabled.\"\n}",
   "input_tokens": 584,
-  "output_tokens": 191
+  "output_tokens": 191,
+  "latency_ms": 663.208
  }
 }

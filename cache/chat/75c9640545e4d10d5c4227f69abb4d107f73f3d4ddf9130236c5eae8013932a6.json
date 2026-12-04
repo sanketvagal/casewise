@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out. I understand you\u2019re looking to add a new nurse to the system and deactivate a provider who has left. A member of our support team is reviewing your request and will be in touch with you shortly.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 342,
-  "output_tokens": 217
+  "output_tokens": 217,
+  "latency_ms": 777.889
  }
 }

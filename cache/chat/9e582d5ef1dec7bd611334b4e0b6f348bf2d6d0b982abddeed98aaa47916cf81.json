@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"answers_ticket\":true,\"reason\":\"The article directly explains how to check the lab interface status, run diagnostics, and restart the feed to resolve missing lab results, which addresses the user's request.\"}",
   "input_tokens": 622,
-  "output_tokens": 223
+  "output_tokens": 223,
+  "latency_ms": 994.089
  }
 }

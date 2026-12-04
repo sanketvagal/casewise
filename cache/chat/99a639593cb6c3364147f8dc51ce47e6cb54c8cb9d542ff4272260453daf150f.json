@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"We understand how urgent this situation is, and a member of our support team is handling your request.\\n\\nIn the meantime, you may want to verify the online booking configuration:\\n1. Go to **Settings > Patient Portal > Booking Rules** and ensure the settings reflect your intended availability.\\n2. Under **Settings > Schedule > Provider Availability**, confirm that only the staff members who should accept online requests are designated.\\n3. Check each visit type in **Scheduling > Visit Types** and make sure the **Available Online** box is checked only for the appropriate visit types.\\n4. If a provider is still appearing for all schedules, verify that their schedule template is published and that their assigned rooms are active under **Settings > Facility > Rooms**.\\n\\nIf you need further assistance, our support team will continue to investigate this issue.\"\n}",
   "input_tokens": 531,
-  "output_tokens": 485
+  "output_tokens": 485,
+  "latency_ms": 1700.4969999999998
  }
 }

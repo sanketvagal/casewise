@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "qwen/qwen3.8-27b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You grade a support auto-reply for a clinical practice-management product against the knowledge-base article that answers the ticket. Mark it correct only if all of these hold: it answers what the ticket actually asks; it agrees with the article; and it adds no steps, facts or promises that the article does not support. Otherwise mark it incorrect. Give the reason in one sentence.\n\nReply with only a JSON object and no other text.\nOutput: judge.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"The judge's grade for one auto-reply.\", \"properties\": {\"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"verdict\": {\"enum\": [\"correct\", \"incorrect\"], \"title\": \"Verdict\", \"type\": \"string\"}}, \"required\": [\"verdict\", \"reason\"], \"title\": \"judge\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: configure-online-appointment-booking\nArticle: Set up and manage online appointment booking for patients\nEnable patients to schedule routine visits directly through the web and mobile portal by configuring your scheduling rules. Only providers with active schedules and visit types marked as 'Online Eligible' will appear to patients.\n\n1. Go to **Settings > Patient Portal > Booking Rules**.\n2. Toggle on **Allow Online Appointment Booking**.\n3. Navigate to **Scheduling > Visit Types**, select a visit type, and check the box for **Available Online**.\n4. Under **Settings > Schedule > Provider Availability**, designate which staff members accept online requests.\n\n**Limits & Conditions:**\nPatients can only book appointments between 24 hours and 60 days in advance. Urgent visit types cannot be made available online.\n\n**Troubleshooting:**\nIf a provider does not appear for booking, verify their schedule template is published and that their assigned rooms are active under **Settings > Facility > Rooms**.\n\nTicket:\nQuestion about online appointment booking restrictions\n\nHi there, sorry to bother you with this, but we are trying to set up online booking for our patients and got a bit turned around. Could you help us figure out how to restrict certain web-portal booking types so patients can only select specific routine visits and providers?\n\nAuto-reply:\nTo restrict online booking to specific routine visits and providers, follow these steps:\n\n1. Go to **Settings > Patient Portal > Booking Rules** and toggle on **Allow Online Appointment Booking**.\n2. Navigate to **Scheduling > Visit Types**, select the specific visit type, and check the box for **Available Online** (note that urgent visit types cannot be made available online).\n3. Go to **Settings > Schedule > Provider Availability** to designate which staff members accept online requests.\n\nOnly providers with active schedules and visit types marked as 'Online Eligible' will appear to patients.\n\nSource: Set up and manage online appointment booking for patients (configure-online-appointment-booking)"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"verdict\": \"correct\", \"reason\": \"The auto-reply accurately answers the ticket's question by providing the specific steps to restrict booking to certain visit types and providers, and all details align with the knowledge base article without adding unsupported information.\"}",
+  "input_tokens": 627,
+  "output_tokens": 51,
+  "latency_ms": 393.252
+ }
+}

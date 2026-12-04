@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out and letting us know about the validation error you\u2019re encountering on the phone number field when publishing your intake questionnaire. I\u2019ve escalated this to a member of our support team, and they will review your questionnaire setup.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 454,
-  "output_tokens": 250
+  "output_tokens": 250,
+  "latency_ms": 720.5500000000001
  }
 }

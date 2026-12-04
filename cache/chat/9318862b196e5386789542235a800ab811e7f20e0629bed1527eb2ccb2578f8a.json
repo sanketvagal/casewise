@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"search-update-pharmacy-directory\",\n  \"reply\": \"To add a custom pharmacy, open the patient\u2019s chart (Patients\u202f>\u202fChart\u202f>\u202fDemographics) and select the Pharmacy tab. Click **Add Custom Pharmacy**, enter the required fields (Name, Address, Phone, Fax), and then click **Save Entry**. Only staff with Medical Assistant or Provider roles can do this, and the entry will be limited to your clinic\u2019s database until verified by network administrators.\"\n}",
   "input_tokens": 550,
-  "output_tokens": 201
+  "output_tokens": 201,
+  "latency_ms": 620.269
  }
 }

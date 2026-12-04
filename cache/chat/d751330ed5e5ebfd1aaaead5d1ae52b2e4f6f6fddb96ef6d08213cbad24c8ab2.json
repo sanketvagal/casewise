@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article outlines step-by-step procedures for reviewing validation errors, correcting them, and re\u2011validating claims before batching and submission, directly addressing the user's request.\"\n}",
   "input_tokens": 648,
-  "output_tokens": 160
+  "output_tokens": 160,
+  "latency_ms": 775.711
  }
 }

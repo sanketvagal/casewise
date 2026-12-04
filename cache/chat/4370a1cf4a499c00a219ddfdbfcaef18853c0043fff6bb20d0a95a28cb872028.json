@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out and letting us know about the issue you\u2019re encountering with token authentication during your controlled substance prescribing setup. I\u2019m sorry for the inconvenience this has caused.\\n\\nI\u2019ve escalated your case to our support team, and a member will review the details and get back to you.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 414,
-  "output_tokens": 264
+  "output_tokens": 264,
+  "latency_ms": 758.4340000000001
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"search-update-pharmacy-directory\",\n  \"confidence\": 0.78\n}",
   "input_tokens": 745,
-  "output_tokens": 215
+  "output_tokens": 215,
+  "latency_ms": 1201.391
  }
 }

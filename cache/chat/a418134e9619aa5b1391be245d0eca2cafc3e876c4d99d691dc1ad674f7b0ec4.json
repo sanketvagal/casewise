@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": false,\n  \"reason\": \"The article explains how to configure roles and assign existing users, but does not cover creating a new staff profile for the medical assistant.\"\n}",
   "input_tokens": 542,
-  "output_tokens": 274
+  "output_tokens": 274,
+  "latency_ms": 494.632
  }
 }

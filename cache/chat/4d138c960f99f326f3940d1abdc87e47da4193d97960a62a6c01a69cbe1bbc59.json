@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"other\",\n  \"confidence\": 0.97\n}",
   "input_tokens": 704,
-  "output_tokens": 87
+  "output_tokens": 87,
+  "latency_ms": 345.085
  }
 }

@@ -1,5 +1,6 @@
 """The live provider clients: timeouts and which errors are retried."""
 
+import datetime
 import types as pytypes
 
 import pytest
@@ -54,31 +55,44 @@ def test_gemini_retries_a_transport_error_from_either_http_library(monkeypatch, 
 
     assert result.text == "ok"
     assert len(calls) == 2
+    # Timed from the successful attempt only, so the failed one and the backoff are out.
+    assert result.latency_ms is not None and result.latency_ms < 1000
 
 
 def groq_requests(monkeypatch, model):
     sent = []
 
-    class FakeCompletions:
+    class FakeRawCompletions:
         def create(self, **kwargs):
             sent.append(kwargs)
             message = pytypes.SimpleNamespace(content='{"ok": true}')
             usage = pytypes.SimpleNamespace(prompt_tokens=1, completion_tokens=1)
-            return pytypes.SimpleNamespace(choices=[pytypes.SimpleNamespace(message=message)],
-                                           usage=usage)  # fmt: skip
+            parsed = pytypes.SimpleNamespace(
+                choices=[pytypes.SimpleNamespace(message=message)], usage=usage
+            )
+            return pytypes.SimpleNamespace(
+                parse=lambda: parsed, elapsed=datetime.timedelta(milliseconds=250)
+            )
 
     class FakeGroq:
         def __init__(self, **kwargs):
-            self.chat = pytypes.SimpleNamespace(completions=FakeCompletions())
+            completions = pytypes.SimpleNamespace(with_raw_response=FakeRawCompletions())
+            self.chat = pytypes.SimpleNamespace(completions=completions)
 
     monkeypatch.setenv("GROQ_API_KEY", "test")
     monkeypatch.setattr(groq, "Groq", FakeGroq)
-    live._groq_chat()(model, [{"role": "user", "content": "hi"}])
-    return sent[0]
+    result = live._groq_chat()(model, [{"role": "user", "content": "hi"}])
+    return sent[0], result
+
+
+def test_a_groq_answer_carries_the_final_attempts_latency(monkeypatch):
+    _, result = groq_requests(monkeypatch, "openai/gpt-oss-120b")
+
+    assert result.latency_ms == pytest.approx(250)
 
 
 def test_gpt_oss_on_groq_reasons_at_the_pinned_effort_with_the_reasoning_text_hidden(monkeypatch):
-    request = groq_requests(monkeypatch, "openai/gpt-oss-120b")
+    request, _ = groq_requests(monkeypatch, "openai/gpt-oss-120b")
 
     assert request["reasoning_effort"] == live.GROQ_REASONING_EFFORT
     assert request["include_reasoning"] is False
@@ -89,7 +103,7 @@ def test_gpt_oss_on_groq_reasons_at_the_pinned_effort_with_the_reasoning_text_hi
 def test_the_qwen_second_judge_answers_without_reasoning_and_with_capped_output(monkeypatch):
     # Groq's free tier allows Qwen 1,000 output tokens a minute and reserves max_tokens
     # per request, so an uncapped reasoning request can never be served.
-    request = groq_requests(monkeypatch, "qwen/qwen3.8-27b")
+    request, _ = groq_requests(monkeypatch, "qwen/qwen3.8-27b")
 
     assert request["reasoning_effort"] == "none"
     assert request["max_tokens"] == live.GROQ_MODEL_OPTIONS["qwen/qwen3.8-27b"]["max_tokens"]

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out and letting us know about the validation errors you\u2019re encountering on the medical history section of your custom intake form. I understand the issue is occurring near the insurance upload block despite all required toggles being checked.\\n\\nA member of our support team is reviewing the details of your setup and will be in touch to help resolve this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 384,
-  "output_tokens": 276
+  "output_tokens": 276,
+  "latency_ms": 555.157
  }
 }

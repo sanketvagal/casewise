@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains how to adjust reminder timing and provides troubleshooting steps for delivery failures, directly addressing the request to fix and adjust automated text reminders.\"\n}",
   "input_tokens": 594,
-  "output_tokens": 218
+  "output_tokens": 218,
+  "latency_ms": 768.359
  }
 }

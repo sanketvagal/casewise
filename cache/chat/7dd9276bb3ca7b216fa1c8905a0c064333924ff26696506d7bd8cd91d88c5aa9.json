@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for letting us know about the staff member who is locked out of their account. I understand how frustrating frequent password issues can be. A member of our support team is reviewing this request and will work on resetting the password.\\n\\nWe\u2019ll keep you updated as we make progress.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 330,
-  "output_tokens": 173
+  "output_tokens": 173,
+  "latency_ms": 654.655
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nI\u2019m sorry you\u2019re experiencing trouble with the portal password reset while patients are waiting. I\u2019ve escalated this to a member of our support team, and they are now looking into the issue.\\n\\nWe\u2019ll keep you posted as soon as we have more information.\\n\\nThank you for your patience.\"\n}",
   "input_tokens": 359,
-  "output_tokens": 191
+  "output_tokens": 191,
+  "latency_ms": 646.111
  }
 }

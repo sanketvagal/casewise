@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for bringing this to our attention. I understand how frustrating it can be to deal with frequent account lockouts and password reset challenges. A member of our support team is reviewing your request and will be in touch to help adjust the security policies and streamline the credential reset process.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 363,
-  "output_tokens": 208
+  "output_tokens": 208,
+  "latency_ms": 838.232
  }
 }

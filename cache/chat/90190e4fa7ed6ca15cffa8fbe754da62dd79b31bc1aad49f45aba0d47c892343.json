@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out and letting us know about the challenges you\u2019re experiencing with configuring your compliance archive settings and data backup schedules. I understand how important it is to get these configured correctly for your business associate agreements.\\n\\nI\u2019ve escalated this to a member of our support team who will review the details and get back to you shortly to help walk you through the daily backup setup and how to retrieve historical data exports for audit purposes.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 407,
-  "output_tokens": 210
+  "output_tokens": 210,
+  "latency_ms": 980.262
  }
 }

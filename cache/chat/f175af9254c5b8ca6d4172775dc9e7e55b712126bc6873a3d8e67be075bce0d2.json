@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out about updating the password expiration policy for your office. I understand how navigating the admin menus can be confusing.\\n\\nA member of our support team is reviewing your request and will get back to you shortly.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 349,
-  "output_tokens": 157
+  "output_tokens": 157,
+  "latency_ms": 628.456
  }
 }

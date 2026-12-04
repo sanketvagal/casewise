@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-online-appointment-booking\",\n  \"reply\": \"1. Go to Settings\u202f>\u202fPatient Portal\u202f>\u202fBooking Rules and turn on Allow Online Appointment Booking. 2. In Scheduling\u202f>\u202fVisit Types, open each visit type you want patients to book and check the Available Online box \u2013 leave all other visit types unchecked. 3. In Settings\u202f>\u202fSchedule\u202f>\u202fProvider Availability, select only the providers who should accept online requests. Providers not selected will not appear for patients. Ensure the chosen providers have published schedules and active rooms.\"\n}",
   "input_tokens": 519,
-  "output_tokens": 385
+  "output_tokens": 385,
+  "latency_ms": 896.9540000000001
  }
 }

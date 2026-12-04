@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for reaching out. We understand your concern regarding patient PHI appearing in denied insurance claims reports. A member of our support team is reviewing this issue and will follow up with you as soon as possible.\"\n}",
   "input_tokens": 326,
-  "output_tokens": 180
+  "output_tokens": 180,
+  "latency_ms": 645.7969999999999
  }
 }

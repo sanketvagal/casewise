@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for alerting us to the potential data exposure in your compliance archive. We understand the seriousness of this issue. A member of our support team is reviewing the situation and will be in touch with you shortly.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 342,
-  "output_tokens": 240
+  "output_tokens": 240,
+  "latency_ms": 669.742
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out and letting us know about the V\u2011402 validation errors you\u2019re encountering when trying to submit your weekly batch claims. I understand how frustrating this can be, and I\u2019m sorry for the inconvenience.\\n\\nI\u2019ve escalated this issue to a member of our support team who is familiar with the V\u2011402 error code. They will review the details of your claim batch and get back to you with the appropriate guidance on how to resolve the validation issues.\\n\\nWe appreciate your patience while we look into this. If you have any additional information that might help us investigate (such as specific claim IDs or screenshots), feel free to share them.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 409,
-  "output_tokens": 250
+  "output_tokens": 250,
+  "latency_ms": 725.826
  }
 }

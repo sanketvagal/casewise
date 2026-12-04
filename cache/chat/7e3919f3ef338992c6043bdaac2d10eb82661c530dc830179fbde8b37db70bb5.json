@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"manage-medication-favorites\",\n  \"confidence\": 0.93\n}",
   "input_tokens": 739,
-  "output_tokens": 170
+  "output_tokens": 170,
+  "latency_ms": 1808.1560000000002
  }
 }

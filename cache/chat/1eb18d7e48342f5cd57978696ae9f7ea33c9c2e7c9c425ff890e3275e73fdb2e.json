@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for bringing this to our attention. We understand your concern regarding calendar visibility and potential exposure of confidential schedule notes. A member of our support team is reviewing the audit logs and the related settings.\\n\\nWe will keep you informed as we investigate.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 350,
-  "output_tokens": 191
+  "output_tokens": 191,
+  "latency_ms": 602.8670000000001
  }
 }

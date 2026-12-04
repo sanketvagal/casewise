@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"answers_ticket\": true, \"reason\": \"The article explains how to review and adjust reminder settings, verify patient opt\u2011ins, check delivery logs, and troubleshoot failed messages, directly addressing the request to check configurations and ensure the messaging service is working.\"}",
   "input_tokens": 616,
-  "output_tokens": 186
+  "output_tokens": 186,
+  "latency_ms": 630.8620000000001
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for letting us know about the issue with the automated reminder settings not saving. I understand how frustrating this must be, especially when it impacts patient attendance.\\n\\nA member of our support team is reviewing the situation and will investigate further. We\u2019ll keep you posted as we work on a resolution.\\n\\nThank you for your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 374,
-  "output_tokens": 248
+  "output_tokens": 248,
+  "latency_ms": 730.914
  }
 }

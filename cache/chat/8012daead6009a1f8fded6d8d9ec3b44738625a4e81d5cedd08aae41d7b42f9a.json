@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-online-appointment-booking\",\n  \"reply\": \"To control which visit types appear in the patient portal, go to **Scheduling > Visit Types**, open each visit type you want to manage, and toggle the **Available Online** checkbox. Only visit types marked as \\\"Available Online\\\" will be shown to patients when they book.\"\n}",
   "input_tokens": 504,
-  "output_tokens": 209
+  "output_tokens": 209,
+  "latency_ms": 659.22
  }
 }

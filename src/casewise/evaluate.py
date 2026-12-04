@@ -22,7 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, computed_field
 
 from casewise import structured
 from casewise.config import Settings
-from casewise.gateway import ModelGateway
+from casewise.gateway import ChatResult, Message, ModelGateway
 from casewise.kb import Article, load_articles
 from casewise.triage import Ticket, TriageResult, triage
 
@@ -55,6 +55,17 @@ class LabeledTicket(BaseModel):
 JudgeOutcome = Literal["correct", "incorrect", "unjudged"]
 
 
+class TriageUsage(BaseModel):
+    """The chat calls triage made for one ticket (the judge's are not counted)."""
+
+    calls: int
+    input_tokens: int
+    output_tokens: int
+    latency_ms: float | None
+    """Summed provider latency of the calls, as recorded when they were made live.
+    ``None`` if any call has no recorded latency (ADR 9)."""
+
+
 class TicketOutcome(BaseModel):
     """What happened to one labeled ticket during an evaluation run."""
 
@@ -73,6 +84,9 @@ class TicketOutcome(BaseModel):
     best_distance: float | None = None
     """Cosine distance from the ticket to its best-matching article. Lets a threshold
     sweep rescore the run at any threshold without calling a model again (ADR 7)."""
+    usage: TriageUsage | None = None
+    """What triaging this ticket cost in model calls. ``None`` in runs saved before it
+    was recorded."""
 
     @computed_field
     @property
@@ -284,10 +298,10 @@ def bootstrap_intervals(
 
 def _interval(values: list[float], tail: float) -> Interval:
     ordered = sorted(values)
-    return Interval(low=_percentile(ordered, tail), high=_percentile(ordered, 1 - tail))
+    return Interval(low=percentile(ordered, tail), high=percentile(ordered, 1 - tail))
 
 
-def _percentile(ordered: list[float], q: float) -> float:
+def percentile(ordered: list[float], q: float) -> float:
     """Linear interpolation between closest ranks, as numpy's default does."""
     if not ordered:
         return 0.0
@@ -322,8 +336,9 @@ def evaluate(
     articles = {article.id: article for article in load_articles(settings.kb_dir)}
     outcomes = []
     for labeled in labeled_tickets:
-        result = triage(labeled.ticket, gateway=gateway, settings=settings)
-        outcome = _outcome(labeled, result)
+        meter = _Meter(gateway)
+        result = triage(labeled.ticket, gateway=meter, settings=settings)
+        outcome = _outcome(labeled, result).model_copy(update={"usage": meter.usage()})
         if _worth_judging(outcome):
             outcome = _judged(outcome, result, articles[labeled.answering_article],
                               judge_gateway, settings)  # fmt: skip
@@ -331,6 +346,31 @@ def evaluate(
     return EvalResults(
         metrics=score(outcomes), outcomes=outcomes, intervals=bootstrap_intervals(outcomes)
     )
+
+
+class _Meter:
+    """Passes calls through to a gateway, adding up the chat calls' usage."""
+
+    def __init__(self, inner: ModelGateway) -> None:
+        self._inner = inner
+        self._results: list[ChatResult] = []
+
+    def chat(self, model: str, messages: Sequence[Message]) -> ChatResult:
+        result = self._inner.chat(model, messages)
+        self._results.append(result)
+        return result
+
+    def embed(self, model: str, texts: Sequence[str]) -> list[list[float]]:
+        return self._inner.embed(model, texts)
+
+    def usage(self) -> TriageUsage:
+        latencies = [r.latency_ms for r in self._results]
+        return TriageUsage(
+            calls=len(self._results),
+            input_tokens=sum(r.input_tokens for r in self._results),
+            output_tokens=sum(r.output_tokens for r in self._results),
+            latency_ms=None if None in latencies else round(sum(latencies), 3),
+        )
 
 
 def _outcome(labeled: LabeledTicket, result: TriageResult) -> TicketOutcome:
@@ -462,13 +502,26 @@ def run_record(results: EvalResults, *, settings: Settings, tickets: Path) -> Ru
         git_dirty=dirty,
         prompt_version=prompt_version(),
         tickets=str(tickets),
-        settings={k: str(v) if isinstance(v, Path) else v for k, v in asdict(settings).items()},
+        settings=settings_record(settings),
         chat_model=settings.chat_model,
         judge_model=settings.judge_model,
         distance_threshold=settings.distance_threshold,
         metrics=results.metrics,
         intervals=results.intervals,
     )
+
+
+def settings_record(settings: Settings) -> dict[str, Any]:
+    """Every setting as JSON-ready values: paths as text, sets as sorted lists."""
+
+    def plain(value: Any) -> Any:
+        if isinstance(value, Path):
+            return str(value)
+        if isinstance(value, frozenset):
+            return sorted(value)
+        return value
+
+    return {k: plain(v) for k, v in asdict(settings).items()}
 
 
 def append_history(record: RunRecord, out_dir: Path) -> None:

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains how to add a custom pharmacy and set it as a patient's preferred pharmacy, directly addressing the request to manually enter missing pharmacies.\"\n}",
   "input_tokens": 621,
-  "output_tokens": 109
+  "output_tokens": 109,
+  "latency_ms": 512.976
  }
 }

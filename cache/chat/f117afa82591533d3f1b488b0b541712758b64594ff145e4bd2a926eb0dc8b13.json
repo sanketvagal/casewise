@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for bringing this serious issue to our attention. We understand your concerns about the routing of abnormal lab results and the privacy implications involved. A member of our support team is reviewing the situation and will be in touch with you to discuss the configuration and next steps.\\n\\nWe appreciate your patience while we investigate this matter.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 416,
-  "output_tokens": 166
+  "output_tokens": 166,
+  "latency_ms": 730.897
  }
 }

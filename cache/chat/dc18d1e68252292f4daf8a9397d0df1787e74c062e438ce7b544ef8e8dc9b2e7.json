@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for bringing this to our attention. I\u2019m sorry to hear that the medication substitution module is freezing and causing disruptions in your clinic. A member of our support team is now reviewing the issue and will work to resolve it as quickly as possible.\\n\\nWe understand how critical this functionality is for your workflow and appreciate your patience while we investigate.\\n\\nIf you have any additional details that might help us, please feel free to share them.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 384,
-  "output_tokens": 216
+  "output_tokens": 216,
+  "latency_ms": 725.763
  }
 }

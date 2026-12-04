@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"review-and-sign-lab-results\",\n  \"confidence\": 0.97\n}",
   "input_tokens": 749,
-  "output_tokens": 129
+  "output_tokens": 129,
+  "latency_ms": 813.055
  }
 }

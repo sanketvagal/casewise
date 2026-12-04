@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for contacting us about setting up your data backup schedules and retrieving an export of your historical data for the compliance audit. We understand the importance of this request.\\n\\nA member of our support team is reviewing your inquiry and will be in touch with you shortly.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 340,
-  "output_tokens": 199
+  "output_tokens": 199,
+  "latency_ms": 719.647
  }
 }

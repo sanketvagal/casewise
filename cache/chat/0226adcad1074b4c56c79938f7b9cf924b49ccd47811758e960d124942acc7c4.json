@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out about the medication substitution workflow. I understand you need guidance on handling a pharmacy substitution due to a stock shortage. A member of our support team is reviewing your request and will get back to you shortly.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 322,
-  "output_tokens": 177
+  "output_tokens": 177,
+  "latency_ms": 662.389
  }
 }

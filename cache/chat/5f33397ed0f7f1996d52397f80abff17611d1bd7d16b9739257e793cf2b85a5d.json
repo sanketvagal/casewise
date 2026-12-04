@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for contacting us about configuring the routing of abnormal lab results to covering physicians. We understand the importance of ensuring the right provider receives these results when the primary clinician is out of the office.\\n\\nA member of our support team is reviewing your request and will follow up with you shortly.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 357,
-  "output_tokens": 211
+  "output_tokens": 211,
+  "latency_ms": 565.469
  }
 }

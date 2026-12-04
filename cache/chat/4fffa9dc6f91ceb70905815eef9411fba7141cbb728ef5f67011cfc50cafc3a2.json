@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out about the workflow for reviewing, annotating, and routing incoming lab results. A member of our support team is handling your request.\\n\\nIn the meantime, you can follow these steps to ensure the proper process:\\n\\n1. Navigate to **Clinical > Lab Queue**.\\n2. Select the pending result from the unreviewed list to open the viewer.\\n3. Enter any necessary clinical notes in the **Annotations** text box.\\n4. To route an abnormal finding to a covering physician, click **Delegate**, choose the covering provider from the dropdown, and click **Send**.\\n5. Click **Sign Off** to finalize the review and automatically file the report into the patient chart.\\n\\n**Important notes**\\n- Critical results cannot be signed off without an added annotation.\\n- Delegated results remain locked for the original ordering physician until the covering provider completes the review.\\n- If the **Sign Off** button is grayed out, verify that all mandatory annotation fields are complete.\\n- If a covering provider does not appear in the delegation list, check **Settings > Staff** to ensure their active coverage schedule is correctly configured.\\n\\nIf you have any further questions, feel free to let us know.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 595,
-  "output_tokens": 504
+  "output_tokens": 504,
+  "latency_ms": 1422.546
  }
 }

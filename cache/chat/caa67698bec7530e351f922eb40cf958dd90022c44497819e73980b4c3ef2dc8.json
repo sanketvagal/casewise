@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out. I understand you\u2019d like to limit online portal booking to specific providers and routine visit types. A member of our support team is reviewing your request and will be in touch with you shortly.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 329,
-  "output_tokens": 180
+  "output_tokens": 180,
+  "latency_ms": 678.265
  }
 }

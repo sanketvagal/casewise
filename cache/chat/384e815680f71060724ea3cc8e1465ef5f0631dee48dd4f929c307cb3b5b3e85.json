@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out about updating your password policy and assisting with the staff password reset. I\u2019ve escalated your request to a member of our support team, and they will be reviewing the details shortly.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 364,
-  "output_tokens": 166
+  "output_tokens": 166,
+  "latency_ms": 721.1370000000001
  }
 }

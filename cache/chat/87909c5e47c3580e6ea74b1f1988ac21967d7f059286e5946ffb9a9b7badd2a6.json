@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"intent\":\"process-portal-patient-payments\",\"confidence\":0.98}",
   "input_tokens": 758,
-  "output_tokens": 108
+  "output_tokens": 108,
+  "latency_ms": 479.034
  }
 }

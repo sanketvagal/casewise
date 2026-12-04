@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a knowledge-base article answers a support ticket for a clinical practice-management product. Set answers_ticket to true only if following the article would resolve what the ticket actually asks. An article about a related task does not answer it: an article on placing an order does not answer a question about cancelling one. If the ticket asks for more than one thing, the article must answer all of them: an article that covers only part of the request does not answer it. Give the reason in one sentence.\n\nReply with only a JSON object and no other text.\nOutput: grounding.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"Whether the best-matching article actually answers the ticket.\", \"properties\": {\"answers_ticket\": {\"title\": \"Answers Ticket\", \"type\": \"boolean\"}, \"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}}, \"required\": [\"answers_ticket\", \"reason\"], \"title\": \"grounding\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: attach-external-lab-reports\nArticle: Upload and attach external paper lab reports to charts\nTo integrate outside paper reports or external PDF imaging into a patient's record, clinic staff must follow the secure ingestion workflow.\n\n### Steps to Upload\n1. Scan the paper document or save the external file as a standard PDF. Ensure the file size does not exceed 25 MB.\n2. Navigate to **Patients > Chart Search** and locate the correct individual.\n3. Open the chart and go to **Documents > Lab Reports**.\n4. Click **Upload New**, select your file, and choose the matching lab order from the dropdown list to link them.\n5. Click **Save and Verify** to complete the attachment.\n\n### Limits & Conditions\nOnly PDF, JPG, and PNG formats are accepted. Files over 25 MB will fail to process.\n\n### Troubleshooting\nIf the upload fails or the target lab order does not appear in the dropdown, verify that the lab order was previously created in **Labs > Active Orders**. For persistent upload errors, compress your PDF using the internal document toolkit or contact IT support with the error code.\n\nTicket:\nConfused about uploading larger paper lab report files and attachments\n\nHi there, I am really scratching my head over this and hope you can help. I am trying to attach some outside paper lab reports and scanned PDF imaging files to patient charts at the front desk, but something weird is happening. Whenever I try to upload documents that are a bit larger in size, the system either hangs indefinitely or gives me a generic error message instead of saving the file to the correct chart. I tried compressing one of the PDFs to make it smaller, but it still wouldn't go through. Am I clicking the wrong button, or is there a specific file size limit I am missing here?"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains the file size limit (25\u202fMB) and provides troubleshooting steps for upload failures, directly addressing the user's issue with larger lab report uploads.\"\n}",
+  "input_tokens": 653,
+  "output_tokens": 173,
+  "latency_ms": 797.789
+ }
+}

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for bringing this to our attention. I\u2019m sorry you\u2019re experiencing upload failures and the concerning display of another patient\u2019s records. A member of our support team is now reviewing the issue and will investigate the privacy risk you described.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 430,
-  "output_tokens": 186
+  "output_tokens": 186,
+  "latency_ms": 836.727
  }
 }

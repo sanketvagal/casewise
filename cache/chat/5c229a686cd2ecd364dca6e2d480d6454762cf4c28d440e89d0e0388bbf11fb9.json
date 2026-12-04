@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi [Customer Name],\\n\\nThank you for reaching out. I\u2019m sorry you\u2019re encountering an error while trying to upload the scanned lab report. A member of our support team is reviewing your case.\\n\\nFor reference, the system accepts PDF, JPG, and PNG files up to **25\u202fMB** in size. If the file exceeds this limit, the upload will fail. After confirming the file size is within the limit, please follow these steps to attach the report:\\n\\n1. Scan the document or save the external file as a PDF (or JPG/PNG) ensuring it is \u2264\u202f25\u202fMB.\\n2. Go to **Patients > Chart Search** and locate the patient\u2019s chart.\\n3. Open the chart and select **Documents > Lab Reports**.\\n4. Click **Upload New**, choose the file, and select the appropriate lab order from the dropdown list.\\n5. Click **Save and Verify** to complete the attachment.\\n\\nIf the lab order does not appear in the dropdown, verify that the order was created under **Labs > Active Orders**. Should the upload continue to fail after confirming the size and order, please let us know and we\u2019ll investigate further.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Your Name]\\nSupport Team\"\n}",
   "input_tokens": 593,
-  "output_tokens": 446
+  "output_tokens": 446,
+  "latency_ms": 1383.802
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for reaching out. I understand you\u2019re experiencing an e\u2011prescription transmission error that appears to be related to an outdated pharmacy record in the system directory. A member of our support team is reviewing your case and will be in touch shortly.\\n\\nIf you have any additional details you\u2019d like to share, please let us know.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 326,
-  "output_tokens": 236
+  "output_tokens": 236,
+  "latency_ms": 823.373
  }
 }

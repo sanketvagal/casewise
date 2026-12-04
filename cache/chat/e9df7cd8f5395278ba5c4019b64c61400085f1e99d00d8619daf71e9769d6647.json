@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for reaching out. I understand you need to reset your account password and locate the security settings for password rules. A member of our support team is reviewing your request and will get back to you shortly.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 332,
-  "output_tokens": 161
+  "output_tokens": 161,
+  "latency_ms": 698.999
  }
 }

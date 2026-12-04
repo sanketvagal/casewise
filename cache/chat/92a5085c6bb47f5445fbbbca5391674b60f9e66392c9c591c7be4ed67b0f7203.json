@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains why a custom visit type may not appear on the booking screen and provides troubleshooting steps to enable it, directly addressing the ticket's issue.\"\n}",
   "input_tokens": 548,
-  "output_tokens": 181
+  "output_tokens": 181,
+  "latency_ms": 547.411
  }
 }

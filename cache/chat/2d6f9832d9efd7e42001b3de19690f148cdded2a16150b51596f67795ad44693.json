@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains how to diagnose and restart the lab interface feed, directly addressing the missing results problem described in the ticket.\"\n}",
   "input_tokens": 586,
-  "output_tokens": 324
+  "output_tokens": 324,
+  "latency_ms": 739.456
  }
 }

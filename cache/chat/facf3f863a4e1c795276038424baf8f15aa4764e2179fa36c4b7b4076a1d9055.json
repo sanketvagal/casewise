@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"customize-notification-templates\",\n  \"confidence\": 0.55\n}",
   "input_tokens": 817,
-  "output_tokens": 575
+  "output_tokens": 575,
+  "latency_ms": 949.123
  }
 }

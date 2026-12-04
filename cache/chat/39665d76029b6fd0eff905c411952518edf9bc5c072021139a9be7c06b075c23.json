@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article explains how to review validation errors, correct them, and troubleshoot payer format issues, directly addressing the ticket's request to resolve validation blocks before submission.\"\n}",
   "input_tokens": 629,
-  "output_tokens": 241
+  "output_tokens": 241,
+  "latency_ms": 808.843
  }
 }

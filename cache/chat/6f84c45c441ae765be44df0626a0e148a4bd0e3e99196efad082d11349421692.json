@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for letting us know about the issue with your front desk staff being locked out after the recent password expiration policy change and the 403 error you\u2019re seeing with the temporary link. I\u2019m sorry for the inconvenience this is causing.\\n\\nI\u2019ve escalated this to a member of our support team, and they are currently reviewing the situation. We\u2019ll keep you updated as we investigate.\\n\\nThank you for your patience.\"\n}",
   "input_tokens": 379,
-  "output_tokens": 290
+  "output_tokens": 290,
+  "latency_ms": 648.394
  }
 }

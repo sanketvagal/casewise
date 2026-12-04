@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: urgent_clinician) Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: Query external medication history and prescription monitoring\nClinicians can retrieve a patient's multi-pharmacy fill history and state prescription monitoring program (PMP) data directly from the clinical workspace. Users must have active prescribing credentials and completed identity proofing.\n\n1. Open the patient chart and navigate to **Clinical > Medications**.\n2. Click **Query External History** in the toolbar.\n3. Review the identity verification prompt and select **Authorize & Submit**.\n4. View the consolidated report detailing prior fills and controlled substance data.\n\n### Limits and Conditions\nQueries depend on state database availability and patient consent where required by local regulations. Historical data is restricted to the preceding twelve months.\n\n### Troubleshooting\nIf the query fails or returns an access error, verify that the clinician's National Provider Identifier (NPI) and Drug Enforcement Administration (DEA) numbers are correctly entered under **Settings > Provider Profile**. If the state PMP gateway is offline, a notification banner will appear; wait fifteen minutes before retrying.\n\nTicket:\nMedication history lookup error holding up clinic\n\nI am trying to pull up historical prescription data for a patient who is sitting right here in front of me, but the external database query keeps failing with a strange timeout message. This is holding up my whole schedule because I need to verify their prior fills before I can write anything new today. Why isn't this connection working right now? Please help me fix this immediately so I can get back into the room."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for reaching out. I understand the external medication history query is timing out and that this is impacting your schedule. A member of our support team is reviewing this issue.\\n\\nIn the meantime, you may want to try the following troubleshooting steps from our knowledge base:\\n\\n1. Verify that your National Provider Identifier (NPI) and DEA numbers are correctly entered under **Settings > Provider Profile**.\\n2. Look for a notification banner indicating the state PMP gateway is offline; if you see one, wait about fifteen minutes before retrying the query.\\n3. Confirm that you have active prescribing credentials and have completed identity proofing.\\n\\nIf the problem continues after these checks, please let us know and we\u2019ll continue investigating.\\n\\nBest regards,\\nSupport Team\"\n}",
+  "input_tokens": 589,
+  "output_tokens": 533,
+  "latency_ms": 1721.6480000000001
+ }
+}

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for contacting us about the process for reviewing and signing off on lab results, as well as routing abnormal results to covering physicians. We understand how important it is to have clear guidance on these steps.\\n\\nA member of our support team is currently reviewing your request and will follow up with you shortly.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 377,
-  "output_tokens": 215
+  "output_tokens": 215,
+  "latency_ms": 833.3040000000001
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for letting us know about the medication transmission error. We understand how important it is to correct this quickly. A member of our support team is reviewing your request and will be in touch to assist you with reversing the transmission and updating the pharmacy with the correct medication.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 379,
-  "output_tokens": 189
+  "output_tokens": 189,
+  "latency_ms": 660.037
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for contacting us and letting us know about the intermittent connectivity issues you\u2019re experiencing with real\u2011time eligibility verification. We understand how important reliable clearinghouse integration is for your front\u2011desk workflow. A member of our support team is reviewing the details of your case and will follow up with you as soon as possible.\"\n}",
   "input_tokens": 425,
-  "output_tokens": 171
+  "output_tokens": 171,
+  "latency_ms": 624.9559999999999
  }
 }

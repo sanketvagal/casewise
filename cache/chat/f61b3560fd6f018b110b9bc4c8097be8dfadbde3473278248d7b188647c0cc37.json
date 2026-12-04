@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"generate-and-submit-claims\",\n  \"confidence\": 0.97\n}",
   "input_tokens": 784,
-  "output_tokens": 85
+  "output_tokens": 85,
+  "latency_ms": 513.88
  }
 }

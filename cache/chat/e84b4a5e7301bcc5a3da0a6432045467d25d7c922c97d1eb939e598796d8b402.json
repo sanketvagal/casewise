@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article directly addresses a missing lab feed by providing steps to restart the feed and troubleshoot the interface, which would resolve the issue described in the ticket.\"\n}",
   "input_tokens": 569,
-  "output_tokens": 227
+  "output_tokens": 227,
+  "latency_ms": 728.58
  }
 }

@@ -1,10 +1,18 @@
-"""Configuration. Every setting can be overridden by a ``CASEWISE_*`` environment variable."""
+"""Configuration. Every setting but ``disabled`` can be overridden by a ``CASEWISE_*``
+environment variable."""
 
 from __future__ import annotations
 
 import os
 from dataclasses import dataclass, fields
 from pathlib import Path
+
+_NOT_FROM_ENV = frozenset({"disabled"})
+"""Settings that :meth:`Settings.from_env` never reads."""
+
+COMPONENTS = ("rules", "threshold", "grounding")
+"""Triage components an ablation can turn off (ADR 9): the safety rules, the retrieval
+threshold and the grounding check."""
 
 
 @dataclass(frozen=True)
@@ -39,6 +47,19 @@ class Settings:
     """The safety rules: tickets that always escalate, whatever a model says."""
     cache_dir: Path = Path("cache")
     trace_dir: Path = Path("traces")
+    disabled: frozenset[str] = frozenset()
+    """Components turned off for an ablation (ADR 9), from :data:`COMPONENTS`. Empty in
+    production. Set only by ``casewise eval --disable`` and ``casewise ablations``, never
+    from the environment, so a stray variable can't switch a safety layer off."""
+
+    def __post_init__(self) -> None:
+        unknown = sorted(set(self.disabled) - set(COMPONENTS))
+        if unknown:
+            raise ValueError(
+                f"Unknown component(s) to disable: {', '.join(unknown)}. "
+                f"Choose from: {', '.join(COMPONENTS)}"
+            )
+        object.__setattr__(self, "disabled", frozenset(self.disabled))
 
     @classmethod
     def from_env(cls, env: dict[str, str] | None = None) -> Settings:
@@ -46,6 +67,7 @@ class Settings:
         overrides = {}
         for field in fields(cls):
             raw = env.get(f"CASEWISE_{field.name.upper()}")
-            if raw is not None:
-                overrides[field.name] = type(field.default)(raw)
+            if raw is None or field.name in _NOT_FROM_ENV:
+                continue
+            overrides[field.name] = type(field.default)(raw)
         return cls(**overrides)

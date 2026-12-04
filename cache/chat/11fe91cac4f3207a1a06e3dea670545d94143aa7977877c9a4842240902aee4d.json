@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for bringing this to our attention. I\u2019m very sorry to hear about the issue you experienced with the billing portal and understand how concerning this must be.\\n\\nA member of our support team is now reviewing the details of the incident. We take privacy and data security very seriously and will investigate this matter thoroughly.\\n\\nWe will keep you updated as we work through the investigation.\\n\\nThank you for your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 369,
-  "output_tokens": 234
+  "output_tokens": 234,
+  "latency_ms": 713.02
  }
 }

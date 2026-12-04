@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out and letting us know about the issue with the pharmacy renewal request and the dosage discrepancy. I\u2019m sorry you experienced this inconvenience.\\n\\nI\u2019ve escalated your case to a member of our support team who specializes in prescription and e\u2011prescribing matters. They will review the details and get back to you as soon as possible.\\n\\nWe appreciate your patience while we investigate this further.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 364,
-  "output_tokens": 170
+  "output_tokens": 170,
+  "latency_ms": 695.9269999999999
  }
 }

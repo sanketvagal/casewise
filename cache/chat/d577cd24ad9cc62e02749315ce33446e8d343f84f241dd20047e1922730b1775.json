@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article includes troubleshooting steps to reverse a misapplied payment and reallocate it to the correct invoice lines.\"\n}",
   "input_tokens": 527,
-  "output_tokens": 136
+  "output_tokens": 136,
+  "latency_ms": 625.4150000000001
  }
 }

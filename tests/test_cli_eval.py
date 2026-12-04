@@ -4,12 +4,14 @@ import importlib
 import json
 import re
 
+import pytest
+
 import replies as say
 from casewise import CachedGateway, ScriptedGateway, Settings
 from casewise import evaluate as evaluate_module
 from casewise.cli import main
 from casewise.evaluate import LabeledTicket, evaluate, prompt_version
-from paths import FIXTURE_KB
+from paths import FIXTURE_KB, RULES
 
 triage_module = importlib.import_module("casewise.triage")
 
@@ -181,3 +183,30 @@ def test_the_prompt_version_changes_when_any_prompt_changes(monkeypatch):
 
     assert after_triage_change != before
     assert prompt_version() not in (before, after_triage_change)
+
+
+def test_an_ablated_eval_writes_beside_the_baseline_and_adds_nothing_to_its_history(
+    tmp_path, monkeypatch
+):
+    record_a_run(
+        Settings(cache_dir=tmp_path / "cache", trace_dir=tmp_path / "traces", kb_dir=FIXTURE_KB)
+    )
+    replay_env(monkeypatch, tmp_path)
+    fixtures = write_fixtures(tmp_path)
+    monkeypatch.setenv("CASEWISE_RULES_PATH", str(RULES))
+    monkeypatch.chdir(tmp_path)
+
+    exit_code = main(["eval", "--tickets", str(fixtures), "--disable", "grounding"])
+
+    assert exit_code == 0
+    out = tmp_path / "eval" / "ablations" / "without-grounding"
+    assert (out / "latest.json").exists()
+    assert not (out / "history.jsonl").exists()
+    assert not (tmp_path / "eval" / "results").exists()
+
+
+def test_eval_refuses_an_unknown_component(capsys):
+    with pytest.raises(SystemExit):
+        main(["eval", "--disable", "retrieval"])
+
+    assert "invalid choice" in capsys.readouterr().err

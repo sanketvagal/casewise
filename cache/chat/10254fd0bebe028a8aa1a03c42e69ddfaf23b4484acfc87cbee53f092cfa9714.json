@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for contacting us about the medication substitution workflow and handling out\u2011of\u2011stock notices. We understand the importance of this process and have escalated your inquiry to a member of our support team. They will review the details and get back to you as soon as possible.\\n\\nWe appreciate your patience.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 350,
-  "output_tokens": 208
+  "output_tokens": 208,
+  "latency_ms": 762.882
  }
 }

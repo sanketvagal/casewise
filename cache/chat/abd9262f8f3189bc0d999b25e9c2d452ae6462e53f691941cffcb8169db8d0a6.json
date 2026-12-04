@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for bringing this to our attention. I understand you\u2019ve noticed a duplicate charge on your recent enterprise tier invoice. I\u2019ve escalated this billing discrepancy to the appropriate team, and a member of our support staff will be reviewing the details.\\n\\nWe appreciate your patience while we look into this matter.\\n\\nBest regards,\\n[Your Name]\\nSupport Team\"\n}",
   "input_tokens": 373,
-  "output_tokens": 233
+  "output_tokens": 233,
+  "latency_ms": 780.421
  }
 }

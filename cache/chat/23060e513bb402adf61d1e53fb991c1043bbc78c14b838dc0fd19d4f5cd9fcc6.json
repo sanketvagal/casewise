@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "gemini-3.5-flash-lite",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:suspected_outage: Suspected outages always go to a human. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: none\n\nTicket:\nClaims and denials system is completely down!\n\nNone of our claim tracking tools or denial management screens are loading at all today, and we can't get any work done. Fix this outage immediately!"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"draft\": \"Hello, \\n\\nThank you for reaching out, and I understand you are experiencing issues with the claims and denials system not loading today. A member of our support team is handling your ticket and looking into this for you.\"}",
+  "input_tokens": 267,
+  "output_tokens": 51,
+  "latency_ms": 1302.8867499961052
+ }
+}

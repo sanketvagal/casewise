@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out. I understand you\u2019re looking to route incoming lab results to a covering provider when the primary doctor is out of the office. A member of our support team is reviewing your request and will be in touch.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 346,
-  "output_tokens": 222
+  "output_tokens": 222,
+  "latency_ms": 736.592
  }
 }

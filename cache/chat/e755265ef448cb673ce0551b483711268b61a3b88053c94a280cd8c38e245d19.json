@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for reaching out about the missing electronic lab interface feeds. We understand how important timely diagnostic results are for your practice. A member of our support team is reviewing your request and will be in touch.\\n\\nIn the meantime, you may try the following steps to troubleshoot the feed:\\n\\n1. Navigate to **Admin > Interfaces > Lab Connectivity**.\\n2. Locate the affected vendor in the active connections list.\\n3. Click **Diagnostics** to run a live ping test.\\n4. If the status reads offline, click **Action > Restart Service**.\\n5. Wait three minutes for the queue to flush and then refresh the dashboard.\\n\\nIf the connection status remains red after a manual restart, please verify that your local firewall permits outbound traffic on port 443 to the designated gateway IP. Should results still fail to appear, document the error code displayed in the event log and include the specimen requisition numbers for the missing labs when you respond.\\n\\nWe appreciate your patience while we investigate further.\"\n}",
   "input_tokens": 595,
-  "output_tokens": 417
+  "output_tokens": 417,
+  "latency_ms": 1067.307
  }
 }

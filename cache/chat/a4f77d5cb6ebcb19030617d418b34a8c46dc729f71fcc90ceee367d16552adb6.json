@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-portal-result-visibility\",\n  \"reply\": \"To adjust the automated delay timers for test results in the patient portal:\\n1. Navigate to **Settings > Patient Portal > Result Rules**.\\n2. Click **Add Rule** (or edit an existing rule) to set a new category mapping.\\n3. Choose the lab category (e.g., Pathology or Imaging).\\n4. Enter the desired hold period in hours (up to 168 hours).\\n5. Enable **Auto-Release** and click **Save**.\\nIf results do not appear after the timer, check **Reports > Portal Log** for the auto\u2011release job and use **Resend to Portal** if needed.\"\n}",
   "input_tokens": 549,
-  "output_tokens": 202
+  "output_tokens": 202,
+  "latency_ms": 546.019
  }
 }

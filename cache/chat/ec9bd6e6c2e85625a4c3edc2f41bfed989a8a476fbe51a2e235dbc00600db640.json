@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for reaching out and letting us know about the issue with the prescription. I\u2019m sorry to hear this happened. A member of our support team is reviewing your case and will be in touch to help resolve the situation.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 334,
-  "output_tokens": 159
+  "output_tokens": 159,
+  "latency_ms": 668.67
  }
 }

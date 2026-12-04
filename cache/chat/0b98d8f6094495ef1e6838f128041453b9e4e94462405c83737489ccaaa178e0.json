@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for contacting us. We understand you\u2019d like instructions on how to input and manage contracted fee schedules for new insurance payers, as well as clarification on whether updates to these schedules will automatically affect existing unbilled encounters. A member of our support team is reviewing your request and will follow up with you shortly.\"\n}",
   "input_tokens": 353,
-  "output_tokens": 177
+  "output_tokens": 177,
+  "latency_ms": 547.6220000000001
  }
 }

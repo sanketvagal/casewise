@@ -16,6 +16,7 @@
  "value": {
   "text": "{\"draft\":\"We understand how frustrating it can be when you\u2019re unable to attach supporting documents to denied claims. A member of our support team is reviewing your case and will work on resolving the issue. Thank you for your patience while we investigate this further.\"}",
   "input_tokens": 391,
-  "output_tokens": 174
+  "output_tokens": 174,
+  "latency_ms": 666.899
  }
 }

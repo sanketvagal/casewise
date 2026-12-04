@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out about the pharmacy substitution workflow. I understand you\u2019re encountering difficulties clearing the out\u2011of\u2011stock medication flags and accessing the substitution option. A member of our support team is reviewing your case and will be in touch.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 350,
-  "output_tokens": 216
+  "output_tokens": 216,
+  "latency_ms": 592.247
  }
 }

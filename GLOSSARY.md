@@ -85,6 +85,18 @@ The evaluation of the tuned system on the held-out weeks 3–4. Later changes ar
 **Prompt version**:
 A short hash of the triage and judge prompts. Any change to their wording gives a new version.
 
+**Ablation**:
+An evaluation run with one triage component (the safety rules, the retrieval threshold or the grounding check) turned off. A turned-off step still runs and is traced but never escalates. Ablation runs are not baselines and are never added to the results history.
+
+**Model comparison**:
+The same evaluation run with triage on each provider's model, reporting accuracy, deflection, unsafe auto-replies, invalid-output escalations, cost per ticket and latency.
+
+**Cost per ticket**:
+List price times the recorded token counts of one ticket's triage calls, averaged over tickets. The judge's calls are not counted.
+
+**Latency per ticket**:
+The summed provider time of one ticket's triage calls, recorded when each call was made live. Each request's final attempt only, without retries or rate-limit backoff.
+
 ## Data generation
 
 **Topic**:

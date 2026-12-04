@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"search-update-pharmacy-directory\",\n  \"reply\": \"Go to **Patients > Chart > Demographics** and open the **Pharmacy** tab. Click **Search Directory** and enter the pharmacy name, NPI, or zip code. Choose the correct result and press **Set as Preferred** to add it to the patient\u2019s favorites. If the new location isn\u2019t in the database, click **Add Custom Pharmacy**, fill in Name, Address, Phone, and Fax, then click **Save Entry**. Only Medical Assistant or Provider roles can make these changes.\"\n}",
   "input_tokens": 530,
-  "output_tokens": 222
+  "output_tokens": 222,
+  "latency_ms": 827.221
  }
 }

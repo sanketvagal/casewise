@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"intent\": \"verify-insurance-eligibility\",\n  \"confidence\": 0.85\n}",
   "input_tokens": 797,
-  "output_tokens": 153
+  "output_tokens": 153,
+  "latency_ms": 635.197
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for reaching out and letting us know about the issues you\u2019re experiencing with staff credential resets and the security policy settings. I understand how important it is to get these matters resolved quickly.\\n\\nI\u2019ve escalated this to a member of our support team, and they will be reviewing the details you\u2019ve provided. They\u2019ll be in touch with you shortly to help address the password reset errors and guide you to the appropriate settings for configuring password complexity and rotation policies.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 441,
-  "output_tokens": 238
+  "output_tokens": 238,
+  "latency_ms": 831.528
  }
 }

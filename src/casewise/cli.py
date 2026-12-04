@@ -5,10 +5,12 @@ from __future__ import annotations
 import argparse
 import sys
 from collections.abc import Sequence
+from dataclasses import replace
 from pathlib import Path
 
 from dotenv import load_dotenv
 
+from casewise.ablations import ablations_markdown, run_ablations, write_ablations
 from casewise.agreement import (
     DEFAULT_RUNS,
     agreement_markdown,
@@ -17,7 +19,8 @@ from casewise.agreement import (
     write_agreement,
 )
 from casewise.cache import CacheMiss
-from casewise.config import Settings
+from casewise.compare import comparison_markdown, run_comparison, write_comparison
+from casewise.config import COMPONENTS, Settings
 from casewise.evaluate import (
     append_history,
     evaluate,
@@ -55,8 +58,38 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="JSONL file of labeled tickets (default: the held-out weeks 3-4)",
     )  # fmt: skip
     eval_cmd.add_argument(
-        "--out", type=Path, default=Path("eval/results"),
-        help="Directory for latest.json, latest.md and the history.jsonl it appends to",
+        "--out", type=Path,
+        help="Directory for latest.json, latest.md and the history.jsonl it appends to "
+        "(default: eval/results; with --disable, eval/ablations/without-<components>)",
+    )  # fmt: skip
+    eval_cmd.add_argument(
+        "--disable", action="append", choices=COMPONENTS, default=[],
+        help="Turn a triage component off for an ablation (repeatable). The run is not "
+        "a baseline, so it is not appended to the history.",
+    )  # fmt: skip
+
+    test_set = Path("data/tickets/weeks-3-4.jsonl")
+    ablations_cmd = commands.add_parser(
+        "ablations", help="Evaluate with each triage component turned off in turn."
+    )
+    ablations_cmd.add_argument("--tickets", type=Path, default=test_set)
+    ablations_cmd.add_argument(
+        "--out", type=Path, default=Path("eval/ablations"),
+        help="Directory for latest.json, latest.md and runs/",
+    )  # fmt: skip
+
+    compare_cmd = commands.add_parser(
+        "compare", help="Evaluate triage on each provider: accuracy, cost and latency."
+    )
+    compare_cmd.add_argument("--tickets", type=Path, default=test_set)
+    compare_cmd.add_argument(
+        "--out", type=Path, default=Path("eval/comparison"),
+        help="Directory for latest.json, latest.md and runs/",
+    )  # fmt: skip
+    compare_cmd.add_argument(
+        "--backfill-latency", action="store_true",
+        help="Re-send cached triage calls that have no recorded latency, only to time "
+        "them; their cached answers are kept (needs record mode and API keys)",
     )  # fmt: skip
 
     agreement_cmd = commands.add_parser(
@@ -108,11 +141,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _tune(args)
     if args.command == "agreement":
         return _agreement(args)
+    if args.command == "ablations":
+        return _ablations(args)
+    if args.command == "compare":
+        return _compare(args)
     return _triage(parser, args)
 
 
 def _eval(args: argparse.Namespace) -> int:
     settings = Settings.from_env()
+    if args.disable:
+        settings = replace(settings, disabled=frozenset(args.disable))
+    out = args.out or (
+        Path("eval/ablations") / f"without-{'-'.join(sorted(settings.disabled))}"
+        if settings.disabled
+        else Path("eval/results")
+    )
     labeled = load_labeled_tickets(args.tickets)
     try:
         results = evaluate(
@@ -127,9 +171,50 @@ def _eval(args: argparse.Namespace) -> int:
     # The record reads the git state before the results are written: eval/results/latest.*
     # are tracked, so rewriting them first would mark every run dirty.
     record = run_record(results, settings=settings, tickets=args.tickets)
-    write_results(results, args.out)
-    append_history(record, args.out)
+    write_results(results, out)
+    # History holds baselines (ADR 6); a run with a component turned off isn't one.
+    if not settings.disabled:
+        append_history(record, out)
     print(summary_markdown(results))
+    return 0
+
+
+def _ablations(args: argparse.Namespace) -> int:
+    settings = Settings.from_env()
+    try:
+        result, runs = run_ablations(
+            load_labeled_tickets(args.tickets),
+            gateway=build_gateway(settings),
+            judge_gateway=build_gateway(settings, provider=settings.judge_provider),
+            settings=settings,
+            tickets=args.tickets,
+        )
+    except (CacheMiss, LiveUnavailable) as problem:
+        print(f"casewise: {problem}", file=sys.stderr)
+        return 1
+    write_ablations(result, runs, args.out)
+    print(ablations_markdown(result))
+    return 0
+
+
+def _compare(args: argparse.Namespace) -> int:
+    settings = Settings.from_env()
+    try:
+        result, runs = run_comparison(
+            load_labeled_tickets(args.tickets),
+            triage_gateway_for=lambda provider: build_gateway(
+                settings, provider=provider, backfill_latency=args.backfill_latency
+            ),
+            judge_gateway=build_gateway(settings, provider=settings.judge_provider),
+            second_judge_gateway=build_gateway(settings, provider=settings.second_judge_provider),
+            settings=settings,
+            tickets=args.tickets,
+        )
+    except (CacheMiss, LiveUnavailable, ValueError) as problem:
+        print(f"casewise: {problem}", file=sys.stderr)
+        return 1
+    write_comparison(result, runs, args.out)
+    print(comparison_markdown(result))
     return 0
 
 

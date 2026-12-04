@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hello,\\n\\nThank you for letting us know about the interruption in your electronic lab results feed. We understand how important reliable data integration is for your clinic. A member of our support team is currently reviewing the issue and will be in touch with you shortly.\\n\\nWe appreciate your patience while we investigate this matter.\\n\\nBest regards,\\nSupport Team\"\n}",
   "input_tokens": 360,
-  "output_tokens": 222
+  "output_tokens": 222,
+  "latency_ms": 1105.674
  }
 }

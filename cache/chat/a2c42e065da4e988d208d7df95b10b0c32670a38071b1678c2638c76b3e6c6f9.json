@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for letting us know about the issue with your custom visit types not appearing on the booking screen. I understand how critical this is for scheduling appointments.\\n\\nI\u2019ve escalated the problem to our support team, and a member will be reviewing it shortly.\\n\\nWe\u2019ll keep you posted as we investigate.\\n\\nThank you for your patience.\"\n}",
   "input_tokens": 331,
-  "output_tokens": 271
+  "output_tokens": 271,
+  "latency_ms": 806.454
  }
 }

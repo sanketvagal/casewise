@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article provides step-by-step instructions for searching the pharmacy directory and saving a pharmacy as a preferred/favorite, directly addressing the ticket request.\"\n}",
   "input_tokens": 568,
-  "output_tokens": 146
+  "output_tokens": 146,
+  "latency_ms": 447.69399999999996
  }
 }

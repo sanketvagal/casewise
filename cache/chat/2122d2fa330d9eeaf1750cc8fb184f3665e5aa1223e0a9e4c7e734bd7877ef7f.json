@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"cited_article_id\": \"configure-critical-lab-alerts\",\n  \"reply\": \"To configure critical lab value notifications:\\n1. Go to **Clinical > Lab Settings > Critical Alerts**.\\n2. Click **Add Rule**.\\n3. Choose the lab test (e.g., Serum Potassium).\\n4. Enter the low and high threshold values.\\n5. Check **Instant Staff Notification** and assign the rule to the appropriate role or provider queue.\\n6. Click **Save Rule**.\\nMake sure staff have the *Manage Lab Settings* permission and that notifications are enabled in **My Profile > Notifications**.\"\n}",
   "input_tokens": 552,
-  "output_tokens": 187
+  "output_tokens": 187,
+  "latency_ms": 621.05
  }
 }

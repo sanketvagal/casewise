@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out and letting us know about the missing lab results in the Diagnostic Review section. I understand how frustrating this must be, especially when you\u2019re expecting reports from your reference lab.\\n\\nI\u2019ve escalated this issue to a member of our support team, and they will investigate the backend data stream to determine why the reports are not appearing in the software inbox.\\n\\nWe\u2019ll keep you updated as soon as we have more information.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
   "input_tokens": 426,
-  "output_tokens": 191
+  "output_tokens": 191,
+  "latency_ms": 702.414
  }
 }

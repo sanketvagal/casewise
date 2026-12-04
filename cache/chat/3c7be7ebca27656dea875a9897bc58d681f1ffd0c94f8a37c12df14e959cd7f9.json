@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for letting us know about the prescription that was transmitted to the wrong pharmacy. I understand how concerning this must be. A member of our support team is reviewing the details and will investigate the issue further.\\n\\nWe\u2019ll keep you posted as we work on this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 428,
-  "output_tokens": 208
+  "output_tokens": 208,
+  "latency_ms": 924.2280000000001
  }
 }

@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for bringing this issue to our attention. I understand that the substitution workflow is freezing on the pharmacy messaging screen after receiving an out\u2011of\u2011stock alert. A member of our support team is reviewing the details of your case and will follow up with you shortly. We appreciate your patience while we investigate this further.\"\n}",
   "input_tokens": 374,
-  "output_tokens": 169
+  "output_tokens": 169,
+  "latency_ms": 628.629
  }
 }

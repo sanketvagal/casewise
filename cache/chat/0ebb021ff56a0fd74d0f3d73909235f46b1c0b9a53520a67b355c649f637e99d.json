@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Thank you for contacting us. We understand that you are encountering difficulties with patient portal account creation and password resets for several new patients. A member of our support team is reviewing your request and will be in touch to assist you further.\"\n}",
   "input_tokens": 388,
-  "output_tokens": 150
+  "output_tokens": 150,
+  "latency_ms": 649.339
  }
 }

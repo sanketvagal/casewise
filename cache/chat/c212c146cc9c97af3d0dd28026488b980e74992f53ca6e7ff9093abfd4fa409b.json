@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for reaching out and letting us know about the difficulties you\u2019re experiencing with routing and signing lab results. I understand how important it is to get this right, especially when covering physicians need access to the results.\\n\\nI\u2019ve escalated this to a member of our support team who will review the details and get back to you as soon as possible.\\n\\nWe appreciate your patience while we look into this.\\n\\nBest regards,\\n[Support Team]\"\n}",
   "input_tokens": 398,
-  "output_tokens": 173
+  "output_tokens": 173,
+  "latency_ms": 705.52
  }
 }

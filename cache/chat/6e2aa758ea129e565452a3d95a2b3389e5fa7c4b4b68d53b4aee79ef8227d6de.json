@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi,\\n\\nThank you for reaching out and letting us know about the difficulties you\u2019re experiencing with patient portal password resets and account unlocks. I\u2019m sorry to hear how much this is impacting your workflow and the experience for your patients.\\n\\nI want to assure you that a member of our support team is now reviewing the issue you described, including the failed verification emails and the navigation challenges you\u2019ve encountered. We\u2019ll investigate the root cause and work on a solution.\\n\\nWe\u2019ll be in touch as soon as we have more information.\\n\\nThank you for your patience,\\n[Your Name]\\nSupport Team\"\n}",
   "input_tokens": 440,
-  "output_tokens": 260
+  "output_tokens": 260,
+  "latency_ms": 1100.861
  }
 }

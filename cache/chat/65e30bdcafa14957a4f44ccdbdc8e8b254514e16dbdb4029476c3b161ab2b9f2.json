@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out with your question about setting up a cancellation waitlist that automatically texts the next patient. I\u2019ve forwarded your request to the appropriate team, and a member of our support staff is reviewing it.\\n\\nWe\u2019ll get back to you as soon as we have more information.\\n\\nThank you for your patience.\"\n}",
   "input_tokens": 358,
-  "output_tokens": 220
+  "output_tokens": 220,
+  "latency_ms": 722.927
  }
 }

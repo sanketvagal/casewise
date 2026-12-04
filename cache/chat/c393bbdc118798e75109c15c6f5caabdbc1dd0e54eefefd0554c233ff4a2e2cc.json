@@ -16,6 +16,7 @@
  "value": {
   "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for reaching out about the alerts you\u2019re seeing for out\u2011of\u2011stock medications. We understand how important it is to have a clear workflow for handling these situations. A member of our support team is reviewing your request and will be in touch with you shortly.\\n\\nBest regards,\\nThe Support Team\"\n}",
   "input_tokens": 359,
-  "output_tokens": 205
+  "output_tokens": 205,
+  "latency_ms": 799.9929999999999
  }
 }

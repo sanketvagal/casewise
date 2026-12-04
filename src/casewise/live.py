@@ -79,16 +79,19 @@ def _groq_chat() -> ChatFn:
     client = Groq(max_retries=GROQ_RETRIES, timeout=GROQ_TIMEOUT_S)  # reads GROQ_API_KEY
 
     def chat(model: str, messages: Sequence[Message]) -> ChatResult:
-        response = client.chat.completions.create(
+        raw = client.chat.completions.with_raw_response.create(
             model=model,
             messages=[dict(m) for m in messages],
             temperature=0,
             **GROQ_MODEL_OPTIONS.get(model, GROQ_DEFAULT_OPTIONS),
         )
+        response = raw.parse()
         return ChatResult(
             text=response.choices[0].message.content or "",
             input_tokens=response.usage.prompt_tokens,
             output_tokens=response.usage.completion_tokens,
+            # The final HTTP attempt only: the SDK's retries and backoff are left out.
+            latency_ms=raw.elapsed.total_seconds() * 1000,
         )
 
     return chat
@@ -141,9 +144,12 @@ def _gemini_chat() -> ChatFn:
         config = types.GenerateContentConfig(system_instruction=system or None, temperature=0)
         for attempt in range(GEMINI_RETRIES + 1):
             try:
+                started = time.perf_counter()
                 response = client.models.generate_content(
                     model=model, contents=contents, config=config
                 )
+                # The successful attempt only: failed attempts and backoff are left out.
+                latency_ms = (time.perf_counter() - started) * 1000
                 break
             except (errors.APIError, *transport_errors) as error:
                 # Free-tier rate limits (429), overload (503), timeouts and dropped
@@ -157,6 +163,7 @@ def _gemini_chat() -> ChatFn:
             text=response.text or "",
             input_tokens=(usage.prompt_token_count or 0) if usage else 0,
             output_tokens=(usage.candidates_token_count or 0) if usage else 0,
+            latency_ms=latency_ms,
         )
 
     return chat
@@ -191,17 +198,25 @@ class LiveGateway:
         return self._embedders[model].encode(list(texts), normalize_embeddings=True).tolist()
 
 
-def build_gateway(settings: Settings, *, provider: str | None = None) -> ModelGateway:
+def build_gateway(
+    settings: Settings, *, provider: str | None = None, backfill_latency: bool = False
+) -> ModelGateway:
     """Build the gateway the configuration asks for (see ``Settings.gateway_mode``).
 
     ``provider`` overrides ``settings.provider``: the evaluation judge passes
     ``settings.judge_provider`` and the second judge ``settings.second_judge_provider``.
+    ``backfill_latency`` times cached calls recorded without a latency (record mode only;
+    see :class:`CachedGateway`).
     """
     provider = provider or settings.provider
+    if backfill_latency and settings.gateway_mode != "record":
+        raise ValueError("Backfilling latency calls providers: it needs gateway mode 'record'")
     if settings.gateway_mode == "replay":
         return CachedGateway(settings.cache_dir)
     if settings.gateway_mode == "record":
-        return CachedGateway(settings.cache_dir, provider=LiveGateway(provider))
+        return CachedGateway(
+            settings.cache_dir, provider=LiveGateway(provider), backfill_latency=backfill_latency
+        )
     if settings.gateway_mode == "live":
         return LiveGateway(provider)
     raise ValueError(
