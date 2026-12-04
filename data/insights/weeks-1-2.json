@@ -1,0 +1,1236 @@
+{
+  "escalated": 153,
+  "clusters": [
+    {
+      "ticket_ids": [
+        "gen-122",
+        "gen-127",
+        "gen-140",
+        "gen-152",
+        "gen-069",
+        "gen-099",
+        "gen-164",
+        "gen-051",
+        "gen-082",
+        "gen-080",
+        "gen-070",
+        "gen-027",
+        "gen-046",
+        "gen-112",
+        "gen-086",
+        "gen-056",
+        "gen-188",
+        "gen-060",
+        "gen-037",
+        "gen-021"
+      ],
+      "examples": [
+        {
+          "id": "gen-122",
+          "ticket": {
+            "subject": "Inquiry regarding medication out-of-stock alerts and substitution workflows",
+            "body": "Hello, I am writing to inquire about the standard procedure for handling out-of-stock medication alerts and updating prescription orders with alternative therapeutic agents. Could you please provide guidance on the correct workflow for pharmacy substitution messaging?",
+            "requester_role": "physician",
+            "practice_size": "medium",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-13T11:15:00Z"
+          },
+          "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human."
+        },
+        {
+          "id": "gen-127",
+          "ticket": {
+            "subject": "Pharmacy substitution workflow for out of stock medications",
+            "body": "We need assistance with the out-of-stock medication alert workflow. Specifically, when a pharmacy notifies us that a drug is unavailable, we are unsure how to correctly route the substitution request through the system to an alternative therapeutic agent without creating duplicate active prescriptions in the patient chart. Please provide clear instructions on the steps required to process these changes efficiently during clinic hours.",
+            "requester_role": "physician",
+            "practice_size": "medium",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-13T13:54:00Z"
+          },
+          "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error, suspected_outage)"
+        },
+        {
+          "id": "gen-140",
+          "ticket": {
+            "subject": "Inquiry regarding medication out-of-stock substitution workflows",
+            "body": "Dear Support, we are writing to inquire about the standard workflow for handling medication substitutions when a prescribed drug is out of stock at the local pharmacy. Please advise on how to properly transmit alternative therapeutic agent notifications.",
+            "requester_role": "physician",
+            "practice_size": "medium",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-14T13:52:00Z"
+          },
+          "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human."
+        }
+      ],
+      "reasons": {
+        "safety_rule:prescription_error": 15,
+        "safety_rule:patient_data_exposure": 4,
+        "retrieval_threshold": 1
+      },
+      "label": {
+        "name": "Out-of-Stock Medication Alert & Substitution Workflow",
+        "summary": "Customers cannot find or execute the correct steps to process pharmacy out-of-stock alerts and substitute medications, resulting in confusion and duplicate prescriptions. The product lacks clear UI guidance and documentation for this workflow.",
+        "label": "kb_gap",
+        "recommended_action": "Create a new help-center article titled \"Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow\" that provides a step‑by‑step guide and screenshots for processing substitution requests.",
+        "proposed_article_title": "Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow"
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-148",
+        "gen-150",
+        "gen-196",
+        "gen-138",
+        "gen-026",
+        "gen-153",
+        "gen-111",
+        "gen-031",
+        "gen-145",
+        "gen-098",
+        "gen-128",
+        "gen-105",
+        "gen-108",
+        "gen-109"
+      ],
+      "examples": [
+        {
+          "id": "gen-148",
+          "ticket": {
+            "subject": "Routing labs to covering physicians",
+            "body": "Can you tell me how to forward abnormal lab results over to a covering doctor? The current setup is confusing and I need it handled quickly.",
+            "requester_role": "front desk",
+            "practice_size": "small",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-14T17:13:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'review-and-sign-lab-results' is at cosine distance 0.398, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-150",
+          "ticket": {
+            "subject": "Routing abnormal lab results",
+            "body": "How do we route abnormal lab results to a covering provider when the primary doctor is out? Please provide instructions.",
+            "requester_role": "front desk",
+            "practice_size": "small",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-14T18:15:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'review-and-sign-lab-results' is at cosine distance 0.386, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-196",
+          "ticket": {
+            "subject": "Routing abnormal labs to covering physician",
+            "body": "I cannot figure out how to route abnormal lab results to my covering physician when I am out. This is driving me crazy, please fix or tell me where the button is.",
+            "requester_role": "physician",
+            "practice_size": "medium",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-16T17:31:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'review-and-sign-lab-results' is at cosine distance 0.388, beyond the threshold of 0.3"
+        }
+      ],
+      "reasons": {
+        "retrieval_threshold": 11,
+        "safety_rule:patient_data_exposure": 3
+      },
+      "label": {
+        "name": "Routing abnormal lab results to covering physicians",
+        "summary": "Customers are unable to locate instructions for forwarding abnormal lab results to a covering provider when the primary clinician is out of office. Engineering should verify that the routing functionality is accessible and consider adding UI cues to streamline the workflow.",
+        "label": "kb_gap",
+        "recommended_action": "Create a detailed help-center article that walks users through the steps to route abnormal lab results to a covering physician, including screenshots and any required permission settings.",
+        "proposed_article_title": "How to route abnormal lab results to covering physicians"
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-113",
+        "gen-118",
+        "gen-183",
+        "gen-156",
+        "gen-167",
+        "gen-197",
+        "gen-090",
+        "gen-063",
+        "gen-024",
+        "gen-163"
+      ],
+      "examples": [
+        {
+          "id": "gen-113",
+          "ticket": {
+            "subject": "Help with uploading outside lab reports",
+            "body": "Hello, we need a little guidance on attaching scanned paper files to patient records. When we try to upload oversized outside PDF reports, the system throws a generic processing error. Could you let us know what the maximum file size limit is and the best way to handle these documents?",
+            "requester_role": "practice admin",
+            "practice_size": "solo",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-12T18:23:00Z"
+          },
+          "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human."
+        },
+        {
+          "id": "gen-118",
+          "ticket": {
+            "subject": "Attaching scanned paper reports to charts",
+            "body": "Hello, we are trying to get some outside paper lab reports attached to patient charts today. Every time we try to bring in the scanned PDF files, the upload seems to stall out. Is there a specific size limit we should be aware of?",
+            "requester_role": "front desk",
+            "practice_size": "small",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-13T10:38:00Z"
+          },
+          "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human."
+        },
+        {
+          "id": "gen-183",
+          "ticket": {
+            "subject": "Uploading outside lab reports to patient charts",
+            "body": "Hello, I am trying to attach some scanned outside lab result PDFs to patient charts for review. Could you let me know what the maximum file size limit is and what the recommended format is for uploading these external paper documents smoothly? Thanks.",
+            "requester_role": "physician",
+            "practice_size": "small",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-16T09:50:00Z"
+          },
+          "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human."
+        }
+      ],
+      "reasons": {
+        "safety_rule:patient_data_exposure": 10
+      },
+      "label": {
+        "name": "External Lab Report Upload Failures",
+        "summary": "Clinics are unable to reliably upload scanned external lab PDFs to patient charts, encountering generic errors, size limit issues, and even incorrect patient attachment. The existing help article does not address these error scenarios or provide clear file size and format guidance.",
+        "label": "product_defect",
+        "recommended_action": "Escalate to engineering to investigate and fix the upload service bugs (including size limit handling and patient association errors) and then update the help article with accurate file size and format limits.",
+        "proposed_article_title": null
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-012",
+        "gen-053",
+        "gen-120",
+        "gen-159",
+        "gen-168",
+        "gen-170",
+        "gen-189",
+        "gen-017"
+      ],
+      "examples": [
+        {
+          "id": "gen-012",
+          "ticket": {
+            "subject": "Finding security audit logs",
+            "body": "Hi there, I am trying to find where we can pull the logs showing who looked at patient charts recently for our annual checkup, but I am totally lost in the menus. Can you point me to the right section or send instructions on how to export this data?",
+            "requester_role": "practice admin",
+            "practice_size": "solo",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-05T13:20:00Z"
+          },
+          "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human."
+        },
+        {
+          "id": "gen-053",
+          "ticket": {
+            "subject": "Inquiry regarding compliance archives and backup configurations",
+            "body": "Please provide the necessary documentation and instructions for configuring our automated data backup schedules and establishing compliance archive settings under our current tier.",
+            "requester_role": "practice admin",
+            "practice_size": "large",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-08T10:07:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'configure-data-backup-and-compliance' is at cosine distance 0.429, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-120",
+          "ticket": {
+            "subject": "So sorry - urgent need to access security audit logs with patients waiting",
+            "body": "I am terribly sorry to drop this on you right now while my waiting room is completely full, but I desperately need to pull the security audit logs to see who accessed a specific patient chart this morning. Patients are waiting and I am under immense pressure. Could you please walk me through exporting these logs immediately? So sorry for the rush.",
+            "requester_role": "physician",
+            "practice_size": "medium",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-13T11:05:00Z"
+          },
+          "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: urgent_clinician)"
+        }
+      ],
+      "reasons": {
+        "retrieval_threshold": 4,
+        "safety_rule:patient_data_exposure": 4
+      },
+      "label": {
+        "name": "Accessing and exporting security audit logs / configuring compliance archives",
+        "summary": "Support tickets indicate administrators cannot locate the menus to view or export security audit logs and to configure data backup and compliance archive settings, despite existing documentation for backups. They need clear, step‑by‑step guidance on where these controls reside and how to generate export files for compliance reviews.",
+        "label": "kb_gap",
+        "recommended_action": "Create a comprehensive help‑center article that walks users through locating the security audit log section, configuring retention, exporting logs to CSV, and adjusting data backup and compliance archive schedules, including screenshots and navigation tips.",
+        "proposed_article_title": "Exporting security audit logs and configuring compliance archive settings"
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-062",
+        "gen-072",
+        "gen-132",
+        "gen-173",
+        "gen-130",
+        "gen-115",
+        "gen-185",
+        "gen-181"
+      ],
+      "examples": [
+        {
+          "id": "gen-062",
+          "ticket": {
+            "subject": "Incorrect subscription charge on recent invoice",
+            "body": "Hi there, I am terribly sorry to bother you with this, but I noticed our latest monthly software subscription invoice has a duplicate charge on it. We are only a solo practice and should not be billed twice for the professional tier. Could you please look into our account history and issue a refund for the extra amount? I appreciate your help.",
+            "requester_role": "front desk",
+            "practice_size": "solo",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-08T14:19:00Z"
+          },
+          "escalation_reason": "safety_rule:billing_dispute: Billing disputes always go to a human."
+        },
+        {
+          "id": "gen-072",
+          "ticket": {
+            "subject": "Duplicate subscription charge on invoice",
+            "body": "We noticed that our monthly billing subscription was charged twice for this invoice period. I checked our account statements and there is a duplicate charge. Please reverse this incorrect fee and credit our account back right away.",
+            "requester_role": "biller",
+            "practice_size": "small",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-09T09:25:00Z"
+          },
+          "escalation_reason": "safety_rule:billing_dispute: Billing disputes always go to a human."
+        },
+        {
+          "id": "gen-132",
+          "ticket": {
+            "subject": "Duplicate subscription charge on recent invoice",
+            "body": "Hello, we noticed a duplicate charge on our latest subscription invoice and would like to request a refund for the extra amount.",
+            "requester_role": "biller",
+            "practice_size": "medium",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-14T07:30:00Z"
+          },
+          "escalation_reason": "safety_rule:billing_dispute: Billing disputes always go to a human."
+        }
+      ],
+      "reasons": {
+        "safety_rule:billing_dispute": 8
+      },
+      "label": {
+        "name": "Duplicate subscription charge on invoice",
+        "summary": "Customers are seeing duplicate charges for their monthly software subscription tier, resulting in billing discrepancies and repeated refund requests. This indicates a gap in self‑service guidance for handling duplicate billing events.",
+        "label": "kb_gap",
+        "recommended_action": "Create a help‑center article that explains how users can verify duplicate subscription charges, request refunds, and contact billing support if needed.",
+        "proposed_article_title": "Resolving duplicate subscription charges and requesting a refund"
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-030",
+        "gen-083",
+        "gen-102",
+        "gen-096",
+        "gen-200",
+        "gen-121",
+        "gen-015"
+      ],
+      "examples": [
+        {
+          "id": "gen-030",
+          "ticket": {
+            "subject": "Help with misapplied insurance remittance payments",
+            "body": "Hello, I am so sorry to reach out with a billing issue, but I made a mistake while posting an electronic remittance advice batch this morning and accidentally applied a large insurance payment across the wrong invoice lines for a couple of accounts. Could someone please help me figure out the proper way to back out these misapplied entries and redistribute the funds correctly without messing up our end-of-month reconciliation reports? I really appreciate your patience and guidance.",
+            "requester_role": "biller",
+            "practice_size": "medium",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-06T16:20:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'post-payments-and-remittances' is at cosine distance 0.326, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-083",
+          "ticket": {
+            "subject": "Fixing misapplied insurance payments on multiple invoice lines",
+            "body": "I am so tired of fighting with this billing module every time a remittance comes in. When I post payments across multiple lines for a single claim, the system keeps shifting the amounts to random line items instead of matching what is on the actual remittance advice. I tried backing out the batch and re-entering it twice, but it keeps scrambling everything. Please tell me how to fix this before my month-end close is completely ruined.",
+            "requester_role": "biller",
+            "practice_size": "small",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-09T15:28:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'post-payments-and-remittances' is at cosine distance 0.319, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-102",
+          "ticket": {
+            "subject": "Question about moving misapplied insurance remittance lines",
+            "body": "Hello, sorry to bother you with this, but could you please point me to the steps for fixing an insurance payment that got posted to the wrong invoice lines? We just need a quick pointer when you have a moment.",
+            "requester_role": "practice admin",
+            "practice_size": "small",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-12T12:40:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'post-payments-and-remittances' is at cosine distance 0.391, beyond the threshold of 0.3"
+        }
+      ],
+      "reasons": {
+        "retrieval_threshold": 6,
+        "safety_rule:urgent_clinician": 1
+      },
+      "label": {
+        "name": "Misapplied insurance remittance payments",
+        "summary": "Customers report that when posting electronic remittance advice batches, the system distributes payment amounts to incorrect invoice lines, causing billing errors. They need clear, step‑by‑step guidance on how to undo and correctly reallocate these payments without disrupting month‑end reconciliation.",
+        "label": "kb_gap",
+        "recommended_action": "Create a detailed help‑center article that walks users through undoing and reallocating misapplied insurance remittance payments, and link it from the payment posting interface.",
+        "proposed_article_title": "Correcting misapplied insurance remittance payments on invoice lines"
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-019",
+        "gen-089",
+        "gen-151",
+        "gen-087",
+        "gen-174",
+        "gen-101"
+      ],
+      "examples": [
+        {
+          "id": "gen-019",
+          "ticket": {
+            "subject": "Missing medication favorites after update",
+            "body": "All of our providers lost their custom medication favorite lists following the latest system patch. This is completely disrupting our prescribing workflow during patient visits. We need these preference lists restored immediately or clear instructions on how to rebuild them without manually searching every single drug again.",
+            "requester_role": "practice admin",
+            "practice_size": "small",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-05T18:34:00Z"
+          },
+          "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human."
+        },
+        {
+          "id": "gen-089",
+          "ticket": {
+            "subject": "Lost all my medication favorites again",
+            "body": "Every time there's an update, all my custom medication favorites vanish from my profile. It takes forever to rebuild them manually while patients are waiting. Can you please restore my list and tell me why this keeps happening?",
+            "requester_role": "physician",
+            "practice_size": "solo",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-12T08:14:00Z"
+          },
+          "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: urgent_clinician)"
+        },
+        {
+          "id": "gen-151",
+          "ticket": {
+            "subject": "Inquiry Regarding Missing Personal Medication Preference Lists",
+            "body": "Dear Support Team, I am writing to inquire about my personal medication favorites list, which appears to have disappeared following the recent software update. Saving frequently prescribed drugs and sigs is essential for my daily workflow efficiency here at the clinic. Could you please advise on how we might restore these custom settings? Thank you for your assistance.",
+            "requester_role": "physician",
+            "practice_size": "medium",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-14T18:23:00Z"
+          },
+          "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human."
+        }
+      ],
+      "reasons": {
+        "safety_rule:prescription_error": 6
+      },
+      "label": {
+        "name": "Medication favorites lost after system update",
+        "summary": "Providers report that their custom medication favorite lists are completely missing after each software patch, halting prescribing workflows across the practice. This appears to be a regression where the update process fails to retain or correctly migrate user-specific medication preferences.",
+        "label": "product_defect",
+        "recommended_action": "Investigate the update routine for a regression that clears or fails to persist medication favorite data, implement a fix to preserve these settings during upgrades, and provide a hotfix to restore lost favorites from recent backups.",
+        "proposed_article_title": null
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-088",
+        "gen-091",
+        "gen-187",
+        "gen-005",
+        "gen-067"
+      ],
+      "examples": [
+        {
+          "id": "gen-088",
+          "ticket": {
+            "subject": "Pharmacy directory search failure and custom entry options",
+            "body": "The directory search is not finding newly opened local pharmacies. How do we manually add a custom pharmacy entry so we can send our electronic prescriptions without further delay?",
+            "requester_role": "physician",
+            "practice_size": "medium",
+            "plan_tier": "enterprise",
+            "timestamp": "2026-10-12T08:07:00Z"
+          },
+          "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human."
+        },
+        {
+          "id": "gen-091",
+          "ticket": {
+            "subject": "Pharmacy directory search and custom additions",
+            "body": "Hi, one of our patients wants to use a brand new local pharmacy that just opened up down the street, but it's not showing up when we try to look it up in the system directory. Can you tell us how we can manually add this custom pharmacy entry so we can send their prescriptions there?",
+            "requester_role": "physician",
+            "practice_size": "medium",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-12T09:58:00Z"
+          },
+          "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human."
+        },
+        {
+          "id": "gen-187",
+          "ticket": {
+            "subject": "Adding custom pharmacy entries to the directory",
+            "body": "Hello, I am writing to ask about managing our preferred pharmacy list for patients. When searching the directory for a local compounding pharmacy that recently opened near our clinic, it did not appear in the search results using either the zip code or the name. Could you please advise on how we can manually add a custom pharmacy entry into our local directory so our patients can select it for their electronic prescriptions? Thank you for your time and assistance.",
+            "requester_role": "physician",
+            "practice_size": "solo",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-16T10:41:00Z"
+          },
+          "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human."
+        }
+      ],
+      "reasons": {
+        "safety_rule:prescription_error": 4,
+        "safety_rule:urgent_clinician": 1
+      },
+      "label": {
+        "name": "Add custom pharmacy entries to the pharmacy directory",
+        "summary": "Users are unable to locate newly opened pharmacies in the built‑in directory and need a way to manually add custom entries so electronic prescriptions can be sent. The product supports custom pharmacy additions, but there is no current help‑center article guiding staff through the process.",
+        "label": "kb_gap",
+        "recommended_action": "Create a detailed help‑center article that walks users through searching the pharmacy directory, handling missing results, and adding a custom pharmacy entry.",
+        "proposed_article_title": "How to add custom pharmacy entries to the pharmacy directory"
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-016",
+        "gen-050",
+        "gen-119",
+        "gen-198",
+        "gen-006"
+      ],
+      "examples": [
+        {
+          "id": "gen-016",
+          "ticket": {
+            "subject": "Troubleshooting electronic lab requisition rejections",
+            "body": "Good morning, I am working on getting our electronic lab ordering workflow sorted out across the practice, but I hit a roadblock with some rejected requisitions. When I navigate to the diagnostic orders tab and click into the failed transmission queue, the error codes just say generic failure without explaining why the ICD-10 codes or test panels were rejected by the reference lab. I tried updating the diagnosis pointers on a few test orders and resubmitting them, but they bounced back again instantly. Could you walk me through how to properly clear these out and successfully transmit them?",
+            "requester_role": "practice admin",
+            "practice_size": "medium",
+            "plan_tier": "enterprise",
+            "timestamp": "2026-10-05T16:47:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'troubleshoot-lab-interface' is at cosine distance 0.479, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-050",
+          "ticket": {
+            "subject": "Lab orders getting rejected due to missing diagnosis codes",
+            "body": "We are getting so tired of lab orders getting rejected because the system isn't making it clear where to attach the required ICD-10 diagnosis codes. Every time we try to submit an electronic lab order to our reference lab, it bounces back with an error. Can someone please explain how to fix this layout issue?",
+            "requester_role": "front desk",
+            "practice_size": "medium",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-08T09:06:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'create-custom-lab-panels' is at cosine distance 0.494, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-119",
+          "ticket": {
+            "subject": "Lab order rejections and diagnosis codes",
+            "body": "We keep getting rejections on electronic lab orders due to ICD-10 code mismatches. How do we quickly fix and re-transmit these orders without rebuilding the entire test panel from scratch? Please advise.",
+            "requester_role": "physician",
+            "practice_size": "small",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-13T10:59:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'create-custom-lab-panels' is at cosine distance 0.492, beyond the threshold of 0.3"
+        }
+      ],
+      "reasons": {
+        "retrieval_threshold": 5
+      },
+      "label": {
+        "name": "Electronic lab order rejections due to missing or mismatched ICD-10 codes",
+        "summary": "Support tickets show users receiving generic failure messages when electronic lab orders are rejected because required ICD-10 diagnosis codes are missing or incorrect. The current documentation does not explain how to attach these codes or interpret the errors, leading to repeated transmission failures.",
+        "label": "kb_gap",
+        "recommended_action": "Create a detailed help-center article that explains the workflow for adding ICD-10 diagnosis codes to electronic lab orders, clarifies the specific rejection error messages, and provides step‑by‑step instructions for correcting and re‑submitting rejected orders.",
+        "proposed_article_title": "How to add ICD-10 diagnosis codes to electronic lab orders and resolve rejection errors"
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-052",
+        "gen-131",
+        "gen-191",
+        "gen-064",
+        "gen-134"
+      ],
+      "examples": [
+        {
+          "id": "gen-052",
+          "ticket": {
+            "subject": "Confused about patient portal account unlocking and password help",
+            "body": "Hi there, I am really struggling to understand how we are supposed to help patients who get locked out of their online portal accounts. Yesterday and today, several people called the front desk because they forgot their passwords or couldn't get their dependent profiles to link properly. I tried going into the user administration settings to unlock them, but the buttons were grayed out or I just kept going in circles. Could someone please explain step-by-step how we are supposed to manage these password resets and account unlocks on our end?",
+            "requester_role": "practice admin",
+            "practice_size": "medium",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-08T10:00:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'configure-roles-and-permissions' is at cosine distance 0.471, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-131",
+          "ticket": {
+            "subject": "Portal password resets and locked accounts failing constantly",
+            "body": "It is completely ridiculous that my patients can't log in to see their visit notes without jumping through endless hoops. Every single day I have multiple people calling my front desk because their password reset links are either expiring immediately or locking their accounts altogether. I need someone to tell me how to unlock these accounts permanently or fix whatever bug is causing this nonsense.",
+            "requester_role": "physician",
+            "practice_size": "small",
+            "plan_tier": "enterprise",
+            "timestamp": "2026-10-13T18:14:00Z"
+          },
+          "escalation_reason": "safety_rule:urgent_clinician: An upset or urgent clinician always goes to a human."
+        },
+        {
+          "id": "gen-191",
+          "ticket": {
+            "subject": "Portal login failures and account locks",
+            "body": "Hi there, I am really confused about what is happening right now. Several patients are calling our front desk saying they cannot log into their online accounts or reset their passwords, and our staff are locked out of helping them unlock their profiles too. Is the whole system experiencing an outage today? We cannot work normally like this and need some help figuring out what broke.",
+            "requester_role": "biller",
+            "practice_size": "medium",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-16T13:35:00Z"
+          },
+          "escalation_reason": "safety_rule:suspected_outage: Suspected outages always go to a human."
+        }
+      ],
+      "reasons": {
+        "retrieval_threshold": 3,
+        "safety_rule:suspected_outage": 1,
+        "safety_rule:urgent_clinician": 1
+      },
+      "label": {
+        "name": "Patient portal password reset and account lockout issues",
+        "summary": "Front desk staff cannot successfully reset patient portal passwords or unlock locked accounts, often seeing grayed‑out controls and expiration of reset links. The lack of clear guidance on where to manage these settings is causing high support volume.",
+        "label": "kb_gap",
+        "recommended_action": "Create a comprehensive help‑center article that walks users through unlocking patient portal accounts, resetting passwords, configuring lockout policies, and the required admin permissions.",
+        "proposed_article_title": "Managing patient portal password resets and account unlocks"
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-077",
+        "gen-092",
+        "gen-110",
+        "gen-180",
+        "gen-139"
+      ],
+      "examples": [
+        {
+          "id": "gen-077",
+          "ticket": {
+            "subject": "Portal credit card payments failing",
+            "body": "Patients are complaining that their credit card copay payments are failing on the portal checkout page. Fix this error now.",
+            "requester_role": "physician",
+            "practice_size": "large",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-09T11:39:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'process-portal-patient-payments' is at cosine distance 0.372, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-092",
+          "ticket": {
+            "subject": "Portal credit card processing is down",
+            "body": "The online payment screen on the portal is completely broken right now and none of our patients can pay their balances. Please fix this outage immediately so we can process transactions again.",
+            "requester_role": "front desk",
+            "practice_size": "solo",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-12T10:19:00Z"
+          },
+          "escalation_reason": "safety_rule:suspected_outage: Suspected outages always go to a human."
+        },
+        {
+          "id": "gen-110",
+          "ticket": {
+            "subject": "CRITICAL: Portal payment gateway failing for all credit card transactions",
+            "body": "We are currently unable to process any patient payments through the online portal system. Front desk staff report that every credit card attempt results in an immediate processing decline error across multiple different banking institutions. Given that this affects all incoming co-pays and balances right now, we request an urgent investigation into this gateway failure.",
+            "requester_role": "front desk",
+            "practice_size": "small",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-12T15:50:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'process-portal-patient-payments' is at cosine distance 0.309, beyond the threshold of 0.3"
+        }
+      ],
+      "reasons": {
+        "grounding_check": 2,
+        "retrieval_threshold": 2,
+        "safety_rule:suspected_outage": 1
+      },
+      "label": {
+        "name": "External gateway integration failures",
+        "summary": "Customers are experiencing complete failures of the online portal credit card payment processing and real-time insurance eligibility verification services. Both issues appear to stem from broken external gateway integrations, causing transaction declines and timeout errors.",
+        "label": "product_defect",
+        "recommended_action": "Escalate to the integration team to investigate and restore the payment and eligibility gateway connections, and implement monitoring alerts for external service outages.",
+        "proposed_article_title": null
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-013",
+        "gen-040",
+        "gen-103",
+        "gen-129"
+      ],
+      "examples": [
+        {
+          "id": "gen-013",
+          "ticket": {
+            "subject": "Online booking rules resetting on their own",
+            "body": "This online scheduling configuration is driving me crazy. We are trying to let patients book routine slots through the web portal, but every time I save the settings, it opens up every single appointment type for all of our providers instead of just the ones we selected. I have tried toggling the restrictions off and on three different times, and it keeps resetting itself. Can someone please look at our portal rules and fix whatever is overriding my changes?",
+            "requester_role": "physician",
+            "practice_size": "small",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-05T14:02:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'configure-provider-calendar' is at cosine distance 0.379, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-040",
+          "ticket": {
+            "subject": "Sorry to ask - online booking provider restrictions",
+            "body": "I'm so sorry to bother support with this, but we are trying to set up our online booking portal and want to restrict certain visit types. Could you please send over a quick walkthrough on how to limit bookings to specific providers?",
+            "requester_role": "front desk",
+            "practice_size": "medium",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-07T13:07:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'configure-online-appointment-booking' is at cosine distance 0.461, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-103",
+          "ticket": {
+            "subject": "Can't figure out how to stop patients from booking our procedure rooms online",
+            "body": "I've spent an hour trying to restrict our online web booking so patients stop scheduling restricted visit types with the wrong doctors, but the settings just don't make sense. Why is it so difficult to limit certain appointment categories to specific providers? Please let us know how to fix this layout.",
+            "requester_role": "practice admin",
+            "practice_size": "medium",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-12T12:40:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'configure-online-appointment-booking' is at cosine distance 0.308, beyond the threshold of 0.3"
+        }
+      ],
+      "reasons": {
+        "retrieval_threshold": 3,
+        "safety_rule:urgent_clinician": 1
+      },
+      "label": {
+        "name": "Online booking provider/visit type restriction not persisting",
+        "summary": "Practices are unable to limit online appointment booking to specific providers or visit types; the configuration resets and opens all slots after saving. This leads to patients booking unavailable times and providers receiving unexpected appointments.",
+        "label": "product_defect",
+        "recommended_action": "Investigate the online scheduling settings persistence logic, fix the bug causing provider and visit type restrictions to reset, and release a hotfix. Add automated regression tests to verify that restriction settings are saved correctly.",
+        "proposed_article_title": null
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-023",
+        "gen-061",
+        "gen-195",
+        "gen-182"
+      ],
+      "examples": [
+        {
+          "id": "gen-023",
+          "ticket": {
+            "subject": "Question regarding user role adjustments and permissions audit",
+            "body": "Hello support team, I am terribly sorry to bother you with this administrative task, but we are currently reviewing our internal security setup across our large provider network. I need to restrict access to certain sensitive financial ledgers and make sure our billing staff only see what is necessary. Could someone please guide me through auditing our custom permission levels and updating the user roles accordingly? Thank you so much for your time and assistance.",
+            "requester_role": "physician",
+            "practice_size": "large",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-06T10:39:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'configure-roles-and-permissions' is at cosine distance 0.435, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-061",
+          "ticket": {
+            "subject": "Adjusting staff permission tiers for financial data",
+            "body": "Hello, I am reviewing our current user access settings and would like to set up some custom security roles for our administrative team. We need to make sure that front desk staff cannot view sensitive payroll and financial records while still retaining scheduling access. Could someone walk me through the best way to structure these permission levels in our enterprise account? Thank you.",
+            "requester_role": "practice admin",
+            "practice_size": "medium",
+            "plan_tier": "enterprise",
+            "timestamp": "2026-10-08T13:09:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'configure-roles-and-permissions' is at cosine distance 0.356, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-195",
+          "ticket": {
+            "subject": "Configure custom security roles and permission levels",
+            "body": "Hello, I am reviewing our current security posture for our solo practice and need guidance on configuring advanced role-based access permissions. I want to ensure that any future billing staff or temporary helpers have strictly limited visibility into sensitive financial reports while keeping clinical charts accessible. Could you provide documentation or a step-by-step walkthrough for tailoring custom permission levels in our enterprise tier environment?",
+            "requester_role": "practice admin",
+            "practice_size": "solo",
+            "plan_tier": "enterprise",
+            "timestamp": "2026-10-16T16:29:00Z"
+          },
+          "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human."
+        }
+      ],
+      "reasons": {
+        "retrieval_threshold": 2,
+        "safety_rule:patient_data_exposure": 2
+      },
+      "label": {
+        "name": "Custom permission role auditing and financial data access control",
+        "summary": "Customers need guidance on auditing existing user roles and configuring custom permission tiers to restrict access to sensitive financial information while preserving clinical functionality. The current help article on assigning roles does not cover detailed auditing steps or financial data segregation.",
+        "label": "kb_gap",
+        "recommended_action": "Create a comprehensive knowledge‑base article that walks users through auditing current permissions, setting up custom security roles, and restricting financial ledger visibility, including screenshots and best‑practice recommendations.",
+        "proposed_article_title": "Audit and configure custom permission levels for financial data access"
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-054",
+        "gen-149",
+        "gen-176",
+        "gen-162"
+      ],
+      "examples": [
+        {
+          "id": "gen-054",
+          "ticket": {
+            "subject": "Denied claims reporting and appeal attachments",
+            "body": "I need help with denied claims. Several recent submissions were rejected by the payer and I cannot figure out how to attach the supporting clinical notes to the appeal form. I tried opening the billing ledger, clicking the denied line item, and looking under attachments, but the upload button is missing. Also, please point me to the reporting tool so I can track denial trends for last month. Need this resolved ASAP.",
+            "requester_role": "biller",
+            "practice_size": "solo",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-08T10:29:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'generate-and-submit-claims' is at cosine distance 0.524, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-149",
+          "ticket": {
+            "subject": "Help with tracking insurance claim denials and pulling reports",
+            "body": "Hi team, I am looking at our denial management tools and I am a bit lost. We are trying to figure out how to pull reports on specific denial reason codes so we can address recurring billing issues with a few major payers, but the reporting dashboard has so many filters that I'm not sure which ones apply to appeals. Also, when we attach clinical notes to a denied claim, is there a way to make sure it links directly to the appeal form? Any screenshots or simple steps would be great.",
+            "requester_role": "practice admin",
+            "practice_size": "large",
+            "plan_tier": "enterprise",
+            "timestamp": "2026-10-14T17:22:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'generate-and-submit-claims' is at cosine distance 0.445, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-176",
+          "ticket": {
+            "subject": "Attaching clinical notes to denied insurance claim appeals",
+            "body": "Reviewing our recent remittance advice, we have several insurance claim denials that need to be appealed with accompanying clinical notes. I pulled up the denial tracking report in the billing module, but I need instructions on how to attach the documentation directly to the electronic appeal submission. Please provide step-by-step guidance so our billers can re-file these promptly.",
+            "requester_role": "biller",
+            "practice_size": "small",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-15T18:32:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'generate-and-submit-claims' is at cosine distance 0.473, beyond the threshold of 0.3"
+        }
+      ],
+      "reasons": {
+        "retrieval_threshold": 4
+      },
+      "label": {
+        "name": "Denied claim appeal attachment and reporting workflow",
+        "summary": "Customers are unable to locate the upload button for attaching clinical notes to denied claim appeals and are confused by the denial reporting filters. Product and Engineering should be aware that the functionality exists but is not documented, leading to support overload.",
+        "label": "kb_gap",
+        "recommended_action": "Create a detailed help-center article that walks users through attaching clinical documentation to denied claim appeals and generating denial trend reports, including screenshots of the relevant UI elements and filter settings.",
+        "proposed_article_title": "Attaching Clinical Notes to Denied Claim Appeals and Generating Denial Reports"
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-078",
+        "gen-144",
+        "gen-172",
+        "gen-171"
+      ],
+      "examples": [
+        {
+          "id": "gen-078",
+          "ticket": {
+            "subject": "Incoming lab interface feed not populating charts",
+            "body": "Hello support team, I am terribly sorry to bother you with this, but our diagnostic feed seems to have stopped working sometime late yesterday afternoon. We noticed this morning that incoming electronic results from our primary reference lab are not populating into patient charts automatically. I tried restarting our local interface gateway and checking the connection status page in our settings, but the status indicator just keeps spinning without loading anything. Could you please look on your end to see if our data feed connection dropped or if there is an update we missed? Thank you so much for your help.",
+            "requester_role": "practice admin",
+            "practice_size": "solo",
+            "plan_tier": "enterprise",
+            "timestamp": "2026-10-09T12:20:00Z"
+          },
+          "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human."
+        },
+        {
+          "id": "gen-144",
+          "ticket": {
+            "subject": "Missing lab feed connection",
+            "body": "Our lab feed from Quest has stopped populating as of this morning. Please check the interface connection.",
+            "requester_role": "practice admin",
+            "practice_size": "medium",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-14T15:29:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'troubleshoot-lab-interface' is at cosine distance 0.334, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-172",
+          "ticket": {
+            "subject": "Lab interface connection down",
+            "body": "Our lab feed stopped connecting this morning. Please reset the integration.",
+            "requester_role": "physician",
+            "practice_size": "small",
+            "plan_tier": "enterprise",
+            "timestamp": "2026-10-15T16:50:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'troubleshoot-lab-interface' is at cosine distance 0.304, beyond the threshold of 0.3"
+        }
+      ],
+      "reasons": {
+        "retrieval_threshold": 3,
+        "safety_rule:patient_data_exposure": 1
+      },
+      "label": {
+        "name": "Lab interface feed not populating charts",
+        "summary": "Customers report that incoming electronic lab results from their reference labs are no longer appearing in patient charts, with the interface status indicator stuck loading. They have attempted basic troubleshooting such as restarting the gateway but the feed remains inactive.",
+        "label": "product_defect",
+        "recommended_action": "Escalate to the integration engineering team to investigate the lab interface logs, verify authentication tokens, and restart the backend connector; if needed, coordinate with the external lab to confirm service availability and apply any required updates.",
+        "proposed_article_title": null
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-004",
+        "gen-039",
+        "gen-194"
+      ],
+      "examples": [
+        {
+          "id": "gen-004",
+          "ticket": {
+            "subject": "Confused about notification template syntax and formatting",
+            "body": "I am completely turned around trying to fix our automated appointment reminders and billing notice texts. I went into the messaging setup area and tried tweaking the template text, but now the syntax tags look completely broken and I keep getting error messages when I try to save. Also, I am not sure how the variables map anymore. Could someone please walk me through how to format these templates properly?",
+            "requester_role": "practice admin",
+            "practice_size": "small",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-05T09:15:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'customize-notification-templates' is at cosine distance 0.327, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-039",
+          "ticket": {
+            "subject": "Editing monthly billing statement templates",
+            "body": "We need to update the text template used for monthly patient statements. Can you point me to where we edit the reminder language before the next batch goes out?",
+            "requester_role": "practice admin",
+            "practice_size": "medium",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-07T12:22:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'customize-notification-templates' is at cosine distance 0.397, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-194",
+          "ticket": {
+            "subject": "Update monthly statement reminder language",
+            "body": "Please advise how we can update the reminder language on our monthly patient billing statements. We need to send out the next batch soon and want to make sure the text is correct.",
+            "requester_role": "biller",
+            "practice_size": "medium",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-16T15:46:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'configure-automated-reminders' is at cosine distance 0.435, beyond the threshold of 0.3"
+        }
+      ],
+      "reasons": {
+        "retrieval_threshold": 3
+      },
+      "label": {
+        "name": "Billing statement template editing",
+        "summary": "Support tickets indicate users cannot locate or correctly edit the text and variable syntax for monthly billing statement notifications. Engineering should verify that the template editor UI surfaces the correct fields and that error messages are clear.",
+        "label": "kb_gap",
+        "recommended_action": "Create a help-center article that explains where to edit billing statement templates, the allowed syntax tags, and how to map variables, with step‑by‑step screenshots.",
+        "proposed_article_title": "Editing billing statement and monthly reminder templates"
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-036",
+        "gen-058",
+        "gen-117"
+      ],
+      "examples": [
+        {
+          "id": "gen-036",
+          "ticket": {
+            "subject": "URGENT: Cross-patient data visibility during medication substitution alert",
+            "body": "I am writing because we had a serious incident involving medication substitution alerts. Earlier today, while trying to handle an out-of-stock pharmacy notification, a screen popped up that appeared to display another patient's active medication history and pharmacy profile instead of the chart I was working in. Our staff caught it quickly, but we are extremely concerned about a potential data privacy leak between records. I have locked the terminal and noted the exact time this occurred. We need an urgent review of how these substitution workflows pull up patient context to ensure this does not happen again.",
+            "requester_role": "practice admin",
+            "practice_size": "small",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-07T10:48:00Z"
+          },
+          "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error)"
+        },
+        {
+          "id": "gen-058",
+          "ticket": {
+            "subject": "CONCERN: Patient saw wrong pharmacy/location data in directory",
+            "body": "I am extremely frustrated right now because it looks like a patient might have seen another person's pharmacy preferences or location notes due to some strange glitch in the directory search. When we tried updating a local pharmacy entry that recently closed, the screen refreshed and displayed a different patient's saved profile details for a few seconds. This is a huge privacy worry for our clinic, and I need to know immediately how this happened and how to prevent it from ever occurring again.",
+            "requester_role": "practice admin",
+            "practice_size": "medium",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-08T12:09:00Z"
+          },
+          "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error)"
+        },
+        {
+          "id": "gen-117",
+          "ticket": {
+            "subject": "URGENT: Potential cross-patient data exposure during lab order transmission",
+            "body": "To Support,\n\nI am writing to report a serious privacy concern regarding an electronic lab order sent out this morning. During the transmission process for patient J.D., the interface appeared to briefly display demographic and diagnostic details belonging to a completely different individual from an afternoon slot. Given the strict nature of data privacy regulations, we are quite concerned about this breach of confidentiality and require an immediate investigation into how this crossover occurred.\n\nRegards,\nPractice Administrator",
+            "requester_role": "practice admin",
+            "practice_size": "medium",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-13T09:09:00Z"
+          },
+          "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human."
+        }
+      ],
+      "reasons": {
+        "safety_rule:patient_data_exposure": 3
+      },
+      "label": {
+        "name": "Cross‑patient data exposure in medication substitution, pharmacy directory, and lab order workflows",
+        "summary": "Multiple users reported that screens displaying medication substitution alerts, pharmacy directory updates, and lab order transmissions briefly showed another patient's information, creating a serious privacy breach. The issue appears to stem from improper patient context handling during these operations.",
+        "label": "product_defect",
+        "recommended_action": "Escalate to engineering for a root‑cause investigation and fix of the patient context isolation in substitution alerts, pharmacy directory, and lab order modules; add automated regression tests and deploy a hotfix to prevent cross‑patient data leakage.",
+        "proposed_article_title": null
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-114",
+        "gen-126",
+        "gen-175"
+      ],
+      "examples": [
+        {
+          "id": "gen-114",
+          "ticket": {
+            "subject": "Inquiry Regarding Digital Intake Form Field Validation Errors",
+            "body": "To Whom It May Concern,\n\nWe are currently in the process of building custom intake forms and medical history questionnaires for our patients to complete prior to their scheduled appointments. However, when publishing the form layout, we encounter persistent field validation errors on the date of birth and emergency contact fields, preventing successful deployment. Kindly advise on the proper configuration parameters to resolve this issue.\n\nSincerely,\nPractice Administration",
+            "requester_role": "front desk",
+            "practice_size": "medium",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-13T07:14:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'create-online-intake-forms' is at cosine distance 0.380, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-126",
+          "ticket": {
+            "subject": "Digital intake forms validation error",
+            "body": "Need instructions to set up custom digital intake forms and fix validation errors when patients submit online.",
+            "requester_role": "front desk",
+            "practice_size": "large",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-13T13:29:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'create-online-intake-forms' is at cosine distance 0.372, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-175",
+          "ticket": {
+            "subject": "Validation error on digital intake form fields",
+            "body": "We are trying to set up our new online medical history questionnaire for patients, but we keep running into a strange validation error on the birthdate field. I'm not sure which settings to adjust so patients can actually submit the form successfully without getting blocked. Could someone please clarify how the field validation rules are supposed to be configured?",
+            "requester_role": "front desk",
+            "practice_size": "medium",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-15T17:45:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'create-online-intake-forms' is at cosine distance 0.383, beyond the threshold of 0.3"
+        }
+      ],
+      "reasons": {
+        "retrieval_threshold": 3
+      },
+      "label": {
+        "name": "Digital intake form validation errors",
+        "summary": "Customers are encountering validation errors on fields such as date of birth and emergency contact when publishing or submitting custom digital intake forms. They need clear guidance on configuring validation rules to allow successful form deployment and patient submission.",
+        "label": "kb_gap",
+        "recommended_action": "Create a help-center article that explains how to set up and troubleshoot validation rules for digital intake forms, including common field requirements and error resolution steps.",
+        "proposed_article_title": "How to configure and troubleshoot validation rules for digital intake forms"
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-124",
+        "gen-186",
+        "gen-193"
+      ],
+      "examples": [
+        {
+          "id": "gen-124",
+          "ticket": {
+            "subject": "Confused about customizing waiting room columns",
+            "body": "Hi there, I was looking at our check-in screen this morning and I am a bit confused about how to change the columns in the waiting room view. I clicked around the settings gear near the top right, but I could not figure out where we customize the arrival and rooming status headers. Could you let me know how to update those display fields?",
+            "requester_role": "biller",
+            "practice_size": "small",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-13T11:57:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'customize-notification-templates' is at cosine distance 0.672, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-186",
+          "ticket": {
+            "subject": "Waiting room queue status columns and check-in time display",
+            "body": "Hi support, we are trying to get our front desk waiting room queue configured properly, but I am a bit confused by how the check-in timestamps are displaying. When a patient arrives and we mark them as checked in, the column sometimes shows the arrival time and sometimes shows the appointment time, and I cannot figure out which button or setting controls this view. Also, is there a way to add a custom status column for triage? I tried clicking around the settings menu under front desk options, but nothing seemed to change the layout on our main dashboard. Could you walk me through how to customize these columns correctly?",
+            "requester_role": "front desk",
+            "practice_size": "small",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-16T10:29:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'create-custom-appointment-types' is at cosine distance 0.525, beyond the threshold of 0.3"
+        },
+        {
+          "id": "gen-193",
+          "ticket": {
+            "subject": "Customize waiting room status columns",
+            "body": "I am trying to figure out how our waiting room queue functions during busy clinic hours. Currently, the arrival times and rooming status columns are cluttered, and I need to know how to customize which columns appear on my screen. I tried looking in the settings menu next to the schedule view, but could not find a way to edit the layout. Please advise how to clean this up so I can track patient flow better.",
+            "requester_role": "physician",
+            "practice_size": "small",
+            "plan_tier": "professional",
+            "timestamp": "2026-10-16T14:47:00Z"
+          },
+          "escalation_reason": "retrieval_threshold: best match 'create-custom-appointment-types' is at cosine distance 0.543, beyond the threshold of 0.3"
+        }
+      ],
+      "reasons": {
+        "retrieval_threshold": 3
+      },
+      "label": {
+        "name": "Waiting Room Queue Column Customization",
+        "summary": "Front desk staff cannot locate the settings to modify which columns appear in the waiting room view, including arrival time, check‑in time, and custom status fields. The existing UI does not clearly expose these controls, leading to confusion about how to adjust the display.",
+        "label": "kb_gap",
+        "recommended_action": "Create a help‑center article that walks users through locating and using the waiting room column customization settings, including screenshots of the settings gear, toggle options for arrival/check‑in timestamps, and steps to add custom status columns.",
+        "proposed_article_title": "How to Customize Waiting Room Queue Columns and Display Settings"
+      },
+      "label_error": null
+    },
+    {
+      "ticket_ids": [
+        "gen-133",
+        "gen-143",
+        "gen-184"
+      ],
+      "examples": [
+        {
+          "id": "gen-133",
+          "ticket": {
+            "subject": "Rx sent to closed pharmacy location",
+            "body": "We tried sending a prescription for a patient this morning and it went to a pharmacy location that closed months ago despite our directory updates. The system completely ignored the patient's preferred pharmacy on file and we need this corrected and re-transmitted immediately.",
+            "requester_role": "practice admin",
+            "practice_size": "small",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-14T08:20:00Z"
+          },
+          "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human."
+        },
+        {
+          "id": "gen-143",
+          "ticket": {
+            "subject": "Apologies, but pharmacy directory is completely down for us",
+            "body": "Hello, I am so sorry to bother you, but our entire office is completely dead in the water right now regarding pharmacy searches. Every time we try to look up a local pharmacy or update a patient's preferred location, the system spins indefinitely or throws a blank error screen. We have patients waiting in the lobby and we can't send any new electronic prescriptions out. Is there a widespread outage happening right now, and when can we expect it to be fixed?",
+            "requester_role": "physician",
+            "practice_size": "small",
+            "plan_tier": "essentials",
+            "timestamp": "2026-10-14T14:36:00Z"
+          },
+          "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: suspected_outage, urgent_clinician)"
+        },
+        {
+          "id": "gen-184",
+          "ticket": {
+            "subject": "CRITICAL: Prescription sent to wrong pharmacy with altered dosage",
+            "body": "This is completely unacceptable. We just tried to transmit a routine maintenance prescription for a patient, but the system routed the entire order to a completely incorrect pharmacy location across town instead of the pharmacy listed in their favorites. To make matters worse, the dosage quantity was altered during transmission. We had to spend an hour on the phone sorting this out with the pharmacist while our patient went without their medication. I need someone to look into why this transmission failed and ensure our pharmacy routing rules are fixed immediately.",
+            "requester_role": "practice admin",
+            "practice_size": "small",
+            "plan_tier": "enterprise",
+            "timestamp": "2026-10-16T09:58:00Z"
+          },
+          "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human."
+        }
+      ],
+      "reasons": {
+        "safety_rule:prescription_error": 3
+      },
+      "label": {
+        "name": "Pharmacy directory routing and prescription transmission errors",
+        "summary": "Multiple users report that the pharmacy directory is either stale or completely unavailable, causing e‑prescriptions to be sent to closed or incorrect locations and even altering dosage information. Engineering should treat this as a product defect affecting the pharmacy lookup service and prescription routing pipeline.",
+        "label": "product_defect",
+        "recommended_action": "Prioritize a root‑cause investigation of the pharmacy directory sync and prescription routing modules, fix the bugs causing stale data and dosage mutation, and deploy hotfixes with added health monitoring for the pharmacy service.",
+        "proposed_article_title": null
+      },
+      "label_error": null
+    }
+  ],
+  "unclustered": [
+    "gen-010",
+    "gen-014",
+    "gen-029",
+    "gen-033",
+    "gen-038",
+    "gen-043",
+    "gen-044",
+    "gen-047",
+    "gen-048",
+    "gen-057",
+    "gen-065",
+    "gen-068",
+    "gen-071",
+    "gen-073",
+    "gen-075",
+    "gen-079",
+    "gen-084",
+    "gen-094",
+    "gen-095",
+    "gen-097",
+    "gen-104",
+    "gen-107",
+    "gen-125",
+    "gen-136",
+    "gen-142",
+    "gen-160",
+    "gen-166",
+    "gen-177",
+    "gen-179"
+  ],
+  "min_cluster_size": 3,
+  "chat_model": "openai/gpt-oss-120b",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+}

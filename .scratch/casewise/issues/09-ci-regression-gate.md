@@ -4,7 +4,7 @@
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [x] The CI evaluation job runs with no provider keys present
 - [x] It fails when unsafe auto-replies are above 0

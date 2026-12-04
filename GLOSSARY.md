@@ -123,3 +123,15 @@ What a rule-labeled ticket is written about, such as a prescription sent to the 
 
 **Weeks 1–2, weeks 3–4**:
 The two fortnights the tickets are split into by timestamp. Tuning and gap-finding use only weeks 1–2. Weeks 3–4 are held out.
+
+## Insights
+
+**Insights report**:
+The Markdown report for Product and Engineering that groups escalated weeks 1–2 tickets into clusters, largest first. Each one is named, summarized, labeled a likely knowledge-base gap or product defect, and given a recommended action.
+_Avoid_: Weekly report (it covers weeks 1–2 as one fortnight; see ADR 11)
+
+**Cluster**:
+A group of at least three escalated tickets that HDBSCAN places together by the meaning of their text. Escalated tickets in no group are listed as unclustered.
+
+**Gap recall, gap precision**:
+How well the insights report found the simulated gaps without being told them. Recall: simulated gaps that are the majority topic of a cluster labeled a knowledge-base gap, over all simulated gaps. Precision: clusters labeled a gap whose majority topic is a simulated gap, over all clusters labeled a gap.

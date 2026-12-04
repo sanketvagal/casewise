@@ -64,6 +64,16 @@ CASEWISE_GATEWAY_MODE=replay CASEWISE_KB_DIR=eval/fixtures-kb CASEWISE_DISTANCE_
   uv run casewise eval --tickets eval/fixtures.jsonl --out eval/results/fixtures
 ```
 
+## Insights
+
+```sh
+CASEWISE_GATEWAY_MODE=replay uv run casewise insights   # the weeks 1-2 report, from the cache
+```
+
+`casewise insights` triages the weeks 1–2 tickets and keeps the 153 that escalate. It embeds their text, clusters them with HDBSCAN (no preset number of clusters, at least 3 tickets per cluster), and has the triage model name each cluster, label it a likely knowledge-base gap or product defect, and recommend an action. The report, `data/insights/weeks-1-2.md`, lists all 20 clusters, largest first, with example tickets. It refuses any weeks 3–4 ticket, so the gaps it finds can be measured on unseen tickets.
+
+A separate score, `data/scoring/insights-score.json`, checks the report against the simulated gaps it was never shown. It found 6 of the 15 (recall 40%), and 6 of the 13 gap-labeled clusters are on a real gap (precision 46%). Most misses are gaps with fewer than 3 tickets in weeks 1–2, too few to form a cluster. Of the 7 gaps with enough tickets, it found 6. Most "false" gaps are covered topics whose article didn't answer the question asked. The generated data has no product defects, so the defect label has little real to find. See `docs/adr/0011-*`.
+
 ## Generated data
 
 ```sh

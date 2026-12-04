@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 import traceback
@@ -43,6 +44,15 @@ from casewise.gate import (
     replay_with_misses,
 )
 from casewise.generate import DEFAULT_SEED, GenerationError, generate
+from casewise.insights import (
+    gap_score,
+    gap_score_markdown,
+    insights,
+    report_markdown,
+    triage_escalations,
+    write_gap_score,
+    write_report,
+)
 from casewise.live import LiveUnavailable, build_gateway
 from casewise.triage import Ticket, triage
 from casewise.tune import HeldOutTickets, tune, write_tuning
@@ -148,6 +158,25 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="Directory for weeks-1-2.json and weeks-1-2.md",
     )  # fmt: skip
 
+    insights_cmd = commands.add_parser(
+        "insights", help="Cluster escalated weeks 1-2 tickets into a report for Product."
+    )
+    insights_cmd.add_argument(
+        "--tickets", type=Path, default=Path("data/tickets/weeks-1-2.jsonl"),
+        help="JSONL file of weeks 1-2 labeled tickets; any later ticket is refused",
+    )  # fmt: skip
+    insights_cmd.add_argument(
+        "--out", type=Path, default=Path("data/insights"),
+        help="Directory for weeks-1-2.md and weeks-1-2.json",
+    )  # fmt: skip
+    insights_cmd.add_argument(
+        "--gaps", type=Path, default=Path("data/scoring/uncovered-topics.json"),
+        help="The simulated gaps, read only to score the report",
+    )  # fmt: skip
+    insights_cmd.add_argument(
+        "--score-out", type=Path, default=Path("data/scoring/insights-score.json")
+    )
+
     generate_cmd = commands.add_parser(
         "generate", help="Generate the fictional clinic world: topics, labeled tickets, articles."
     )
@@ -168,6 +197,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _generate(args)
     if args.command == "tune":
         return _tune(args)
+    if args.command == "insights":
+        return _insights(args)
     if args.command == "agreement":
         return _agreement(args)
     if args.command == "ablations":
@@ -333,6 +364,30 @@ def _tune(args: argparse.Namespace) -> int:
             f"The configured threshold is {settings.distance_threshold}. Set the default "
             f"distance_threshold in src/casewise/config.py to {result.threshold}."
         )
+    return 0
+
+
+def _insights(args: argparse.Namespace) -> int:
+    settings = Settings.from_env()
+    labeled = load_labeled_tickets(args.tickets)
+    try:
+        gateway = build_gateway(settings)
+        escalated = triage_escalations(labeled, gateway=gateway, settings=settings)
+        report = insights(escalated, gateway=gateway, settings=settings)
+    except HeldOutTickets as problem:
+        print(f"casewise: refusing to find insights on held out tickets. {problem}",
+              file=sys.stderr)  # fmt: skip
+        return 1
+    except (CacheMiss, LiveUnavailable) as problem:
+        print(f"casewise: {problem}", file=sys.stderr)
+        return 1
+    write_report(report, args.out)
+    # Scoring reads the simulated gaps only after the report is final (ADR 11).
+    gaps = json.loads(args.gaps.read_text(encoding="utf-8"))
+    score = gap_score(report, labeled, gaps)
+    write_gap_score(score, args.score_out)
+    print(report_markdown(report))
+    print(gap_score_markdown(score))
     return 0
 
 

@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: retrieval_threshold: best match 'create-custom-lab-panels' is at cosine distance 0.494, beyond the threshold of 0.3 Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: none\n\nTicket:\nLab orders getting rejected due to missing diagnosis codes\n\nWe are getting so tired of lab orders getting rejected because the system isn't making it clear where to attach the required ICD-10 diagnosis codes. Every time we try to submit an electronic lab order to our reference lab, it bounces back with an error. Can someone please explain how to fix this layout issue?"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for bringing this to our attention. I understand how frustrating it can be when lab orders are rejected due to missing diagnosis codes. A member of our support team is reviewing the issue and will follow up with you shortly.\\n\\nWe appreciate your patience while we investigate.\\n\\nBest regards,\\n[Support Team]\"\n}",
+  "input_tokens": 375,
+  "output_tokens": 229,
+  "latency_ms": 667.0540000000001
+ }
+}
