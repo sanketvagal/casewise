@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
+import traceback
 from collections.abc import Sequence
 from dataclasses import replace
 from pathlib import Path
 
 from dotenv import load_dotenv
 
+from casewise import evaluate as evaluate_module
 from casewise.ablations import ablations_markdown, run_ablations, write_ablations
 from casewise.agreement import (
     DEFAULT_RUNS,
@@ -24,10 +27,20 @@ from casewise.config import COMPONENTS, Settings
 from casewise.evaluate import (
     append_history,
     evaluate,
+    load_history,
     load_labeled_tickets,
     run_record,
+    settings_record,
     summary_markdown,
     write_results,
+)
+from casewise.gate import (
+    DEFAULT_HISTORY,
+    DEFAULT_TICKETS,
+    decide,
+    error_markdown,
+    gate_markdown,
+    replay_with_misses,
 )
 from casewise.generate import DEFAULT_SEED, GenerationError, generate
 from casewise.live import LiveUnavailable, build_gateway
@@ -66,6 +79,20 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--disable", action="append", choices=COMPONENTS, default=[],
         help="Turn a triage component off for an ablation (repeatable). The run is not "
         "a baseline, so it is not appended to the history.",
+    )  # fmt: skip
+    eval_cmd.add_argument(
+        "--baseline", action="store_true",
+        help="Mark this run as the baseline the regression gate compares against "
+        "(needs a clean checkout)",
+    )  # fmt: skip
+
+    gate_cmd = commands.add_parser(
+        "gate", help="Replay the evaluation from the cache and fail on a regression."
+    )
+    gate_cmd.add_argument("--tickets", type=Path, default=DEFAULT_TICKETS)
+    gate_cmd.add_argument(
+        "--history", type=Path, default=DEFAULT_HISTORY,
+        help="Results history holding the baseline (default: eval/results/history.jsonl)",
     )  # fmt: skip
 
     test_set = Path("data/tickets/weeks-3-4.jsonl")
@@ -134,7 +161,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     # Variables already set in the environment win.
     load_dotenv(Path.cwd() / ".env")
     if args.command == "eval":
-        return _eval(args)
+        return _eval(parser, args)
+    if args.command == "gate":
+        return _gate(args)
     if args.command == "generate":
         return _generate(args)
     if args.command == "tune":
@@ -148,10 +177,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     return _triage(parser, args)
 
 
-def _eval(args: argparse.Namespace) -> int:
+def _eval(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
     settings = Settings.from_env()
     if args.disable:
+        if args.baseline:
+            parser.error("an ablation run (--disable) can't be a baseline")
         settings = replace(settings, disabled=frozenset(args.disable))
+    if args.baseline:
+        commit, dirty = evaluate_module.git_state()
+        if commit is None or dirty:
+            print(
+                "casewise: a baseline must be recorded from a clean git checkout, so its "
+                "commit reproduces it. Commit or stash tracked changes first.",
+                file=sys.stderr,
+            )
+            return 1
     out = args.out or (
         Path("eval/ablations") / f"without-{'-'.join(sorted(settings.disabled))}"
         if settings.disabled
@@ -170,13 +210,48 @@ def _eval(args: argparse.Namespace) -> int:
         return 1
     # The record reads the git state before the results are written: eval/results/latest.*
     # are tracked, so rewriting them first would mark every run dirty.
-    record = run_record(results, settings=settings, tickets=args.tickets)
+    record = run_record(results, settings=settings, tickets=args.tickets, baseline=args.baseline)
     write_results(results, out)
     # History holds baselines (ADR 6); a run with a component turned off isn't one.
     if not settings.disabled:
         append_history(record, out)
     print(summary_markdown(results))
     return 0
+
+
+def _gate(args: argparse.Namespace) -> int:
+    # Always replay: the gate runs in CI with no API keys and must never call a model.
+    settings = replace(Settings.from_env(), gateway_mode="replay")
+    try:
+        gateway = build_gateway(settings)
+        results, misses = replay_with_misses(
+            load_labeled_tickets(args.tickets),
+            gateway=gateway,
+            judge_gateway=gateway,
+            settings=settings,
+        )
+        verdict = decide(
+            metrics=results.metrics if results else None,
+            misses=misses,
+            history=load_history(args.history),
+            tickets=args.tickets,
+            settings=settings_record(settings),
+        )
+    except Exception as error:  # report any failure, so CI shows why the gate failed
+        traceback.print_exc()
+        _gate_report(error_markdown(error))
+        return 1
+    _gate_report(gate_markdown(verdict))
+    return 0 if verdict.passed else 1
+
+
+def _gate_report(report: str) -> None:
+    """Print the gate's report, and add it to the CI run's summary when there is one."""
+    print(report)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as out:
+            out.write(report + "\n")
 
 
 def _ablations(args: argparse.Namespace) -> int:

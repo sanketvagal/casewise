@@ -14,6 +14,11 @@ from casewise.gateway import ChatResult, Message, ModelGateway
 class CacheMiss(LookupError):
     """A call was not in the cache and there is no provider to fall back to."""
 
+    def __init__(self, message: str, *, kind: str) -> None:
+        super().__init__(message)
+        self.kind = kind
+        """The call that missed: ``chat`` or ``embed``."""
+
 
 class CachedGateway:
     """Serve model calls from ``cache_dir``.
@@ -78,7 +83,9 @@ class CachedGateway:
     def _require_provider(self, key: dict[str, Any]) -> ModelGateway:
         if self._provider is None:
             preview = json.dumps(key)[:200]
-            raise CacheMiss(f"No cached {key['kind']} call in {self._dir} for {preview}")
+            raise CacheMiss(
+                f"No cached {key['kind']} call in {self._dir} for {preview}", kind=key["kind"]
+            )
         return self._provider
 
     def _path(self, key: dict[str, Any]) -> Path:

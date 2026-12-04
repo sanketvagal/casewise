@@ -158,7 +158,7 @@ def test_the_git_state_is_read_before_the_run_writes_its_results(tmp_path, monke
         seen.append((out / "latest.json").exists())
         return "0" * 40, False
 
-    monkeypatch.setattr(evaluate_module, "_git_state", git_state)
+    monkeypatch.setattr(evaluate_module, "git_state", git_state)
     main(["eval", "--tickets", str(fixtures), "--out", str(out)])
 
     # Otherwise rewriting the tracked eval/results/latest.* marks every run dirty.
@@ -168,7 +168,7 @@ def test_the_git_state_is_read_before_the_run_writes_its_results(tmp_path, monke
 def test_the_git_state_comes_from_the_repo_whatever_the_working_directory(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)  # not a git checkout
 
-    commit, dirty = evaluate_module._git_state()
+    commit, dirty = evaluate_module.git_state()
 
     assert commit is not None and re.fullmatch(r"[0-9a-f]{40}", commit)
     assert isinstance(dirty, bool)

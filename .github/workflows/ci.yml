@@ -18,3 +18,16 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+
+  # The evaluation as a test (ADR 10): replay weeks 3-4 from the committed cache and
+  # compare with the baseline in eval/results/history.jsonl. No provider keys are given,
+  # and the gate forces replay mode, so a missing cache entry fails instead of calling out.
+  eval-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run casewise gate
