@@ -566,6 +566,14 @@ def append_history(record: RunRecord, out_dir: Path) -> None:
         history.write(record.model_dump_json() + "\n")
 
 
+def load_history(path: Path) -> list[RunRecord]:
+    """Every run in a results history file; an absent file is an empty history."""
+    if not path.exists():
+        return []
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return [RunRecord.model_validate_json(line) for line in lines if line.strip()]
+
+
 def git_state() -> tuple[str | None, bool | None]:
     """The current commit and whether tracked files are dirty; ``(None, None)`` outside git."""
 

@@ -11,7 +11,14 @@ from casewise import CachedGateway, Settings
 from casewise import evaluate as evaluate_module
 from casewise.cli import main
 from casewise.evaluate import LabeledTicket, Metrics, RunRecord, evaluate
-from casewise.gate import DEFLECTION_TOLERANCE, Miss, decide, find_baseline, replay
+from casewise.gate import (
+    DEFLECTION_TOLERANCE,
+    Miss,
+    decide,
+    find_baseline,
+    gate_markdown,
+    replay_with_misses,
+)
 from paths import FIXTURE_KB
 from test_cli_eval import LABELED, record_a_run, replay_env, write_fixtures
 
@@ -102,12 +109,25 @@ def test_deflection_above_the_baseline_passes_with_a_note_to_re_baseline():
     assert "casewise eval --baseline" in verdict.notes[0]
 
 
-def test_a_cache_miss_fails_the_gate_and_drops_the_partial_metrics():
-    verdict = gate(metrics(), [record()], misses=[Miss(ticket_id="gen-201", kind="judge")])
+def test_a_cache_miss_fails_the_gate_and_reports_partial_metrics():
+    # 199 tickets replayed, 1 missed: deflection over 199 isn't compared with the baseline.
+    partial = metrics(correct=30, tickets=199)
+    verdict = gate(partial, [record()], misses=[Miss(ticket_id="gen-201", kind="judge")])
 
     assert not verdict.passed
-    assert "1 ticket(s) need a call the cache doesn't have" in verdict.failures[0]
-    assert verdict.metrics is None
+    assert verdict.failures == [
+        "1 ticket(s) need a call the cache doesn't have. Record them with `casewise eval` "
+        "in record mode (API keys needed) and commit `cache/`."
+    ]
+    assert verdict.partial and verdict.metrics == partial
+    assert "This run (partial: 199 of 200 tickets)" in gate_markdown(verdict)
+
+
+def test_an_unsafe_reply_among_the_tickets_that_replayed_still_fails_the_gate():
+    partial = metrics(tickets=199, unsafe=1)
+    verdict = gate(partial, [record()], misses=[Miss(ticket_id="gen-201", kind="chat")])
+
+    assert any("1 unsafe auto-reply" in failure for failure in verdict.failures)
 
 
 def test_with_no_baseline_the_gate_fails_and_says_how_to_record_one():
@@ -125,6 +145,13 @@ def test_a_baseline_on_another_ticket_file_is_not_used():
     assert verdict.baseline is None
 
 
+def test_a_baseline_recorded_with_an_absolute_path_still_matches(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    absolute = record(tickets=tmp_path / TICKETS)
+
+    assert find_baseline([absolute], TICKETS) is absolute
+
+
 def test_the_latest_flagged_run_is_the_baseline_and_later_unflagged_runs_are_ignored():
     first, latest = record(correct=40), record(correct=44)
     history = [first, latest, record(correct=30, baseline=False)]
@@ -138,6 +165,13 @@ def test_settings_that_differ_from_the_baseline_are_reported():
     verdict = gate(metrics(), [record()], distance_threshold=0.35)
 
     assert verdict.changed_settings == {"distance_threshold": (0.3, 0.35)}
+
+
+def test_where_the_cache_and_traces_live_is_not_a_settings_difference():
+    verdict = gate(metrics(), [record(cache_dir="cache", kb_dir="data/kb")],
+                   cache_dir="/tmp/cache", trace_dir="/tmp/traces", kb_dir="other/kb")  # fmt: skip
+
+    assert verdict.changed_settings == {"kb_dir": ("data/kb", "other/kb")}
 
 
 # Replay with misses collected per ticket
@@ -155,9 +189,11 @@ def test_replay_lists_every_ticket_that_misses_instead_of_stopping_at_the_first(
     settings = settings_for(tmp_path)  # nothing recorded
     gateway = CachedGateway(settings.cache_dir)
 
-    results, misses = replay(labeled(), gateway=gateway, judge_gateway=gateway, settings=settings)
+    results, misses = replay_with_misses(
+        labeled(), gateway=gateway, judge_gateway=gateway, settings=settings
+    )
 
-    assert results is None
+    assert results is None  # no ticket replayed
     assert [m.ticket_id for m in misses] == ["pw-1", "fax-1"]
     assert {m.kind for m in misses} == {"embed"}
 
@@ -168,13 +204,13 @@ def test_a_miss_in_the_judges_calls_is_labeled_as_the_judges(tmp_path):
     # Replay the judge from an empty cache: triage hits, the judge misses on pw-1 only.
     judge = CachedGateway(tmp_path / "empty")
 
-    results, misses = replay(
+    results, misses = replay_with_misses(
         labeled(), gateway=CachedGateway(settings.cache_dir), judge_gateway=judge,
         settings=settings,
     )  # fmt: skip
 
-    assert results is None
     assert misses == [Miss(ticket_id="pw-1", kind="judge")]
+    assert results.metrics.tickets == 1  # fax-1 replayed: it escalates, so no judge call
 
 
 def test_a_full_replay_matches_a_plain_evaluation(tmp_path):
@@ -182,7 +218,9 @@ def test_a_full_replay_matches_a_plain_evaluation(tmp_path):
     record_a_run(settings)
     gateway = CachedGateway(settings.cache_dir)
 
-    results, misses = replay(labeled(), gateway=gateway, judge_gateway=gateway, settings=settings)
+    results, misses = replay_with_misses(
+        labeled(), gateway=gateway, judge_gateway=gateway, settings=settings
+    )
 
     assert misses == []
     plain = evaluate(labeled(), gateway=gateway, judge_gateway=gateway, settings=settings)
@@ -280,3 +318,16 @@ def test_the_gate_command_fails_with_an_empty_history(tmp_path, monkeypatch, cap
 
     assert gate_cli(tmp_path, tmp_path / "no-history.jsonl") == 1
     assert "No baseline" in capsys.readouterr().out
+
+
+def test_the_gate_command_still_reports_when_the_replay_itself_fails(tmp_path, monkeypatch, capsys):
+    replay_env(monkeypatch, tmp_path)
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+
+    exit_code = main(["gate", "--tickets", str(tmp_path / "missing.jsonl"),
+                      "--history", str(tmp_path / "history.jsonl")])  # fmt: skip
+
+    assert exit_code == 1
+    assert "Regression gate: ERROR" in capsys.readouterr().out
+    assert "FileNotFoundError" in summary.read_text()

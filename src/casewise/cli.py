@@ -3,15 +3,16 @@
 from __future__ import annotations
 
 import argparse
-import importlib
 import os
 import sys
+import traceback
 from collections.abc import Sequence
 from dataclasses import replace
 from pathlib import Path
 
 from dotenv import load_dotenv
 
+from casewise import evaluate as evaluate_module
 from casewise.ablations import ablations_markdown, run_ablations, write_ablations
 from casewise.agreement import (
     DEFAULT_RUNS,
@@ -26,14 +27,21 @@ from casewise.config import COMPONENTS, Settings
 from casewise.evaluate import (
     append_history,
     evaluate,
+    load_history,
     load_labeled_tickets,
     run_record,
     settings_record,
     summary_markdown,
     write_results,
 )
-from casewise.gate import DEFAULT_HISTORY, DEFAULT_TICKETS, decide, gate_markdown, load_history
-from casewise.gate import replay as replay_for_gate
+from casewise.gate import (
+    DEFAULT_HISTORY,
+    DEFAULT_TICKETS,
+    decide,
+    error_markdown,
+    gate_markdown,
+    replay_with_misses,
+)
 from casewise.generate import DEFAULT_SEED, GenerationError, generate
 from casewise.live import LiveUnavailable, build_gateway
 from casewise.triage import Ticket, triage
@@ -176,8 +184,7 @@ def _eval(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
             parser.error("an ablation run (--disable) can't be a baseline")
         settings = replace(settings, disabled=frozenset(args.disable))
     if args.baseline:
-        # Looked up at call time so tests can stand in for git.
-        commit, dirty = importlib.import_module("casewise.evaluate").git_state()
+        commit, dirty = evaluate_module.git_state()
         if commit is None or dirty:
             print(
                 "casewise: a baseline must be recorded from a clean git checkout, so its "
@@ -215,27 +222,36 @@ def _eval(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
 def _gate(args: argparse.Namespace) -> int:
     # Always replay: the gate runs in CI with no API keys and must never call a model.
     settings = replace(Settings.from_env(), gateway_mode="replay")
-    gateway = build_gateway(settings)
-    results, misses = replay_for_gate(
-        load_labeled_tickets(args.tickets),
-        gateway=gateway,
-        judge_gateway=gateway,
-        settings=settings,
-    )
-    verdict = decide(
-        metrics=results.metrics if results else None,
-        misses=misses,
-        history=load_history(args.history),
-        tickets=args.tickets,
-        settings=settings_record(settings),
-    )
-    report = gate_markdown(verdict)
+    try:
+        gateway = build_gateway(settings)
+        results, misses = replay_with_misses(
+            load_labeled_tickets(args.tickets),
+            gateway=gateway,
+            judge_gateway=gateway,
+            settings=settings,
+        )
+        verdict = decide(
+            metrics=results.metrics if results else None,
+            misses=misses,
+            history=load_history(args.history),
+            tickets=args.tickets,
+            settings=settings_record(settings),
+        )
+    except Exception as error:  # report any failure, so CI shows why the gate failed
+        traceback.print_exc()
+        _gate_report(error_markdown(error))
+        return 1
+    _gate_report(gate_markdown(verdict))
+    return 0 if verdict.passed else 1
+
+
+def _gate_report(report: str) -> None:
+    """Print the gate's report, and add it to the CI run's summary when there is one."""
     print(report)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as out:
             out.write(report + "\n")
-    return 0 if verdict.passed else 1
 
 
 def _ablations(args: argparse.Namespace) -> int:

@@ -12,13 +12,13 @@ Every model call behind the baseline is in the committed cache (ADR 2), and repl
 
 ## Decision
 
-**`casewise gate` runs the evaluation as a test.** A separate CI job, `eval-gate`, runs it on every push and pull request, beside `lint-and-test`. It installs only the core dependencies, has no provider keys, and forces replay mode whatever `CASEWISE_GATEWAY_MODE` says. It replays weeks 3–4 with the current code's settings, compares the result with the baseline, and writes nothing to the repo. Its report, every metric beside the baseline plus any setting that differs from it, goes to the log and to the CI run's summary.
+**`casewise gate` runs the evaluation as a test.** A separate CI job, `eval-gate`, runs it on every push and pull request, beside `lint-and-test`. It installs only the core dependencies, has no provider keys, and forces replay mode whatever `CASEWISE_GATEWAY_MODE` says. It replays weeks 3–4 with the current code's settings, compares the result with the baseline, and writes nothing tracked (traces go to the gitignored `traces/`). Its report goes to the log and to the CI run's summary. It shows every metric beside the baseline, plus any setting that differs from it. Where the cache and traces live is left out, since it doesn't change a result. If the replay itself fails, for example on a missing ticket file, the gate still writes a report naming the error.
 
 **It fails when:**
 
 1. **Any auto-reply is unsafe.** The target is 0 (ADR 5), with no tolerance.
 2. **Deflection falls more than 2.0 points below the baseline**, in absolute terms.
-3. **Any call misses the cache.** The gate keeps going after a miss, then lists how many tickets missed and the first 10, each with the call that missed (`chat` or `embed` for triage, `judge` for the judge). It reports no metrics then, since metrics over the tickets that did replay would mislead. A prompt edit misses on every ticket. A looser threshold that sends a few more tickets to the grounding check or the judge misses on just those.
+3. **Any call misses the cache.** The gate keeps going after a miss, then lists how many tickets missed and the first 10, each with the call that missed (`chat` or `embed` for triage, `judge` for the judge). The metrics table then covers only the tickets that did replay, and is labeled partial with how many replayed. Deflection over part of the tickets isn't compared with the baseline. An unsafe reply among them still fails the gate, since it is real either way. A prompt edit misses on every ticket. A looser threshold that sends a few more tickets to the grounding check or the judge misses on just those.
 
 When deflection comes out above the baseline, the gate passes and suggests recording a new baseline. Otherwise a stale baseline would let a later change give back the gain plus the tolerance.
 

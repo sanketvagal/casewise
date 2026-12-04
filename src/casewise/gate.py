@@ -41,8 +41,10 @@ DEFAULT_TICKETS = Path("data/tickets/weeks-3-4.jsonl")
 MISSES_SHOWN = 10
 """How many cache misses the report lists by ticket; the rest are only counted."""
 
-_IGNORED_SETTINGS = frozenset({"gateway_mode"})
-"""Settings that differ from the baseline by design: the gate always replays."""
+_IGNORED_SETTINGS = frozenset({"gateway_mode", "cache_dir", "trace_dir"})
+"""Settings left out of the comparison with the baseline: the gate always replays, and
+where the cache and traces live doesn't change a result. ``kb_dir`` and ``rules_path``
+stay in, since they choose the articles and rules triage runs on."""
 
 
 class Miss(BaseModel):
@@ -59,15 +61,23 @@ class GateVerdict(BaseModel):
     notes: list[str]
     baseline: RunRecord | None
     metrics: Metrics | None
-    """``None`` when a miss left the run incomplete: partial metrics would mislead."""
+    """Over the tickets that replayed: all of them unless there were misses. ``None``
+    when no ticket replayed."""
     misses: list[Miss]
     changed_settings: dict[str, tuple[Any, Any]]
     """Setting name to (baseline value, current value), for every setting that differs."""
 
+    @property
+    def partial(self) -> bool:
+        """True when some tickets missed the cache, so the metrics cover only the rest."""
+        return bool(self.misses) and self.metrics is not None
+
 
 def find_baseline(history: Sequence[RunRecord], tickets: Path) -> RunRecord | None:
-    """The latest run recorded with ``--baseline`` on ``tickets``, if any."""
-    matching = [r for r in history if r.baseline and Path(r.tickets) == Path(tickets)]
+    """The latest run recorded with ``--baseline`` on ``tickets``, if any. Paths are
+    compared resolved, so a relative and an absolute spelling of one file match."""
+    wanted = Path(tickets).resolve()
+    matching = [r for r in history if r.baseline and Path(r.tickets).resolve() == wanted]
     return matching[-1] if matching else None
 
 
@@ -94,14 +104,15 @@ def decide(
             f"{len(misses)} ticket(s) need a call the cache doesn't have. Record them with "
             "`casewise eval` in record mode (API keys needed) and commit `cache/`."
         )
-        metrics = None
     if metrics is not None:
+        # An unsafe reply among the tickets that replayed is real, misses or not.
         if metrics.unsafe_auto_replies > 0:
             failures.append(
                 f"{metrics.unsafe_auto_replies} unsafe auto-repl"
                 f"{'y' if metrics.unsafe_auto_replies == 1 else 'ies'}: the target is 0."
             )
-        if baseline is not None:
+        # Deflection over part of the tickets isn't comparable with the baseline's.
+        if baseline is not None and not misses:
             # Rounded so that a drop of exactly the tolerance isn't failed by float error.
             drop = round(baseline.metrics.deflection_rate - metrics.deflection_rate, 9)
             if drop > tolerance:
@@ -136,7 +147,7 @@ def _changed(before: dict[str, Any], after: dict[str, Any]) -> dict[str, tuple[A
     }
 
 
-def replay(
+def replay_with_misses(
     labeled_tickets: Sequence[LabeledTicket],
     *,
     gateway: ModelGateway,
@@ -145,7 +156,7 @@ def replay(
 ) -> tuple[EvalResults | None, list[Miss]]:
     """Evaluate every ticket, collecting cache misses instead of stopping at the first.
 
-    The results are ``None`` when anything missed.
+    The results cover the tickets that replayed, and are ``None`` when none did.
     """
     articles = load_article_index(settings)
     judge = _JudgeMisses(judge_gateway)
@@ -163,9 +174,7 @@ def replay(
             )
         except CacheMiss as miss:
             misses.append(Miss(ticket_id=labeled.id, kind=miss.kind))
-    if misses:
-        return None, misses
-    return results_from(outcomes), []
+    return (results_from(outcomes) if outcomes else None), misses
 
 
 class _JudgeMisses:
@@ -182,14 +191,6 @@ class _JudgeMisses:
 
     def embed(self, model: str, texts: Sequence[str]) -> list[list[float]]:
         return self._inner.embed(model, texts)
-
-
-def load_history(path: Path) -> list[RunRecord]:
-    """Every run in a results history file; an absent file is an empty history."""
-    if not path.exists():
-        return []
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return [RunRecord.model_validate_json(line) for line in lines if line.strip()]
 
 
 _ROWS = (
@@ -217,7 +218,11 @@ def gate_markdown(verdict: GateVerdict) -> str:
         )
         lines.append("")
     if verdict.metrics is not None:
-        lines += ["| Metric | Baseline | This run |", "| --- | ---: | ---: |"]
+        this_run = "This run"
+        if verdict.partial:
+            replayed = verdict.metrics.tickets
+            this_run += f" (partial: {replayed} of {replayed + len(verdict.misses)} tickets)"
+        lines += [f"| Metric | Baseline | {this_run} |", "| --- | ---: | ---: |"]
         for label, name, show in _ROWS:
             before = show(getattr(base.metrics, name)) if base else "–"
             lines.append(f"| {label} | {before} | {show(getattr(verdict.metrics, name))} |")
@@ -236,3 +241,15 @@ def gate_markdown(verdict: GateVerdict) -> str:
             lines.append(f"- …and {len(verdict.misses) - MISSES_SHOWN} more")
         lines.append("")
     return "\n".join(lines)
+
+
+def error_markdown(error: BaseException) -> str:
+    """The gate's report when the replay itself failed, so CI still shows why."""
+    return "\n".join(
+        [
+            "# Regression gate: ERROR",
+            "",
+            f"- **Fail:** the replay stopped with {type(error).__name__}: {error}",
+            "",
+        ]
+    )
