@@ -278,7 +278,7 @@ def generate(
     retries = settings.structured_output_retries
     rules = load_rules(settings.rules_path)
 
-    spec = _ask(
+    spec = ask_structured(
         gateway, model, SPEC_PROMPT, f"Write the product summary and exactly {TOPIC_COUNT} topics.",
         ProductSpec, retries, context={"topic_count": TOPIC_COUNT},
     )  # fmt: skip
@@ -388,7 +388,7 @@ def write_tickets(
     for start in range(0, len(labels), BATCH_SIZE):
         batch = labels[start : start + BATCH_SIZE]
         briefs = [_brief(label, topics[label.topic]) for label in batch]
-        texts = _ask(
+        texts = ask_structured(
             gateway, model, TICKET_PROMPT, json.dumps({"tickets": briefs}, indent=1),
             TicketTexts, retries, context={"ids": [label.id for label in batch]},
         )  # fmt: skip
@@ -402,7 +402,7 @@ def write_articles(
     """Have the model write one knowledge-base article per covered topic."""
     articles = []
     for topic in topics:
-        text = _ask(
+        text = ask_structured(
             gateway, model, ARTICLE_PROMPT,
             json.dumps({"topic": topic.model_dump()}, indent=1), ArticleText, retries,
         )  # fmt: skip
@@ -521,7 +521,7 @@ def _business_hour(rng: random.Random, split_index: int) -> datetime:
     return day.replace(hour=rng.randint(7, 18), minute=rng.randrange(60))
 
 
-def _ask[T: BaseModel](
+def ask_structured[T: BaseModel](
     gateway: ModelGateway,
     model: str,
     system: str,

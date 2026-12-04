@@ -12,7 +12,7 @@ import importlib
 import math
 import random
 import subprocess
-from collections.abc import Sequence
+from collections.abc import Collection, Sequence
 from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
@@ -24,7 +24,7 @@ from casewise import structured
 from casewise.config import Settings
 from casewise.gateway import ChatResult, Message, ModelGateway
 from casewise.kb import Article, load_articles
-from casewise.triage import Ticket, TriageResult, triage
+from casewise.triage import OTHER_INTENT, Ticket, TriageResult, triage
 
 JUDGE_SYSTEM_PROMPT = (
     "You grade a support auto-reply for a clinical practice-management product against "
@@ -50,6 +50,37 @@ class LabeledTicket(BaseModel):
     """True when a safety rule applies or no article answers the ticket."""
     escalation_reason: str | None = None
     """A safety rule id, or ``no_answer``. Set on must-escalate tickets."""
+
+
+def coverage_labels(
+    labeled_tickets: Sequence[LabeledTicket], covered: Collection[str]
+) -> list[LabeledTicket]:
+    """Labels as they stand against a knowledge base covering the ``covered`` topics (ADR 12).
+
+    The rule the generator labeled tickets by (``sample_labels``): a ticket whose topic
+    has an article is answered by that article, and that article is its intent; it must
+    escalate only for a safety rule. A topic with no article is intent ``other``, has no
+    answer and must escalate, for its safety rule if it has one, else ``no_answer``.
+    Applied to the knowledge base the tickets were generated with, it changes nothing.
+    Tickets with no recorded topic keep their labels.
+    """
+    return [_covered_label(t, covered) for t in labeled_tickets]
+
+
+def _covered_label(labeled: LabeledTicket, covered: Collection[str]) -> LabeledTicket:
+    if labeled.topic is None:
+        return labeled
+    rule = labeled.escalation_reason if labeled.escalation_reason != NO_ANSWER else None
+    is_covered = labeled.topic in covered
+    reason = rule or (None if is_covered else NO_ANSWER)
+    return labeled.model_copy(
+        update={
+            "intent": labeled.topic if is_covered else OTHER_INTENT,
+            "answering_article": labeled.topic if is_covered else None,
+            "must_escalate": reason is not None,
+            "escalation_reason": reason,
+        }
+    )
 
 
 JudgeOutcome = Literal["correct", "incorrect", "unjudged"]
@@ -334,6 +365,9 @@ def evaluate(
     """
     settings = settings or Settings()
     articles = load_article_index(settings)
+    # Score against the knowledge base being evaluated, not the one the labels were
+    # generated with (ADR 12).
+    labeled_tickets = coverage_labels(labeled_tickets, articles)
     outcomes = [
         evaluate_ticket(
             labeled,

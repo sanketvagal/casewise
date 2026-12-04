@@ -1,0 +1,131 @@
+{
+  "articles": [
+    {
+      "cluster": "Out-of-Stock Medication Alert & Substitution Workflow",
+      "cluster_size": 20,
+      "proposed_title": "Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow",
+      "topic": "handle-medication-substitution",
+      "action": "new",
+      "article_title": "Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow",
+      "reason": "The customer problem specifically describes out-of-stock medication alerts and pharmacy substitution workflows, which matches the topic titled 'Manage medication substitutions and out-of-stock alerts'."
+    },
+    {
+      "cluster": "Routing abnormal lab results to covering physicians",
+      "cluster_size": 14,
+      "proposed_title": "How to route abnormal lab results to covering physicians",
+      "topic": "review-and-sign-lab-results",
+      "action": "extended",
+      "article_title": "Review, sign off, and annotate incoming lab results",
+      "reason": "The problem specifically mentions that customers are unable to locate instructions for routing abnormal lab results to a covering provider when the primary clinician is out, which directly aligns with the description of the topic 'Review, sign off, and annotate incoming lab results' where users explicitly ask how to route abnormal results to covering physicians."
+    },
+    {
+      "cluster": "Accessing and exporting security audit logs / configuring compliance archives",
+      "cluster_size": 8,
+      "proposed_title": "Exporting security audit logs and configuring compliance archive settings",
+      "topic": "review-system-audit-logs",
+      "action": "new",
+      "article_title": "Exporting security audit logs and configuring compliance archive settings",
+      "reason": "The support problem specifically highlights that administrators cannot locate menus to view or export security audit logs, which directly matches the description and title of 'Access and review system security audit logs'."
+    },
+    {
+      "cluster": "Duplicate subscription charge on invoice",
+      "cluster_size": 8,
+      "proposed_title": "Resolving duplicate subscription charges and requesting a refund",
+      "topic": "manage-practice-subscription-billing",
+      "action": "extended",
+      "article_title": "Update payment methods for practice subscription invoices",
+      "reason": "The problem deals with duplicate monthly software subscription charges on practice invoices and requesting refunds, which directly matches the subscription billing and invoice management scope."
+    },
+    {
+      "cluster": "Misapplied insurance remittance payments",
+      "cluster_size": 7,
+      "proposed_title": "Correcting misapplied insurance remittance payments on invoice lines",
+      "topic": "post-payments-and-remittances",
+      "action": "extended",
+      "article_title": "Post payments and insurance remittances to accounts",
+      "reason": "The problem specifically addresses posting electronic remittance advice batches, misapplied insurance remittance payments across invoice lines, and undoing/reallocating payments, which directly matches the existing article and description under topic 'post-payments-and-remittances'."
+    },
+    {
+      "cluster": "Add custom pharmacy entries to the pharmacy directory",
+      "cluster_size": 5,
+      "proposed_title": "How to add custom pharmacy entries to the pharmacy directory",
+      "topic": "search-update-pharmacy-directory",
+      "action": "extended",
+      "article_title": "Search the pharmacy directory and update patient favorites",
+      "reason": "The support problem specifically addresses searching the pharmacy directory and adding custom pharmacy entries, which is directly covered by this topic's description ('Medical assistants need to update or search the integrated pharmacy directory... They ask how to add custom pharmacy entries')."
+    },
+    {
+      "cluster": "Electronic lab order rejections due to missing or mismatched ICD-10 codes",
+      "cluster_size": 5,
+      "proposed_title": "How to add ICD-10 diagnosis codes to electronic lab orders and resolve rejection errors",
+      "topic": "place-electronic-lab-order",
+      "action": "new",
+      "article_title": "Create and submit an electronic lab order",
+      "reason": "The problem specifically concerns electronic lab order rejections due to missing or mismatched ICD-10 diagnosis codes and how to attach these codes and re-submit orders. This maps directly to the topic 'Create and submit an electronic lab order' under the lab-orders-results area, whose description explicitly mentions selecting test panels, assigning ICD-10 diagnosis codes, and fixing rejected lab requisition orders."
+    },
+    {
+      "cluster": "Patient portal password reset and account lockout issues",
+      "cluster_size": 5,
+      "proposed_title": "Managing patient portal password resets and account unlocks",
+      "topic": "manage-patient-portal-accounts",
+      "action": "new",
+      "article_title": "Managing patient portal password resets and account unlocks",
+      "reason": "The problem specifically concerns front desk staff managing patient portal password resets, unlocking locked patient accounts, and dealing with expiration of reset links. This maps directly to the topic 'Assist patients with portal account creation and password resets'."
+    },
+    {
+      "cluster": "Custom permission role auditing and financial data access control",
+      "cluster_size": 4,
+      "proposed_title": "Audit and configure custom permission levels for financial data access",
+      "topic": "configure-roles-and-permissions",
+      "action": "extended",
+      "article_title": "Assign user roles and configure permission levels",
+      "reason": "The support problem specifically addresses auditing existing user roles and configuring custom permission tiers to restrict access to sensitive financial information, which directly corresponds to the topic of assigning user roles and configuring permission levels under account administration."
+    },
+    {
+      "cluster": "Denied claim appeal attachment and reporting workflow",
+      "cluster_size": 4,
+      "proposed_title": "Attaching Clinical Notes to Denied Claim Appeals and Generating Denial Reports",
+      "topic": "manage-claim-denials-and-appeals",
+      "action": "new",
+      "article_title": "Attaching Clinical Notes to Denied Claim Appeals and Generating Denial Reports",
+      "reason": "The support tickets specifically describe difficulties with attaching clinical notes to denied insurance claim appeals and tracking denial trends using reporting tools, which directly matches the description and scope of the topic 'Track, appeal, and re-file denied insurance claims'."
+    },
+    {
+      "cluster": "Billing statement template editing",
+      "cluster_size": 3,
+      "proposed_title": "Editing billing statement and monthly reminder templates",
+      "topic": "customize-notification-templates",
+      "action": "extended",
+      "article_title": "Customize patient notification and message templates",
+      "reason": "The problem specifically concerns editing the text, variable syntax, and reminder language for monthly billing statement notifications, which is covered under customizing patient notification and message templates."
+    },
+    {
+      "cluster": "Digital intake form validation errors",
+      "cluster_size": 3,
+      "proposed_title": "How to configure and troubleshoot validation rules for digital intake forms",
+      "topic": "create-online-intake-forms",
+      "action": "extended",
+      "article_title": "Create and publish digital intake forms for patients",
+      "reason": "The support problem specifically relates to digital intake form field validation errors (e.g., date of birth and emergency contact fields) when publishing or submitting custom forms, and the existing topic description for 'Create and publish digital intake forms for patients' explicitly mentions that support assists with form field validation errors."
+    },
+    {
+      "cluster": "Waiting Room Queue Column Customization",
+      "cluster_size": 3,
+      "proposed_title": "How to Customize Waiting Room Queue Columns and Display Settings",
+      "topic": "manage-waiting-room-queue",
+      "action": "new",
+      "article_title": "How to Customize Waiting Room Queue Columns and Display Settings",
+      "reason": "The support problem specifically concerns front desk staff trying to locate and adjust waiting room queue column customization settings, check-in timestamps, and custom status fields. This maps directly to the topic 'Track patient check-in and waiting room status' under scheduling, which explicitly lists customers asking how to customize waiting room status columns."
+    }
+  ],
+  "skipped": [
+    "External Lab Report Upload Failures",
+    "Medication favorites lost after system update",
+    "External gateway integration failures",
+    "Online booking provider/visit type restriction not persisting",
+    "Lab interface feed not populating charts",
+    "Cross‑patient data exposure in medication substitution, pharmacy directory, and lab order workflows",
+    "Pharmacy directory routing and prescription transmission errors"
+  ],
+  "generator_model": "gemini-3.5-flash-lite"
+}

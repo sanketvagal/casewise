@@ -22,10 +22,12 @@ from casewise.agreement import (
     load_run,
     write_agreement,
 )
+from casewise.before_after import before_after, before_after_markdown, write_before_after
 from casewise.cache import CacheMiss
 from casewise.compare import comparison_markdown, run_comparison, write_comparison
 from casewise.config import COMPONENTS, Settings
 from casewise.evaluate import (
+    EvalResults,
     append_history,
     evaluate,
     load_history,
@@ -35,6 +37,13 @@ from casewise.evaluate import (
     summary_markdown,
     write_results,
 )
+from casewise.gaps import (
+    GapClosing,
+    close_gaps,
+    closing_markdown,
+    write_closing,
+    write_knowledge_base,
+)
 from casewise.gate import (
     DEFAULT_HISTORY,
     DEFAULT_TICKETS,
@@ -43,8 +52,10 @@ from casewise.gate import (
     gate_markdown,
     replay_with_misses,
 )
-from casewise.generate import DEFAULT_SEED, GenerationError, generate
+from casewise.generate import DEFAULT_SEED, GenerationError, ProductSpec, generate
 from casewise.insights import (
+    GapScore,
+    InsightsReport,
     gap_score,
     gap_score_markdown,
     insights,
@@ -53,6 +64,7 @@ from casewise.insights import (
     write_gap_score,
     write_report,
 )
+from casewise.kb import load_articles
 from casewise.live import LiveUnavailable, build_gateway
 from casewise.triage import Ticket, triage
 from casewise.tune import HeldOutTickets, tune, write_tuning
@@ -177,6 +189,44 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--score-out", type=Path, default=Path("data/scoring/insights-score.json")
     )
 
+    close_cmd = commands.add_parser(
+        "close-gaps", help="Write the articles the weeks 1-2 insights report calls for."
+    )
+    close_cmd.add_argument("--report", type=Path, default=Path("data/insights/weeks-1-2.json"))
+    close_cmd.add_argument("--spec", type=Path, default=Path("data/spec.json"))
+    close_cmd.add_argument(
+        "--base-kb", type=Path, default=Path("data/kb-before-gaps"),
+        help="The knowledge base the report was made against; never changed",
+    )  # fmt: skip
+    close_cmd.add_argument(
+        "--out-kb", type=Path, default=Path("data/kb"),
+        help="Directory rewritten with the base articles plus the new and extended ones",
+    )  # fmt: skip
+    close_cmd.add_argument(
+        "--out", type=Path, default=Path("data/gaps"),
+        help="Directory for articles.json and articles.md",
+    )  # fmt: skip
+
+    before_after_cmd = commands.add_parser(
+        "before-after", help="Evaluate weeks 3-4 on the knowledge base before and after."
+    )
+    before_after_cmd.add_argument("--tickets", type=Path, default=test_set)
+    before_after_cmd.add_argument("--before-kb", type=Path, default=Path("data/kb-before-gaps"))
+    before_after_cmd.add_argument("--after-kb", type=Path, default=Path("data/kb"))
+    before_after_cmd.add_argument("--closing", type=Path, default=Path("data/gaps/articles.json"))
+    before_after_cmd.add_argument(
+        "--gaps", type=Path, default=Path("data/scoring/uncovered-topics.json"),
+        help="The simulated gaps, read only to score the result",
+    )  # fmt: skip
+    before_after_cmd.add_argument(
+        "--score", type=Path, default=Path("data/scoring/insights-score.json"),
+        help="The insights report's gap score, for the gaps it found",
+    )  # fmt: skip
+    before_after_cmd.add_argument(
+        "--out", type=Path, default=Path("eval/before-after"),
+        help="Directory for weeks-3-4.json, weeks-3-4.md and runs/",
+    )  # fmt: skip
+
     generate_cmd = commands.add_parser(
         "generate", help="Generate the fictional clinic world: topics, labeled tickets, articles."
     )
@@ -199,6 +249,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _tune(args)
     if args.command == "insights":
         return _insights(args)
+    if args.command == "close-gaps":
+        return _close_gaps(args)
+    if args.command == "before-after":
+        return _before_after(args)
     if args.command == "agreement":
         return _agreement(args)
     if args.command == "ablations":
@@ -388,6 +442,61 @@ def _insights(args: argparse.Namespace) -> int:
     write_gap_score(score, args.score_out)
     print(report_markdown(report))
     print(gap_score_markdown(score))
+    return 0
+
+
+def _close_gaps(args: argparse.Namespace) -> int:
+    settings = Settings.from_env()
+    report = InsightsReport.model_validate_json(args.report.read_text(encoding="utf-8"))
+    spec = ProductSpec.model_validate_json(args.spec.read_text(encoding="utf-8"))
+    try:
+        closing, articles = close_gaps(
+            report,
+            spec,
+            load_articles(args.base_kb),
+            gateway=build_gateway(settings, provider=settings.generator_provider),
+            settings=settings,
+        )
+    except (CacheMiss, LiveUnavailable, GenerationError) as problem:
+        print(f"casewise: {problem}", file=sys.stderr)
+        return 1
+    write_knowledge_base(articles, args.out_kb)
+    write_closing(closing, args.out)
+    print(closing_markdown(closing))
+    return 0
+
+
+def _before_after(args: argparse.Namespace) -> int:
+    settings = Settings.from_env()
+    labeled = load_labeled_tickets(args.tickets)
+    runs: dict[str, EvalResults] = {}
+    try:
+        gateway = build_gateway(settings)
+        judge_gateway = build_gateway(settings, provider=settings.judge_provider)
+        for side, kb_dir in (("before", args.before_kb), ("after", args.after_kb)):
+            runs[side] = evaluate(
+                labeled,
+                gateway=gateway,
+                judge_gateway=judge_gateway,
+                settings=replace(settings, kb_dir=kb_dir),
+            )
+    except (CacheMiss, LiveUnavailable) as problem:
+        print(f"casewise: {problem}", file=sys.stderr)
+        return 1
+    # The simulated gaps are read only now, after every article was written and run.
+    score = GapScore.model_validate_json(args.score.read_text(encoding="utf-8"))
+    result = before_after(
+        runs["before"],
+        runs["after"],
+        GapClosing.model_validate_json(args.closing.read_text(encoding="utf-8")),
+        gaps=json.loads(args.gaps.read_text(encoding="utf-8")),
+        gaps_found=score.found,
+        tickets=str(args.tickets),
+        before_kb=str(args.before_kb),
+        after_kb=str(args.after_kb),
+    )
+    write_before_after(result, runs, args.out)
+    print(before_after_markdown(result))
     return 0
 
 
