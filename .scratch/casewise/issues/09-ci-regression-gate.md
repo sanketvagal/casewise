@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] The CI evaluation job runs with no provider keys present
-- [ ] It fails when unsafe auto-replies are above 0
-- [ ] It fails when deflection drops more than the configured tolerance below the baseline in the results history
-- [ ] It fails when a cache miss would require a live call
-- [ ] Tests: the gate logic fails and passes on synthetic results histories
-- [ ] ADR written for treating evaluations as tests and for the tolerance chosen
+- [x] The CI evaluation job runs with no provider keys present
+- [x] It fails when unsafe auto-replies are above 0
+- [x] It fails when deflection drops more than the configured tolerance below the baseline in the results history
+- [x] It fails when a cache miss would require a live call
+- [x] Tests: the gate logic fails and passes on synthetic results histories
+- [x] ADR written for treating evaluations as tests and for the tolerance chosen

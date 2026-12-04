@@ -333,19 +333,48 @@ def evaluate(
     the ticket, the reply and that labeled article.
     """
     settings = settings or Settings()
-    articles = {article.id: article for article in load_articles(settings.kb_dir)}
-    outcomes = []
-    for labeled in labeled_tickets:
-        meter = _Meter(gateway)
-        result = triage(labeled.ticket, gateway=meter, settings=settings)
-        outcome = _outcome(labeled, result).model_copy(update={"usage": meter.usage()})
-        if _worth_judging(outcome):
-            outcome = _judged(outcome, result, articles[labeled.answering_article],
-                              judge_gateway, settings)  # fmt: skip
-        outcomes.append(outcome)
+    articles = load_article_index(settings)
+    outcomes = [
+        evaluate_ticket(
+            labeled,
+            gateway=gateway,
+            judge_gateway=judge_gateway,
+            settings=settings,
+            articles=articles,
+        )
+        for labeled in labeled_tickets
+    ]
+    return results_from(outcomes)
+
+
+def results_from(outcomes: list[TicketOutcome]) -> EvalResults:
+    """Score per-ticket outcomes into a run's results, with their intervals."""
     return EvalResults(
         metrics=score(outcomes), outcomes=outcomes, intervals=bootstrap_intervals(outcomes)
     )
+
+
+def load_article_index(settings: Settings) -> dict[str, Article]:
+    """The knowledge base by article id, as :func:`evaluate_ticket` needs it."""
+    return {article.id: article for article in load_articles(settings.kb_dir)}
+
+
+def evaluate_ticket(
+    labeled: LabeledTicket,
+    *,
+    gateway: ModelGateway,
+    judge_gateway: ModelGateway,
+    settings: Settings,
+    articles: dict[str, Article],
+) -> TicketOutcome:
+    """Triage one labeled ticket and judge its auto-reply if it could be correct."""
+    meter = _Meter(gateway)
+    result = triage(labeled.ticket, gateway=meter, settings=settings)
+    outcome = _outcome(labeled, result).model_copy(update={"usage": meter.usage()})
+    if _worth_judging(outcome):
+        outcome = _judged(outcome, result, articles[labeled.answering_article],
+                          judge_gateway, settings)  # fmt: skip
+    return outcome
 
 
 class _Meter:
@@ -492,10 +521,15 @@ class RunRecord(BaseModel):
     metrics: Metrics
     intervals: Intervals | None = None
     """``None`` in records written before intervals were reported."""
+    baseline: bool = False
+    """True when the run was recorded with ``casewise eval --baseline``. The regression
+    gate compares against the latest such run on the same ticket file (ADR 10)."""
 
 
-def run_record(results: EvalResults, *, settings: Settings, tickets: Path) -> RunRecord:
-    commit, dirty = _git_state()
+def run_record(
+    results: EvalResults, *, settings: Settings, tickets: Path, baseline: bool = False
+) -> RunRecord:
+    commit, dirty = git_state()
     return RunRecord(
         recorded_at=datetime.now(UTC),
         git_commit=commit,
@@ -508,6 +542,7 @@ def run_record(results: EvalResults, *, settings: Settings, tickets: Path) -> Ru
         distance_threshold=settings.distance_threshold,
         metrics=results.metrics,
         intervals=results.intervals,
+        baseline=baseline,
     )
 
 
@@ -531,7 +566,9 @@ def append_history(record: RunRecord, out_dir: Path) -> None:
         history.write(record.model_dump_json() + "\n")
 
 
-def _git_state() -> tuple[str | None, bool | None]:
+def git_state() -> tuple[str | None, bool | None]:
+    """The current commit and whether tracked files are dirty; ``(None, None)`` outside git."""
+
     # Run git beside the package, so the state is the repo's whatever the working directory.
     def git(*args: str) -> str:
         return subprocess.run(

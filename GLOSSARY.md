@@ -77,7 +77,10 @@ The range a headline number could plausibly take at this sample size: a 95% perc
 Scoring every candidate retrieval threshold from one triage run with no distance cut-off. A threshold only decides whether a ticket reaches the grounding check, so each candidate's results can be worked out from that run with no further model calls. It runs on weeks 1–2 only.
 
 **Baseline**:
-The evaluation of the tuned system on the held-out weeks 3–4. Later changes are measured against it.
+The evaluation of the tuned system on the held-out weeks 3–4 that later changes are measured against. It is the latest results-history line recorded with `casewise eval --baseline`, from a clean checkout, for that ticket file. Other runs in the history are not baselines.
+
+**Regression gate**:
+`casewise gate`, run in CI on every push: it replays the evaluation from the committed cache, with no API keys, and fails on any unsafe auto-reply, on deflection more than 2 points below the baseline, or on any call the cache can't answer.
 
 **Results history**:
 `eval/results/history.jsonl`: one line per evaluation run, with the git commit, prompt version, settings and metrics. Lines are appended, never rewritten.

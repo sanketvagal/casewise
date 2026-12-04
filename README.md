@@ -46,6 +46,12 @@ Baseline on weeks 3–4, with 95% bootstrap intervals (10,000 resamples over tic
 The 0 unsafe auto-replies in the baseline came after a fix informed by the held-out tickets: the first weeks 3–4 run had 1 unsafe reply (`gen-243`), which led to a change in the grounding prompt. Both runs are in the history, and the first one is the cleaner held-out number. See `docs/adr/0007-*`.
 
 ```sh
+uv run casewise gate   # the CI regression gate: replays weeks 3-4, compares with the baseline
+```
+
+`casewise gate` treats the evaluation as a test. CI runs it on every push with no API keys. It replays weeks 3–4 from the committed cache and fails on any unsafe auto-reply, on deflection more than 2 points below the baseline, or on any call the cache doesn't have. A change that needs new model calls (a prompt edit, a looser threshold) has to be recorded locally with `casewise eval` and its `cache/` entries committed. `casewise eval --baseline` records a new baseline from a clean checkout. See `docs/adr/0010-*`.
+
+```sh
 CASEWISE_GATEWAY_MODE=replay uv run casewise agreement   # how far the judge can be trusted
 ```
 
