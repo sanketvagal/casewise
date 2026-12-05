@@ -35,4 +35,14 @@ Weeks 3–4 tickets each article answered correctly, before and after. Whether i
 
 ## Gaps
 
-The insights report found 6 of 15 simulated gaps (ADR 11). 6 got an article.
+The insights report found 6 of 15 simulated gaps (ADR 11), and 6 got a new article. The two lists differ where the writer filed a cluster under another topic than the one most of its tickets came from.
+
+| Simulated gap | Found by the report | Got an article |
+| --- | --- | --- |
+| `generate-patient-statements` | yes | no |
+| `handle-medication-substitution` | yes | yes |
+| `manage-claim-denials-and-appeals` | yes | yes |
+| `manage-patient-portal-accounts` | yes | yes |
+| `manage-waiting-room-queue` | yes | yes |
+| `place-electronic-lab-order` | yes | yes |
+| `review-system-audit-logs` | no | yes |

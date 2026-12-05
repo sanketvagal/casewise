@@ -86,7 +86,8 @@ def test_runs_must_cover_the_same_tickets_in_the_same_order():
 def test_each_article_reports_what_it_answered_before_and_after_and_whether_it_was_a_gap():
     result = before_after(
         results_from(BEFORE), results_from(AFTER), CLOSING,
-        gaps=["faxes", "other-gap"], gaps_found=["faxes"], tickets="t.jsonl", resamples=200,
+        gaps=["faxes", "other-gap"], gaps_found=["faxes"], tickets="t.jsonl",
+        before_kb="a", after_kb="b", resamples=200,
     )  # fmt: skip
 
     rows = {row.topic: row for row in result.articles}
@@ -111,7 +112,8 @@ def test_unsafe_replies_after_are_listed():
 
     result = before_after(
         results_from(BEFORE), results_from(after), CLOSING,
-        gaps=["faxes"], gaps_found=[], tickets="t.jsonl", resamples=200,
+        gaps=["faxes"], gaps_found=[], tickets="t.jsonl", before_kb="a", after_kb="b",
+        resamples=200,
     )  # fmt: skip
 
     assert result.unsafe_after == ["t1"]

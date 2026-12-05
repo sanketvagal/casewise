@@ -6,6 +6,7 @@ from __future__ import annotations
 import random
 from collections.abc import Sequence
 from pathlib import Path
+from typing import Literal
 
 from pydantic import BaseModel
 
@@ -33,7 +34,7 @@ class Side(BaseModel):
 
 class ArticleImpact(BaseModel):
     topic: str
-    action: str
+    action: Literal["new", "extended"]
     """``new``, or ``extended`` when the topic already had an article."""
     clusters: list[str]
     simulated_gap: bool
@@ -58,7 +59,8 @@ class BeforeAfter(BaseModel):
     gaps_found: list[str]
     """Simulated gaps the insights report found (``data/scoring/insights-score.json``)."""
     gaps_written: list[str]
-    """Simulated gaps that got an article: found by the report and acted on."""
+    """Simulated gaps that got a new article. Not a subset of ``gaps_found``: the writer
+    picks a cluster's topic itself, which can differ from the cluster's majority topic."""
     unsafe_after: list[str]
     """Ticket ids auto-replied after that must escalate. Reported, not fixed here."""
 
@@ -94,16 +96,18 @@ def before_after(
     gaps: Sequence[str],
     gaps_found: Sequence[str],
     tickets: str,
-    before_kb: str = "",
-    after_kb: str = "",
+    before_kb: str,
+    after_kb: str,
     resamples: int = BOOTSTRAP_RESAMPLES,
     seed: int = BOOTSTRAP_SEED,
+    confidence: float = 0.95,
 ) -> BeforeAfter:
     """Compare two runs on the same tickets. ``gaps`` (the simulated gaps) is read only
     to score the result, after every article was written."""
     assert before.intervals is not None and after.intervals is not None
-    change, interval = paired_change(before.outcomes, after.outcomes, resamples=resamples,
-                                     seed=seed)  # fmt: skip
+    change, interval = paired_change(
+        before.outcomes, after.outcomes, resamples=resamples, seed=seed, confidence=confidence
+    )
     gap_set = set(gaps)
     by_topic: dict[str, ArticleImpact] = {}
     for closed in closing.articles:
@@ -125,7 +129,7 @@ def before_after(
         after=Side(kb_dir=after_kb, metrics=after.metrics, intervals=after.intervals),
         deflection_change=change,
         deflection_change_interval=interval,
-        confidence=0.95,
+        confidence=confidence,
         resamples=resamples,
         seed=seed,
         articles=list(by_topic.values()),
@@ -214,8 +218,17 @@ def before_after_markdown(r: BeforeAfter) -> str:
         "",
         "## Gaps",
         "",
-        f"The insights report found {len(r.gaps_found)} of {r.gaps} simulated gaps "
-        f"(ADR 11). {len(r.gaps_written)} got an article.",
+        f"The insights report found {len(r.gaps_found)} of {r.gaps} simulated gaps (ADR 11), "
+        f"and {len(r.gaps_written)} got a new article. The two lists differ where the writer "
+        "filed a cluster under another topic than the one most of its tickets came from.",
+        "",
+        "| Simulated gap | Found by the report | Got an article |",
+        "| --- | --- | --- |",
+        *(
+            f"| `{gap}` | {'yes' if gap in r.gaps_found else 'no'} "
+            f"| {'yes' if gap in r.gaps_written else 'no'} |"
+            for gap in sorted(set(r.gaps_found) | set(r.gaps_written))
+        ),
         "",
     ]
     if r.unsafe_after:
@@ -224,7 +237,7 @@ def before_after_markdown(r: BeforeAfter) -> str:
             "",
             "Reported, not fixed: a fix would be learned from weeks 3–4.",
             "",
-            *(f"- `{id}`" for id in r.unsafe_after),
+            *(f"- `{ticket_id}`" for ticket_id in r.unsafe_after),
             "",
         ]
     return "\n".join(lines)
