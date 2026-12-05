@@ -1,0 +1,11 @@
+# Only for the hosted demo on Streamlit Community Cloud, which installs from this file
+# (it looks next to the entrypoint, demo/app.py, first). uv.lock stays the source of truth
+# for local work: `uv sync --extra live --extra demo`.
+#
+# CPU-only torch, the version uv.lock pins, as a direct wheel for the host (Linux x86_64,
+# Python 3.12): the default Linux wheel pulls in CUDA, several GB the host can't hold.
+# sentence-transformers then embeds with the same model as the evaluation (ADR 14).
+# A direct URL, not an extra index: uv would take every package from that index first.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl
+# The package itself, with the live providers and Streamlit. Installed from the repo root.
+-e .[live,demo]
