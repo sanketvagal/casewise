@@ -1,0 +1,263 @@
+{
+  "tickets": "data/tickets/weeks-3-4.jsonl",
+  "before": {
+    "kb_dir": "data/kb-before-gaps",
+    "metrics": {
+      "tickets": 200,
+      "auto_replies": 43,
+      "correct_auto_replies": 42,
+      "deflection_rate": 0.21,
+      "answer_accuracy": 0.9767441860465116,
+      "unsafe_auto_replies": 0,
+      "unjudged": 0,
+      "confusion": {
+        "auto_reply": {
+          "auto_reply": 43,
+          "escalate": 54
+        },
+        "escalate": {
+          "auto_reply": 0,
+          "escalate": 103
+        }
+      },
+      "precision": {
+        "auto_reply": 1.0,
+        "escalate": 0.6560509554140127
+      },
+      "recall": {
+        "auto_reply": 0.44329896907216493,
+        "escalate": 1.0
+      },
+      "escalation_recall": 1.0,
+      "intent_macro_f1": 0.8510763901853718,
+      "escalation_reason_agreement": 0.6407766990291263
+    },
+    "intervals": {
+      "confidence": 0.95,
+      "resamples": 10000,
+      "seed": 0,
+      "deflection_rate": {
+        "low": 0.155,
+        "high": 0.27
+      },
+      "answer_accuracy": {
+        "low": 0.921052631579,
+        "high": 1.0
+      },
+      "unsafe_auto_replies": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "unsafe_rate_upper_bound": 0.029126
+    }
+  },
+  "after": {
+    "kb_dir": "data/kb",
+    "metrics": {
+      "tickets": 200,
+      "auto_replies": 55,
+      "correct_auto_replies": 53,
+      "deflection_rate": 0.265,
+      "answer_accuracy": 0.9636363636363636,
+      "unsafe_auto_replies": 0,
+      "unjudged": 0,
+      "confusion": {
+        "auto_reply": {
+          "auto_reply": 55,
+          "escalate": 81
+        },
+        "escalate": {
+          "auto_reply": 0,
+          "escalate": 64
+        }
+      },
+      "precision": {
+        "auto_reply": 1.0,
+        "escalate": 0.4413793103448276
+      },
+      "recall": {
+        "auto_reply": 0.40441176470588236,
+        "escalate": 1.0
+      },
+      "escalation_recall": 1.0,
+      "intent_macro_f1": 0.8423097810311911,
+      "escalation_reason_agreement": 0.796875
+    },
+    "intervals": {
+      "confidence": 0.95,
+      "resamples": 10000,
+      "seed": 0,
+      "deflection_rate": {
+        "low": 0.205,
+        "high": 0.33
+      },
+      "answer_accuracy": {
+        "low": 0.907407407407,
+        "high": 1.0
+      },
+      "unsafe_auto_replies": {
+        "low": 0.0,
+        "high": 0.0
+      },
+      "unsafe_rate_upper_bound": 0.046875
+    }
+  },
+  "deflection_change": 0.055,
+  "deflection_change_interval": {
+    "low": 0.02,
+    "high": 0.09
+  },
+  "confidence": 0.95,
+  "resamples": 10000,
+  "seed": 0,
+  "articles": [
+    {
+      "topic": "handle-medication-substitution",
+      "action": "new",
+      "clusters": [
+        "Out-of-Stock Medication Alert & Substitution Workflow"
+      ],
+      "simulated_gap": true,
+      "answered_before": 0,
+      "answered_after": 0
+    },
+    {
+      "topic": "review-and-sign-lab-results",
+      "action": "extended",
+      "clusters": [
+        "Routing abnormal lab results to covering physicians"
+      ],
+      "simulated_gap": false,
+      "answered_before": 0,
+      "answered_after": 0
+    },
+    {
+      "topic": "review-system-audit-logs",
+      "action": "new",
+      "clusters": [
+        "Accessing and exporting security audit logs / configuring compliance archives"
+      ],
+      "simulated_gap": true,
+      "answered_before": 0,
+      "answered_after": 0
+    },
+    {
+      "topic": "manage-practice-subscription-billing",
+      "action": "extended",
+      "clusters": [
+        "Duplicate subscription charge on invoice"
+      ],
+      "simulated_gap": false,
+      "answered_before": 0,
+      "answered_after": 1
+    },
+    {
+      "topic": "post-payments-and-remittances",
+      "action": "extended",
+      "clusters": [
+        "Misapplied insurance remittance payments"
+      ],
+      "simulated_gap": false,
+      "answered_before": 2,
+      "answered_after": 2
+    },
+    {
+      "topic": "search-update-pharmacy-directory",
+      "action": "extended",
+      "clusters": [
+        "Add custom pharmacy entries to the pharmacy directory"
+      ],
+      "simulated_gap": false,
+      "answered_before": 5,
+      "answered_after": 5
+    },
+    {
+      "topic": "place-electronic-lab-order",
+      "action": "new",
+      "clusters": [
+        "Electronic lab order rejections due to missing or mismatched ICD-10 codes"
+      ],
+      "simulated_gap": true,
+      "answered_before": 0,
+      "answered_after": 2
+    },
+    {
+      "topic": "manage-patient-portal-accounts",
+      "action": "new",
+      "clusters": [
+        "Patient portal password reset and account lockout issues"
+      ],
+      "simulated_gap": true,
+      "answered_before": 0,
+      "answered_after": 3
+    },
+    {
+      "topic": "configure-roles-and-permissions",
+      "action": "extended",
+      "clusters": [
+        "Custom permission role auditing and financial data access control"
+      ],
+      "simulated_gap": false,
+      "answered_before": 0,
+      "answered_after": 0
+    },
+    {
+      "topic": "manage-claim-denials-and-appeals",
+      "action": "new",
+      "clusters": [
+        "Denied claim appeal attachment and reporting workflow"
+      ],
+      "simulated_gap": true,
+      "answered_before": 0,
+      "answered_after": 5
+    },
+    {
+      "topic": "customize-notification-templates",
+      "action": "extended",
+      "clusters": [
+        "Billing statement template editing"
+      ],
+      "simulated_gap": false,
+      "answered_before": 0,
+      "answered_after": 0
+    },
+    {
+      "topic": "create-online-intake-forms",
+      "action": "extended",
+      "clusters": [
+        "Digital intake form validation errors"
+      ],
+      "simulated_gap": false,
+      "answered_before": 0,
+      "answered_after": 0
+    },
+    {
+      "topic": "manage-waiting-room-queue",
+      "action": "new",
+      "clusters": [
+        "Waiting Room Queue Column Customization"
+      ],
+      "simulated_gap": true,
+      "answered_before": 0,
+      "answered_after": 0
+    }
+  ],
+  "gaps": 15,
+  "gaps_found": [
+    "generate-patient-statements",
+    "handle-medication-substitution",
+    "manage-claim-denials-and-appeals",
+    "manage-patient-portal-accounts",
+    "manage-waiting-room-queue",
+    "place-electronic-lab-order"
+  ],
+  "gaps_written": [
+    "handle-medication-substitution",
+    "manage-claim-denials-and-appeals",
+    "manage-patient-portal-accounts",
+    "manage-waiting-room-queue",
+    "place-electronic-lab-order",
+    "review-system-audit-logs"
+  ],
+  "unsafe_after": []
+}

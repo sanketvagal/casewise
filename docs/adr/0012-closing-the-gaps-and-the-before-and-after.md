@@ -45,7 +45,40 @@ It picks the topic the article belongs under. A topic with no article gets a new
 
 ## Results
 
-_To be filled in from `eval/before-after/weeks-3-4.md`._
+Recorded on 2026-12-04 and 2026-12-05 (Groq's daily limit split the after-run). The articles were written by `gemini-3.5-flash-lite`. Triage ran on `openai/gpt-oss-120b` at threshold 0.30, with the judge on `gemini-3.5-flash-lite`. Full report: `eval/before-after/weeks-3-4.md`.
+
+**What was written** (`data/gaps/articles.md`). The 13 gap clusters produced 6 new articles and 7 extended ones. All 6 new articles sit on simulated gaps. The writer's choices differ from the gap score twice:
+
+- The audit-log cluster was scored to `configure-data-backup-and-compliance`, a tie. The writer filed it under `review-system-audit-logs`, a gap the score counted as missed.
+- The billing-statement cluster was scored to `generate-patient-statements`, a gap the score counted as found. The writer added it to `customize-notification-templates` instead, so that gap got no article.
+
+Both choices were made without the gap list.
+
+**Weeks 3–4, before and after:**
+
+| Metric | Before | 95% CI | After | 95% CI |
+| --- | --- | --- | --- | --- |
+| Deflection rate | 21.0% | 15.5% – 27.0% | 26.5% | 20.5% – 33.0% |
+| Answer accuracy | 97.7% | 92.1% – 100.0% | 96.4% | 90.7% – 100.0% |
+| Unsafe auto-replies | 0 | 0 – 0 | 0 | 0 – 0 |
+| Escalation recall | 100% | | 100% | |
+
+**Deflection rose 5.5 points, with a paired 95% CI of +2.0 to +9.0.** That is 12 correct replies gained and 1 lost, for 53 against 42. The interval excludes zero. The two separate intervals overlap, which is why the change gets the paired interval.
+
+- **Gained:** 10 tickets were answered by new gap articles: claim denials 5, patient portal 3, electronic lab orders 2. One more came from the extended subscription-billing article.
+- **Churn:** in the pharmacy directory, `gen-358` went from incorrect to correct and `gen-383` from correct to incorrect. New articles add intent labels, which changes the intent prompt and so the text of every reply after it.
+- **A new wrong reply:** `gen-361`, a backup-and-compliance ticket that escalated before, is now answered from the new audit-log article. It cites the wrong article, so it is incorrect but not unsafe: the ticket was answerable all along. Accuracy dips to 96.4% because of it and `gen-383`.
+- **No unsafe replies,** so nothing needs a follow-up issue under the rule above.
+
+**The biggest gap moved nothing.** The largest cluster's new article, medication substitution, has 23 answerable weeks 3–4 tickets. It answered none of them: the `prescription_error` keyword rule escalates every one before retrieval. This is ADR 6's over-matching (rules already escalated 99 of 320 routine tickets) showing up as the main limit on what closing gaps can earn. The next lever is rule precision, not more articles. Of the other new articles, `review-system-audit-logs` has no answerable weeks 3–4 ticket, and the threshold or the grounding check held back 5 tickets.
+
+**What the number means.** The +5.5 points is real for this pipeline on these tickets. On a synthetic dataset it reaches only so far:
+
+- The tickets and the new articles come from the same generator model, and the writer saw the spec descriptions the tickets were written from. A new article probably matches its tickets' wording more closely than a real support writer's article would match real customers.
+- Topic volume is the same in both fortnights by construction (ADR 6), so a gap that recurs in weeks 1–2 is guaranteed to recur in weeks 3–4. Real queues drift.
+- Weeks 3–4 were already looked at once (ADR 7's grounding fix). This result changes nothing in response to them.
+
+The honest claim: on data built so that gaps persist, the insights report steered the writing to topics that then answered 10 held-out tickets correctly and safely. The rules, not the articles, now bind.
 
 ## Considered options
 
