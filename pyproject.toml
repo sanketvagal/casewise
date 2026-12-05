@@ -22,6 +22,9 @@ live = [
     "groq>=1.7.0",
     "sentence-transformers>=6.3.0",
 ]
+demo = [
+    "streamlit>=1.68.0",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -44,4 +47,5 @@ select = ["E", "F", "I", "UP", "B"]
 dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.5",
+    "streamlit>=1.68.0",
 ]

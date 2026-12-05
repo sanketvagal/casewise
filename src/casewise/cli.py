@@ -36,6 +36,7 @@ from casewise.evaluate import (
     settings_record,
     summary_markdown,
     write_results,
+    write_trace_bundle,
 )
 from casewise.gaps import (
     GapClosing,
@@ -297,9 +298,11 @@ def _eval(parser: argparse.ArgumentParser, args: argparse.Namespace) -> int:
     # are tracked, so rewriting them first would mark every run dirty.
     record = run_record(results, settings=settings, tickets=args.tickets, baseline=args.baseline)
     write_results(results, out)
-    # History holds baselines (ADR 6); a run with a component turned off isn't one.
+    # History holds baselines (ADR 6); a run with a component turned off isn't one. Only
+    # a run that ships gets a trace bundle for the demo's replay (ADR 13).
     if not settings.disabled:
         append_history(record, out)
+        write_trace_bundle(results.outcomes, settings.trace_dir, out / "traces")
     print(summary_markdown(results))
     return 0
 
@@ -496,6 +499,8 @@ def _before_after(args: argparse.Namespace) -> int:
         after_kb=str(args.after_kb),
     )
     write_before_after(result, runs, args.out)
+    # The after run is the headline evaluation, whose bundle `casewise eval` writes.
+    write_trace_bundle(runs["before"].outcomes, settings.trace_dir, args.out / "traces" / "before")
     print(before_after_markdown(result))
     return 0
 

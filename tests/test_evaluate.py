@@ -10,7 +10,7 @@ import pytest
 
 import replies as say
 from casewise import ScriptedGateway, Settings, Ticket
-from casewise.evaluate import LabeledTicket, evaluate
+from casewise.evaluate import LabeledTicket, evaluate, write_trace_bundle
 
 RESET_PASSWORD = (
     "# Reset a staff member's password\n\n"
@@ -184,3 +184,49 @@ def test_an_escalation_records_its_reason_and_detected_intent(settings):
     assert outcome.predicted_intent == "other"
     assert outcome.escalation_reason_matches is True
     assert results.metrics.escalation_recall == 1.0
+
+
+def test_each_outcome_records_the_run_id_of_its_trace(settings):
+    results = evaluate(
+        [password_ticket()],
+        gateway=triage_gateway(),
+        judge_gateway=judge_says(verdict("correct")),
+        settings=settings,
+    )
+
+    run_id = results.outcomes[0].run_id
+    trace = settings.trace_dir / f"{run_id}.jsonl"
+    assert trace.exists()
+    assert json.loads(trace.read_text().splitlines()[0])["run_id"] == run_id
+
+
+def test_a_trace_bundle_holds_each_tickets_trace_under_its_id_and_nothing_stale(settings, tmp_path):
+    results = evaluate(
+        [password_ticket(), password_ticket(id="pw-2")],
+        gateway=triage_gateway(),
+        judge_gateway=judge_says(verdict("correct"), verdict("correct")),
+        settings=settings,
+    )
+    bundle = tmp_path / "bundle"
+    bundle.mkdir()
+    (bundle / "old-ticket.jsonl").write_text("stale\n")
+
+    write_trace_bundle(results.outcomes, settings.trace_dir, bundle)
+
+    assert sorted(p.name for p in bundle.iterdir()) == ["pw-2.jsonl", "pw.jsonl"]
+    for outcome in results.outcomes:
+        copied = (bundle / f"{outcome.labeled.id}.jsonl").read_text()
+        assert copied == (settings.trace_dir / f"{outcome.run_id}.jsonl").read_text()
+
+
+def test_a_trace_bundle_refuses_an_outcome_with_no_recorded_trace(settings, tmp_path):
+    results = evaluate(
+        [password_ticket()],
+        gateway=triage_gateway(),
+        judge_gateway=judge_says(verdict("correct")),
+        settings=settings,
+    )
+    old = results.outcomes[0].model_copy(update={"run_id": None})
+
+    with pytest.raises(ValueError, match="pw"):
+        write_trace_bundle([old], settings.trace_dir, tmp_path / "bundle")
