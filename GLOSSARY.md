@@ -27,6 +27,12 @@ The topic a ticket is asking about, chosen from a fixed set of labels.
 **Handoff packet**:
 What a human agent receives with an escalation: the reason, the detected intent, the top retrieved articles, a draft for human review and a suggested next step.
 
+**Trace**:
+The record of one triage run, one JSONL line per step: the step's input, output, decision, latency and tokens. Written to the gitignored `traces/`, named by the run's `run_id`.
+
+**Trace bundle**:
+The traces of one saved evaluation run, copied to one file per ticket (`<ticket-id>.jsonl`) and committed beside its results, so the demo can replay any ticket without calling a model. See ADR 13.
+
 ## Evaluation
 
 **Labeled ticket**:
