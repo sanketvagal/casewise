@@ -13,3 +13,18 @@ Results marked critical cannot be signed off without an added annotation. Delega
 
 **Troubleshooting**
 If the **Sign Off** button appears grayed out, verify that all mandatory annotation fields are complete. If a covering provider does not appear in the delegation list, check **Settings > Staff** to ensure their active coverage schedule is correctly configured.
+
+### Routing Abnormal Results to Covering Physicians
+
+When a primary clinician is out of office, clinic staff can route abnormal lab results directly to an active covering physician from the results dashboard.
+
+1. Navigate to **Clinical > Lab Queue** and open the abnormal result.
+2. Click the **Route** action button at the top of the viewer window.
+3. Select **Covering Provider** from the routing type options.
+4. Choose the covering physician from the **Active Coverage** dropdown list and click **Confirm Routing**.
+
+**Limits & Conditions**
+Only abnormal or critical results can be routed to covering physicians; normal results remain in the primary queue. The covering provider must have active on-call status configured in the system.
+
+**Troubleshooting**
+If the routing action fails or the covering physician cannot be selected, go to **Settings > Schedule > On-Call** to verify that the provider's coverage window is currently active. If problems persist, contact your system administrator to check user permission roles.
