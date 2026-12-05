@@ -23,6 +23,14 @@ Otherwise a ticket auto-replies only when two checks pass: the closest article i
 
 Configuration is by environment variable; see `src/casewise/config.py`.
 
+## Demo
+
+```sh
+uv run --extra demo streamlit run demo/app.py
+```
+
+A Streamlit app over the committed results only: no API key, no model calls. It has an evaluation dashboard, the weekly insights report, and a trace replay view that steps through the triage graph's decisions for any evaluated weeks 3–4 ticket. Replay reads the trace bundles committed beside the results (`eval/results/traces/`, `eval/before-after/traces/before/`); see `docs/adr/0013-*`.
+
 ## Evaluation
 
 ```sh
