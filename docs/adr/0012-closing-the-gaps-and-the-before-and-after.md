@@ -87,7 +87,7 @@ The honest claim: on data built so that gaps persist, the insights report steere
 - **Always write a new article, under a slug of the writer's choosing.** Rejected: a second article on a covered topic competes with the first, and a reply citing it can never match the answering article (ADR 5). The fault a cluster on a covered topic points at is that article, so that article is what gets extended.
 - **Edit `labels.jsonl` for the new articles.** Rejected: hand-edited labels are exactly what ADR 7 forbids. Deriving them by the generator's rule, with a test that it reproduces the originals, is the same rule applied to a new knowledge base.
 - **Compare two independent intervals.** Kept for each side's own numbers, but not used for the change: unpaired intervals on the same tickets understate how sure the change is.
-- **Re-tune the threshold for the new knowledge base.** Not here: it would mix a settings change into a knowledge-base change. Issue 16 re-tunes. A weeks 1–2 sweep is run only as a diagnostic (`eval/tuning/after-gaps-diagnostic/`).
+- **Re-tune the threshold for the new knowledge base.** Not here: it would mix a settings change into a knowledge-base change. Issue 16 re-tunes. A weeks 1–2 sweep was planned here as a diagnostic, but Groq's daily limit would have held this result for two more days. It moved to issue 16, whose sweep covers the new knowledge base and reuses every call cached here. Until then, whether 0.30 still gives 0 unsafe replies on weeks 1–2 with the new articles is unmeasured. Weeks 3–4 have 0.
 
 ## Consequences
 

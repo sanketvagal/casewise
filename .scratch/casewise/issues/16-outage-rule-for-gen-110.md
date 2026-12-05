@@ -13,12 +13,13 @@
 - With it caught, the tuning sweep would choose 0.39, for 32.0% deflection on weeks 1–2 (against 22.0% today).
 - This is a rule change, so it gets its own baseline entry in `eval/results/history.jsonl` (ADR 6). It was kept out of issue 06 so the 06 baseline stays as recorded.
 - It doesn't belong in issue 11, which holds thresholds unchanged so its before and after compare only new articles.
+- Issue 11 changed the knowledge base (ADR 12) and the baseline: history line 4, 26.5% deflection, is now the one to compare against. Its planned weeks 1–2 diagnostic sweep moved here. Before adding the rule, report what `casewise tune` picks on the new knowledge base alone and whether 0.30 still gives 0 unsafe, so the rule's own effect stays separate. Some of the calls are already cached.
 
 ## Acceptance
 
 - [ ] The rule catches `gen-110` without being written as a match on that one ticket's wording
 - [ ] Re-run `casewise tune` on weeks 1–2, and the default threshold follows the new result
-- [ ] Re-run `casewise eval` on weeks 3–4, appending a new history line; report the change in deflection, accuracy, unsafe and escalation recall against the issue 06 baseline
+- [ ] Re-run `casewise eval` on weeks 3–4, appending a new history line; report the change in deflection, accuracy, unsafe and escalation recall against the issue 11 baseline
 - [ ] Check how many weeks 1–2 routine tickets the new rule escalates (ADR 6: rules already escalate 99 of 320 routine tickets)
 - [ ] Cache committed, so the new numbers replay with no API key
 - [ ] Re-run `casewise ablations` and `casewise compare` (issue 08 recorded them on the issue 06 baseline) and update ADR 9 if a conclusion changes
