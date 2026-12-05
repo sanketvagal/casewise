@@ -11,6 +11,7 @@ import hashlib
 import importlib
 import math
 import random
+import shutil
 import subprocess
 from collections.abc import Collection, Sequence
 from dataclasses import asdict
@@ -118,6 +119,9 @@ class TicketOutcome(BaseModel):
     usage: TriageUsage | None = None
     """What triaging this ticket cost in model calls. ``None`` in runs saved before it
     was recorded."""
+    run_id: str | None = None
+    """The ``run_id`` of this ticket's triage trace, so a trace bundle can be made from
+    the run (ADR 13). ``None`` in runs saved before it was recorded."""
 
     @computed_field
     @property
@@ -404,7 +408,9 @@ def evaluate_ticket(
     labeled = _covered_label(labeled, articles)
     meter = _Meter(gateway)
     result = triage(labeled.ticket, gateway=meter, settings=settings)
-    outcome = _outcome(labeled, result).model_copy(update={"usage": meter.usage()})
+    outcome = _outcome(labeled, result).model_copy(
+        update={"usage": meter.usage(), "run_id": result.run_id}
+    )
     if _worth_judging(outcome):
         outcome = _judged(outcome, result, articles[labeled.answering_article],
                           judge_gateway, settings)  # fmt: skip
@@ -512,6 +518,22 @@ def write_results(results: EvalResults, out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "latest.json").write_text(results.model_dump_json(indent=2) + "\n", "utf-8")
     (out_dir / "latest.md").write_text(summary_markdown(results), encoding="utf-8")
+
+
+def write_trace_bundle(outcomes: Sequence[TicketOutcome], trace_dir: Path, out_dir: Path) -> None:
+    """Replace ``out_dir`` with one file per ticket, ``<ticket-id>.jsonl``: a copy of
+    that ticket's trace from ``trace_dir`` (ADR 13). Any file already there is removed,
+    so nothing from an earlier run survives."""
+    missing = [o.labeled.id for o in outcomes if o.run_id is None]
+    if missing:
+        raise ValueError(f"no recorded trace for: {', '.join(missing)}")
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True)
+    for outcome in outcomes:
+        shutil.copyfile(
+            trace_dir / f"{outcome.run_id}.jsonl", out_dir / f"{outcome.labeled.id}.jsonl"
+        )
 
 
 HISTORY_FILE = "history.jsonl"

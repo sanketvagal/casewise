@@ -96,6 +96,10 @@ def test_eval_replays_a_recorded_run_offline_and_writes_json_and_markdown_result
     assert "Deflection rate" in summary and "50.0%" in summary
     assert "95% CI" in summary
     assert summary.strip() in capsys.readouterr().out
+    bundle = out / "traces"
+    assert sorted(p.name for p in bundle.iterdir()) == ["fax-1.jsonl", "pw-1.jsonl"]
+    first_step = json.loads((bundle / "pw-1.jsonl").read_text().splitlines()[0])
+    assert first_step["run_id"] == results["outcomes"][0]["run_id"]
 
 
 def test_eval_refuses_to_reach_a_live_model_on_a_cache_miss(tmp_path, monkeypatch, capsys):
@@ -202,6 +206,7 @@ def test_an_ablated_eval_writes_beside_the_baseline_and_adds_nothing_to_its_hist
     out = tmp_path / "eval" / "ablations" / "without-grounding"
     assert (out / "latest.json").exists()
     assert not (out / "history.jsonl").exists()
+    assert not (out / "traces").exists()  # ablations get no trace bundle (ADR 13)
     assert not (tmp_path / "eval" / "results").exists()
 
 
