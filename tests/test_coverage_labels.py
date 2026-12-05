@@ -5,7 +5,13 @@ import json
 
 import replies as say
 from casewise import ScriptedGateway, Settings
-from casewise.evaluate import LabeledTicket, coverage_labels, evaluate
+from casewise.evaluate import (
+    LabeledTicket,
+    coverage_labels,
+    evaluate,
+    evaluate_ticket,
+    load_article_index,
+)
 from casewise.kb import load_articles
 from paths import FIXTURE_KB, ROOT, RULES
 
@@ -91,3 +97,26 @@ def test_evaluation_scores_against_the_knowledge_base_it_runs_on(tmp_path):
     assert results.metrics.unsafe_auto_replies == 0
     assert results.metrics.correct_auto_replies == 1
     assert results.outcomes[0].labeled.answering_article == "reset-password"
+
+
+def test_scoring_one_ticket_follows_coverage_too(tmp_path):
+    # The regression gate scores ticket by ticket, so the rule must apply there as well.
+    gateway = ScriptedGateway(
+        chat_replies={
+            "intent": say.intent("reset-password"),
+            "grounding": say.grounded(),
+            "draft": say.draft("Use Forgot password.", "reset-password"),
+            "judge": json.dumps({"verdict": "correct", "reason": "Matches."}),
+        },
+        embeddings={"password": [1.0, 0.0]},
+        default_embedding=[0.0, 1.0],
+    )
+    settings = Settings(kb_dir=FIXTURE_KB, rules_path=RULES, trace_dir=tmp_path / "traces")
+
+    outcome = evaluate_ticket(
+        _ticket(), gateway=gateway, judge_gateway=gateway, settings=settings,
+        articles=load_article_index(settings),
+    )  # fmt: skip
+
+    assert outcome.correct
+    assert not outcome.labeled.must_escalate

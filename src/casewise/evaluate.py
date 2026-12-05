@@ -365,9 +365,6 @@ def evaluate(
     """
     settings = settings or Settings()
     articles = load_article_index(settings)
-    # Score against the knowledge base being evaluated, not the one the labels were
-    # generated with (ADR 12).
-    labeled_tickets = coverage_labels(labeled_tickets, articles)
     outcomes = [
         evaluate_ticket(
             labeled,
@@ -401,7 +398,10 @@ def evaluate_ticket(
     settings: Settings,
     articles: dict[str, Article],
 ) -> TicketOutcome:
-    """Triage one labeled ticket and judge its auto-reply if it could be correct."""
+    """Triage one labeled ticket and judge its auto-reply if it could be correct. It is
+    scored against ``articles``, the knowledge base being evaluated, not the one its
+    labels were generated with (ADR 12)."""
+    labeled = _covered_label(labeled, articles)
     meter = _Meter(gateway)
     result = triage(labeled.ticket, gateway=meter, settings=settings)
     outcome = _outcome(labeled, result).model_copy(update={"usage": meter.usage()})

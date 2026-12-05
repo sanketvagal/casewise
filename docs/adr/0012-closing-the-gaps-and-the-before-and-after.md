@@ -28,12 +28,12 @@ It picks the topic the article belongs under. A topic with no article gets a new
 
 **The pre-gap knowledge base is kept.** `data/kb-before-gaps/` holds the 25 articles that triage, tuning, the baseline and the report used. `data/kb` is rewritten from it plus the new and extended articles (`data/gaps/articles.{json,md}` record which cluster led to which). The 18 articles nobody touched are byte-identical.
 
-**Labels follow the knowledge base being evaluated.** The generator labeled each ticket from its topic and whether that topic had an article (`sample_labels`). A ticket on a simulated gap was labeled no answer and must-escalate. Left as they are, those labels would score every correct reply from a new article as an unsafe auto-reply. `evaluate()` therefore re-derives the labels from the ticket's recorded topic and the knowledge base it runs on, using the generator's own rule:
+**Labels follow the knowledge base being evaluated.** The generator labeled each ticket from its topic and whether that topic had an article (`sample_labels`). A ticket on a simulated gap was labeled no answer and must-escalate. Left as they are, those labels would score every correct reply from a new article as an unsafe auto-reply. Scoring therefore re-derives the labels from the ticket's recorded topic and the knowledge base it runs on, using the generator's own rule:
 
 - a covered topic's tickets are answered by that topic's article, which is also their intent, and they must escalate only when a safety rule applies
 - an uncovered topic's tickets are intent `other`, have no answer, and escalate for their rule if they have one, otherwise `no_answer`
 
-`labels.jsonl` is never edited. On the pre-gap knowledge base the rule reproduces all 400 generated labels exactly, and a test holds that. Tuning, the gate, ablations and the comparison all score through `evaluate()`, so they follow the same rule. Tickets with no recorded topic (the issue 04 fixtures) keep their labels.
+`labels.jsonl` is never edited. On the pre-gap knowledge base the rule reproduces all 400 generated labels exactly, and a test holds that. The rule sits in `evaluate_ticket`, which every run scores each ticket through: evaluation, tuning, the regression gate, ablations and the comparison. A first version applied it in `evaluate()` only, and the gate, which scores ticket by ticket, reported 10 unsafe replies until it was moved. Tickets with no recorded topic (the issue 04 fixtures) keep their labels.
 
 **Everything else stays fixed.** That covers the threshold (0.30), prompts, rules and models. `casewise before-after` evaluates weeks 3–4 on both knowledge bases in one invocation. The "before" side replays from the cache and reproduces the baseline exactly.
 
