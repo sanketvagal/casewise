@@ -123,3 +123,26 @@ def test_backfill_sends_an_entry_the_provider_cannot_time_only_once(tmp_path):
     backfill.chat("m", MESSAGES)
 
     assert untimeable.calls == 1
+
+
+def test_without_recording_a_miss_reaches_the_provider_but_nothing_is_written(settings):
+    """The demo's live box (ADR 14): read the committed cache, never store a reviewer's
+    ticket."""
+    record_run(settings)  # the knowledge base and this ticket are in the cache
+    written = sorted(settings.cache_dir.rglob("*.json"))
+    provider = ScriptedGateway(
+        chat_replies={
+            "intent": say.intent("reset-password"),
+            "grounding": say.grounded(),
+            "draft": say.draft("Use Forgot password.", "reset-password"),
+            "review_draft": say.review_draft("A colleague will help."),
+        },
+        embeddings=TOPIC_VECTORS,
+        default_embedding=[0.0, 0.0, 1.0],
+    )
+    gateway = CachedGateway(settings.cache_dir, provider=provider, record=False)
+
+    triage(TICKET, gateway=gateway, settings=settings)  # every call a hit
+    triage(Ticket(subject="New", body="An unseen question"), gateway=gateway, settings=settings)
+
+    assert sorted(settings.cache_dir.rglob("*.json")) == written

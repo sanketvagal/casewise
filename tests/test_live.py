@@ -109,3 +109,53 @@ def test_the_qwen_second_judge_answers_without_reasoning_and_with_capped_output(
     assert request["max_tokens"] == live.GROQ_MODEL_OPTIONS["qwen/qwen3.8-27b"]["max_tokens"]
     assert request["max_tokens"] <= 500
     assert request["temperature"] == 0
+
+
+class FakeRateLimitError(Exception):
+    pass
+
+
+@pytest.mark.parametrize(
+    ("message", "daily"),
+    [
+        ("Rate limit reached for model `m` on tokens per day (TPD): Limit 200000", True),
+        ("Rate limit reached for model `m` on tokens per minute (TPM): Limit 8000", False),
+    ],
+)
+def test_a_groq_rate_limit_is_reported_without_the_sdk_error_type(monkeypatch, message, daily):
+    class FakeCompletions:
+        class with_raw_response:  # noqa: N801
+            @staticmethod
+            def create(**kwargs):
+                raise FakeRateLimitError(message)
+
+    class FakeGroq:
+        def __init__(self, **kwargs):
+            self.chat = pytypes.SimpleNamespace(completions=FakeCompletions)
+
+    monkeypatch.setenv("GROQ_API_KEY", "test")
+    monkeypatch.setattr(groq, "Groq", FakeGroq)
+    monkeypatch.setattr(groq, "RateLimitError", FakeRateLimitError)
+
+    with pytest.raises(live.ProviderRateLimited) as raised:
+        live._groq_chat()("m", [{"role": "user", "content": "hi"}])
+
+    assert raised.value.daily is daily
+
+
+def test_the_live_gateway_can_fail_fast(monkeypatch):
+    made = {}
+
+    class FakeGroq:
+        def __init__(self, **kwargs):
+            made.update(kwargs)
+            self.chat = pytypes.SimpleNamespace(completions=None)
+
+    monkeypatch.setenv("GROQ_API_KEY", "test")
+    monkeypatch.setattr(groq, "Groq", FakeGroq)
+
+    gateway = live.LiveGateway("groq", retries=1, timeout_s=30)
+    with pytest.raises(AttributeError):  # the fake client can't answer; it was built
+        gateway.chat("m", [{"role": "user", "content": "hi"}])
+
+    assert made == {"max_retries": 1, "timeout": 30}

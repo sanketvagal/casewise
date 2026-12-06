@@ -1,0 +1,8 @@
+# Only for the hosted demo on Streamlit Community Cloud, which installs from this file
+# (it looks next to the entrypoint, demo/app.py, first). uv.lock stays the source of truth
+# for local work.
+#
+# The hosted demo has no model API key: every model call is a committed cache hit, so the
+# live providers and the embedding model (torch) are not installed (ADR 14).
+# The package itself, with Streamlit. Installed from the repo root.
+-e .[demo]
