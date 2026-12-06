@@ -6,11 +6,14 @@
 
 **Status:** ready-for-agent
 
-- [ ] The live box runs the real pipeline and shows the decision, handoff packet (if escalated) and trace
-- [ ] Per-session rate limit and a global daily cap; once the cap is reached, the box explains that and the precomputed views keep working
-- [ ] The API key is read from deployment secrets and never committed
+Scope changed on 2026-12-05 (see Comments): the hosted demo runs with no API key, so a reviewer triages a chosen held-out ticket from the cache; your own ticket runs live only with a key, e.g. locally.
+
+- [x] The triage page runs the real pipeline and shows the decision, handoff packet (if escalated) and trace
+- [x] With no key: a choice of held-out tickets, one per triage path, every model reply served from the committed cache
+- [x] With a key: a free-text ticket, a per-session rate limit and a global daily cap; once the cap is reached, the page explains that and the precomputed views keep working
+- [x] No API key in the hosted demo; a local key is read from `.env` and never committed
 - [ ] Deployed to a free public host, with the URL recorded for the README
-- [ ] ADR written for the cost-protection design
+- [x] ADR written (ADR 14)
 
 ## Comments
 
@@ -33,3 +36,12 @@
 On branch `13-live-triage`. `demo/views/live.py` ("Try your own ticket"), `demo/trace_view.py` (renderer shared with replay), `casewise.ratelimit.RateLimiter` (9 unit tests), `LiveGateway(retries=, timeout_s=)`, `ProviderRateLimited` (Groq 429, `daily` from "per day" in the message), `CachedGateway(record=False)`, `demo/requirements.txt`, ADR 14. Examples gen-248 / gen-286 / gen-394 run from the committed cache with no key (smoke-tested). One change from the decisions above: reviewer tickets are not written to any cache at all (`record=False`), rather than to the host's ephemeral cache.
 
 Checked locally: a custom ticket triaged live in 4.2 s with the cache untouched; embedding model peak RSS ~750 MB; `demo/requirements.txt` resolves for Linux x86_64 / Python 3.12 with CPU torch and no CUDA packages. Not checked: a real Linux install, and the page in a browser (Chrome extension not connected). Both get checked on the deployed app.
+
+### 2026-12-05: scope change, the hosted demo runs from the cache
+
+The author chose not to give the public demo a Groq key at all (rather than a second Groq account, or the author's own account with a lower cap). The page, renamed "Triage a ticket", now has two modes:
+
+- **No key (the hosted demo):** pick one of eight held-out tickets (gen-248, gen-361, gen-286, gen-316, gen-257, gen-350, gen-394, gen-251: auto-reply, the wrong auto-reply, four safety rules, no answer, grounding check). The pipeline runs for real; every model reply is a committed cache hit through a replay-only gateway. The page says what the evaluation concluded about the ticket.
+- **A key (e.g. local):** the free-text form and the limits as built.
+
+So `demo/requirements.txt` is just `-e .[demo]`: no torch, no Groq SDK, no memory concern; checked by installing it into a clean venv and running an example. Deploy needs no secret. User story 60 and the spec's demo bullet are amended to match. A bug found on the way: a live result's `cited_article` is a `CitedArticle`, which the page printed whole; it now shows the id.

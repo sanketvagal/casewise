@@ -26,13 +26,13 @@ Configuration is by environment variable; see `src/casewise/config.py`.
 ## Demo
 
 ```sh
-uv run --extra demo streamlit run demo/app.py                 # precomputed pages and the examples
+uv run --extra demo streamlit run demo/app.py                 # no API key, no model calls
 uv run --extra demo --extra live streamlit run demo/app.py    # also triage your own tickets (GROQ_API_KEY)
 ```
 
-A Streamlit app. Three pages read the committed results only, with no API key and no model calls: an evaluation dashboard, the weekly insights report, and a trace replay view that steps through the triage graph's decisions for any evaluated weeks 3–4 ticket. Replay reads the trace bundles committed beside the results (`eval/results/traces/`, `eval/before-after/traces/before/`); see `docs/adr/0013-*`.
+A Streamlit app. Three pages read the committed results: an evaluation dashboard, the weekly insights report, and a trace replay view that steps through the triage graph's decisions for any evaluated weeks 3–4 ticket. Replay reads the trace bundles committed beside the results (`eval/results/traces/`, `eval/before-after/traces/before/`); see `docs/adr/0013-*`.
 
-A fourth page, "Try your own ticket", triages a ticket you write with the real pipeline and shows its trace the same way. Its three example tickets run from the committed cache, so they need no key. Your own tickets call Groq, within a per-session limit and a daily cap that protect the demo's free-tier quota, and are never written to the cache; see `docs/adr/0014-*`. The hosted demo installs from `demo/requirements.txt`.
+A fourth page, "Triage a ticket", runs the real pipeline now on one of eight held-out tickets, one per triage path, with every model reply served from the committed cache. The hosted demo runs this way, with no API key. Given a `GROQ_API_KEY`, the same page triages a ticket you write, within a per-session limit and a daily cap, and never writes it to the cache; see `docs/adr/0014-*`. The hosted demo installs from `demo/requirements.txt`.
 
 ## Evaluation
 

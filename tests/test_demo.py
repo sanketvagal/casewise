@@ -47,31 +47,52 @@ def test_replay_opens_on_a_wrong_auto_reply_and_can_switch_to_the_before_run():
 
 
 @pytest.mark.parametrize(
-    ("example", "outcome"),
-    [(0, "Auto-reply"), (1, "safety_rule:prescription_error"), (2, "retrieval_threshold")],
+    ("ticket_id", "outcome"),
+    [
+        ("gen-248", "Auto-reply"),
+        ("gen-361", "Auto-reply"),
+        ("gen-286", "safety_rule:prescription_error"),
+        ("gen-316", "safety_rule:patient_data_exposure"),
+        ("gen-257", "safety_rule:billing_dispute"),
+        ("gen-350", "safety_rule:suspected_outage"),
+        ("gen-394", "retrieval_threshold"),
+        ("gen-251", "grounding_check"),
+    ],
 )
-def test_each_live_example_triages_from_the_committed_cache_with_no_key(example, outcome):
-    """No API key is set (conftest blanks it): every call must be a cache hit."""
+def test_with_no_key_each_example_triages_from_the_committed_cache(ticket_id, outcome):
+    """The hosted demo: no API key (conftest blanks it), so every call must be a hit."""
     app = run_page("live")
 
-    app.button[example].click().run()
-    app.button(key="FormSubmitter:live-ticket-Triage it").click().run(timeout=120)
+    app.selectbox(key="example_choice").set_value(ticket_id).run()
+    app.button(key="run-example").click().run(timeout=120)
 
     assert not app.exception, app.exception
     assert not [e.value for e in app.error if "Triage failed" in e.value]
     shown = [m.value for m in (*app.success, *app.error)]
     assert any(outcome in text for text in shown), shown
+    assert not any("title=" in text for text in shown), "an article is cited by its id"
     assert app.expander, "the steps of the run are shown"
 
 
-def test_a_session_over_its_live_limit_cannot_submit_and_is_told_when_to_retry():
+def test_with_no_key_there_is_no_free_text_form():
+    app = run_page("live")
+
+    assert not app.text_area
+
+
+def test_with_a_key_a_session_over_its_limit_cannot_submit_and_is_told_when_to_retry(
+    monkeypatch,
+):
+    # The examples are cache hits, so the placeholder key never reaches Groq.
+    monkeypatch.setenv("GROQ_API_KEY", "placeholder")
     st.cache_resource.clear()  # a fresh limiter: it is shared by every session in a process
     app = run_page("live")
     submit = "FormSubmitter:live-ticket-Triage it"
 
     for _ in range(3):  # PER_SESSION
-        app.button[0].click().run()
+        app.button(key="example-gen-248").click().run()
         app.button(key=submit).click().run(timeout=120)
 
+    assert not app.exception, app.exception
     assert app.button(key=submit).disabled
     assert any("Try again at" in i.value for i in app.info)
