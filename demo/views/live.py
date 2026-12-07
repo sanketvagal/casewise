@@ -28,15 +28,18 @@ from casewise.live import LiveGateway, LiveUnavailable, ProviderRateLimited
 from casewise.ratelimit import RateLimiter, Verdict
 from casewise.triage import Ticket, triage
 
+# This is a Streamlit page script: a bare string after the module docstring is rendered
+# on the page ("magic"), so constants are documented with comments, not docstrings.
+
+# Live mode only. At most ~3k Groq tokens a ticket: 50 a day stays inside a free-tier
+# account's 200k tokens a day, with room for structured-output retries (ADR 14).
 PER_SESSION = 3
 SESSION_WINDOW = timedelta(minutes=10)
 PER_DAY = 50
-"""Live mode only. At most ~3k Groq tokens a ticket: 50 a day stays inside a free-tier
-account's 200k tokens a day, with room for structured-output retries (ADR 14)."""
 
+# Fail fast: a reviewer waiting on a spinner is better told to try again (ADR 14).
 LIVE_RETRIES = 1
 LIVE_TIMEOUT_S = 30.0
-"""Fail fast: a reviewer waiting on a spinner is better told to try again (ADR 14)."""
 
 MAX_SUBJECT = 150
 MAX_BODY = 2000
