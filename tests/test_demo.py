@@ -4,6 +4,8 @@ The demo has no logic worth unit-testing (the spec leaves it untested); these ca
 results-schema change, or a missing committed file, breaking a page.
 """
 
+import ast
+
 import pytest
 import streamlit as st
 from streamlit.testing.v1 import AppTest
@@ -96,3 +98,19 @@ def test_with_a_key_a_session_over_its_limit_cannot_submit_and_is_told_when_to_r
     assert not app.exception, app.exception
     assert app.button(key=submit).disabled
     assert any("Try again at" in i.value for i in app.info)
+
+
+@pytest.mark.parametrize(
+    "script", ["app.py", *(f"views/{p.name}" for p in (ROOT / "demo/views").glob("*.py"))]
+)
+def test_page_scripts_have_no_bare_strings_streamlit_would_render(script):
+    """Streamlit "magic" writes any bare expression in a page script to the page, so a
+    docstring under a constant shows up as text above the title."""
+    tree = ast.parse((ROOT / "demo" / script).read_text(encoding="utf-8"))
+
+    floating = [
+        node.lineno
+        for node in tree.body[1:]  # the module docstring is skipped
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant)
+    ]
+    assert not floating, f"bare strings at lines {floating}"
