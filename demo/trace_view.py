@@ -128,18 +128,21 @@ def render_outcome(
     if not handoff:
         return
     st.markdown("**Handoff packet**")
-    left, right = st.columns(2)
-    with left:
-        st.markdown(f"**Detected intent:** `{handoff['detected_intent']}`")
-        rules = ", ".join(f"`{r}`" for r in handoff["triggered_rules"]) or "none"
-        st.markdown(f"**Triggered rules:** {rules}")
-        st.markdown(f"**Next step:** {handoff['next_step']}")
-    with right:
-        st.markdown("**Closest articles**")
-        st.dataframe(
-            pd.DataFrame(handoff["top_articles"]),
-            hide_index=True,
-            column_config={"distance": st.column_config.NumberColumn(format="%.3f")},
-        )
+    st.markdown(f"**Detected intent:** `{handoff['detected_intent']}`")
+    rules = ", ".join(f"`{r}`" for r in handoff["triggered_rules"]) or "none"
+    st.markdown(f"**Triggered rules:** {rules}")
+    st.markdown(f"**Next step:** {handoff['next_step']}")
+    # Full width: in half a column the long titles pushed distance out of view.
+    st.markdown("**Closest articles**")
+    st.dataframe(
+        pd.DataFrame(handoff["top_articles"]),
+        hide_index=True,
+        column_order=["distance", "id", "title"],
+        column_config={
+            "distance": st.column_config.NumberColumn(format="%.3f", width="small"),
+            "id": st.column_config.TextColumn(width="medium"),
+            "title": st.column_config.TextColumn(width="large"),
+        },
+    )
     st.markdown("**Suggested draft** (for the human agent; never sent)")
     st.text(handoff["suggested_draft"])
