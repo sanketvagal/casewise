@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:urgent_clinician: An upset or urgent clinician always goes to a human. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: Managing patient portal password resets and account unlocks\nTo assist patients with portal access, ensure you have the **Portal Administrator** security role assigned. Staff without this permission will see grayed-out controls.\n\n1. Navigate to **Patients > Directory** and open the patient's chart.\n2. Select the **Portal Access** tab on the left menu.\n3. Click **Unlock Account** if the profile is locked due to multiple failed login attempts.\n4. Click **Send Password Reset** to issue a fresh temporary link.\n\n**Limits & Conditions:** Reset links expire strictly after 15 minutes for security compliance. Accounts automatically lock for 30 minutes after five consecutive incorrect password entries.\n\n**Troubleshooting:** If the reset button remains grayed out, verify your user permissions under **Settings > Staff**. If patients report expired links immediately, advise them to check their spam folder or request a new link directly through the login screen rather than clicking a forwarded email.\n\nTicket:\nPortal password resets and locked accounts failing constantly\n\nIt is completely ridiculous that my patients can't log in to see their visit notes without jumping through endless hoops. Every single day I have multiple people calling my front desk because their password reset links are either expiring immediately or locking their accounts altogether. I need someone to tell me how to unlock these accounts permanently or fix whatever bug is causing this nonsense."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\n  \"draft\": \"Hi [Customer Name],\\n\\nThank you for bringing this to our attention. I understand how frustrating it is for your patients to encounter password reset and account lock issues, and I\u2019m sorry for the inconvenience it\u2019s causing your practice.\\n\\nA member of our support team is reviewing the situation and will work with you to resolve it.\\n\\nIn the meantime, you can try the following steps to unlock a patient\u2019s portal account and issue a new password reset link:\\n\\n1. Verify that you have the **Portal Administrator** security role assigned. Staff without this role will see the controls grayed out.\\n2. Go to **Patients > Directory** and open the patient\u2019s chart.\\n3. Select the **Portal Access** tab on the left menu.\\n4. Click **Unlock Account** if the account is locked due to multiple failed login attempts.\\n5. Click **Send Password Reset** to generate a fresh temporary link.\\n\\nPlease note that reset links expire after 15 minutes, and accounts automatically lock for 30 minutes after five consecutive incorrect password entries. If the reset button remains unavailable, double\u2011check your permissions under **Settings > Staff**.\\n\\nIf patients continue to receive expired links, advise them to check their spam folder or request a new link directly from the login screen rather than using a forwarded email.\\n\\nWe\u2019ll be in touch soon with further assistance.\\n\\nBest regards,\\n[Your Name]\\nSupport Team\"\n}",
+  "input_tokens": 558,
+  "output_tokens": 475,
+  "latency_ms": 1343.3990000000001
+ }
+}
