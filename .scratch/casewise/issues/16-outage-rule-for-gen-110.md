@@ -4,7 +4,7 @@
 
 **Blocked by:** 06
 
-**Status:** needs-triage
+**Status:** ready-for-agent
 
 ## Context
 
@@ -23,3 +23,19 @@
 - [ ] Check how many weeks 1–2 routine tickets the new rule escalates (ADR 6: rules already escalate 99 of 320 routine tickets)
 - [ ] Cache committed, so the new numbers replay with no API key
 - [ ] Re-run `casewise ablations` and `casewise compare` (issue 08 recorded them on the issue 06 baseline) and update ADR 9 if a conclusion changes
+
+## Comments
+
+**2026-12-07, triage decisions**
+
+Weeks 1–2 facts behind them: the rule misses two of the eight `suspected_outage` tickets, `gen-110` and `gen-094` ("system-wide failure … service disruption"); a later check catches `gen-094` today. `gen-024` escalates only because `patient_data_exposure` and `urgent_clinician` happen to match.
+
+1. **Phrases, not a new matcher or a model check.** Add `failure*`, `system-wide` and `disruption*` to `suspected_outage`. `failure*` catches `gen-110` ("this gateway failure"), `gen-094` and `gen-191`; the other two harden `gen-094`. Rejected: `unable to process` and `every credit card` (each matches only `gen-110`'s wording), `failing` and `across multiple` (4 routine weeks 1–2 tickets each). Expected cost: 1 routine weeks 1–2 ticket.
+2. **Budget:** at most 2 extra routine weeks 1–2 escalations; over that, stop and ask.
+3. **Diagnostic sweep first** (issue 11 knowledge base, current rules), reported here only, with no history line.
+4. **An unsafe auto-reply on weeks 3–4** after the re-tune: stop, record the eval without `--baseline`, and decide together. No threshold change shaped by weeks 3–4.
+5. **Live calls in stages** under Groq's daily cap: replay first to count misses, then record. Each stage is committed with its cache.
+6. **Rule order unchanged** (`suspected_outage` stays 4th); report `escalation_reason_agreement` before and after.
+7. **No new ADR.** Dated notes on any ADR that states 0.30 or "99 of 320" as current; ADR 9 updated only if a conclusion changes.
+
+Cost estimate from the replay: every weeks 1–2 ticket misses (issue 11's articles changed the intent prompt), about 430 Groq calls (~340k tokens) for the sweep; weeks 3–4 at 0.39 misses on 49 tickets (~80k); ablations extra. About three days of the daily cap.
