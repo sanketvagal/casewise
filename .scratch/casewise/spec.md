@@ -40,7 +40,7 @@ The project is explicitly built AI-native. The README documents what AI tools di
 9. As the author, I want CI to fail if unsafe auto-replies go above zero or deflection drops by more than a set amount, so that a prompt change can't silently make things worse.
 10. As the author, I want each evaluation run recorded with its git commit and prompt version, so that I can see how results changed over time.
 11. As the author, I want a 2-minute video walkthrough linked from the README, so that busy reviewers can understand the project without running it.
-12. As the author, I want the demo's live mode rate-limited and capped per day, so that a public link can't run up costs on my API key.
+12. As the author, I want the demo's live mode rate-limited and capped per day, so that a public link can't run up costs on my API key. (Amended 2026-12-05: the hosted demo has no API key at all; the limits apply when the demo runs with one. See ADR 14.)
 
 ### Data generation
 
@@ -106,7 +106,7 @@ The project is explicitly built AI-native. The README documents what AI tools di
 57. As a reviewer, I want a hosted demo showing precomputed results by default, so that I can explore it instantly at no cost.
 58. As a reviewer, I want an evaluation dashboard in the demo (headline numbers, ML table, ablations, model comparison, before and after), so that every result is in one place.
 59. As a reviewer, I want the weekly insights report shown in the demo, so that I can read what Product and Engineering would read.
-60. As a reviewer, I want to type my own ticket and watch it get triaged live, within a rate limit, so that I can test the system myself.
+60. As a reviewer, I want to type my own ticket and watch it get triaged live, within a rate limit, so that I can test the system myself. (Amended 2026-12-05: in the hosted demo I pick a held-out ticket and watch the real pipeline triage it from the recorded cache; my own ticket runs live when I run the demo with a key. See ADR 14.)
 61. As a reviewer, I want a diagram of the triage graph in the README, so that I understand the architecture at a glance.
 
 ## Implementation Decisions
@@ -134,7 +134,7 @@ The project is explicitly built AI-native. The README documents what AI tools di
 - **Evaluation history and regression gate:** each run records the git commit, prompt version, model and metrics in a results history. CI fails if unsafe auto-replies exceed 0, if deflection drops more than a set tolerance below the recorded baseline, or if the README numbers don't match the latest results.
 - **Insights:** escalated tickets are embedded and clustered with HDBSCAN. An LLM names and summarizes each cluster, classifies it as a likely knowledge-base gap or product defect, and recommends an action. The output is a Markdown weekly report, ordered by cluster volume, with example tickets.
 - **Before-and-after loop:** the insights report runs on weeks 1–2, the articles it calls for get written, and the evaluation is compared before and after on weeks 3–4. The report also states how many of the simulated gaps were found.
-- **Demo:** Streamlit, deployed publicly. Precomputed results are shown by default: evaluation dashboard, insights report and trace replay. The live "try your own ticket" box is rate-limited and capped per day.
+- **Demo:** Streamlit, deployed publicly. Precomputed results are shown by default: evaluation dashboard, insights report and trace replay. A "triage a ticket" page runs the real pipeline on a chosen held-out ticket from the recorded cache, with no API key; given a key it triages your own ticket, rate-limited and capped per day (ADR 14).
 - **Documentation:** the README opens with the one-line description and three headline numbers with confidence intervals, followed by the ML and ablation tables, a graph diagram, a statement of how data was simulated, a "Built AI-native" section and a video link. Major decisions are recorded as ADRs. CLAUDE.md is committed.
 - **Build order:** data generation → triage pipeline → evaluation → insights → closing gaps and before-and-after → demo → README, ADRs and video.
 

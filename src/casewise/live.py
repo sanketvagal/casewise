@@ -21,6 +21,19 @@ class LiveUnavailable(RuntimeError):
     """A live provider cannot be used: its package or its API key is missing."""
 
 
+class ProviderRateLimited(RuntimeError):
+    """The provider refused a call for a rate limit, after any retries.
+
+    ``daily`` is true when the limit is a daily quota (Groq's tokens or requests per day),
+    which won't clear before the day ends; otherwise it is a per-minute limit. Callers
+    outside this module catch this rather than a provider SDK's own error (ADR 1).
+    """
+
+    def __init__(self, message: str, *, daily: bool) -> None:
+        super().__init__(message)
+        self.daily = daily
+
+
 def _missing(package: str) -> LiveUnavailable:
     return LiveUnavailable(
         f"Live model calls need the '{package}' package. Install the live providers with "
@@ -62,9 +75,9 @@ GROQ_TIMEOUT_S = 120.0
 """How long one Groq request may take before it is abandoned and retried."""
 
 
-def _groq_chat() -> ChatFn:
+def _groq_chat(retries: int | None = None, timeout_s: float | None = None) -> ChatFn:
     try:
-        from groq import Groq
+        from groq import Groq, RateLimitError
     except ImportError as error:
         raise _missing("groq") from error
 
@@ -76,15 +89,22 @@ def _groq_chat() -> ChatFn:
     # The SDK retries rate limits (429) and server errors itself, with backoff that
     # honors Retry-After. A free-tier evaluation run hits the per-minute limits often.
     # The timeout bounds each attempt, so a stalled connection fails and is retried.
-    client = Groq(max_retries=GROQ_RETRIES, timeout=GROQ_TIMEOUT_S)  # reads GROQ_API_KEY
+    client = Groq(  # reads GROQ_API_KEY
+        max_retries=GROQ_RETRIES if retries is None else retries,
+        timeout=GROQ_TIMEOUT_S if timeout_s is None else timeout_s,
+    )
 
     def chat(model: str, messages: Sequence[Message]) -> ChatResult:
-        raw = client.chat.completions.with_raw_response.create(
-            model=model,
-            messages=[dict(m) for m in messages],
-            temperature=0,
-            **GROQ_MODEL_OPTIONS.get(model, GROQ_DEFAULT_OPTIONS),
-        )
+        try:
+            raw = client.chat.completions.with_raw_response.create(
+                model=model,
+                messages=[dict(m) for m in messages],
+                temperature=0,
+                **GROQ_MODEL_OPTIONS.get(model, GROQ_DEFAULT_OPTIONS),
+            )
+        except RateLimitError as error:
+            # Groq names the limit it hit: "... on tokens per day (TPD): Limit 200000 ..."
+            raise ProviderRateLimited(str(error), daily="per day" in str(error)) from error
         response = raw.parse()
         return ChatResult(
             text=response.choices[0].message.content or "",
@@ -105,7 +125,7 @@ GEMINI_TIMEOUT_MS = 120_000
 """How long one Gemini request may take before it is abandoned and retried."""
 
 
-def _gemini_chat() -> ChatFn:
+def _gemini_chat(retries: int | None = None, timeout_s: float | None = None) -> ChatFn:
     try:
         from google import genai
         from google.genai import errors, types
@@ -127,8 +147,11 @@ def _gemini_chat() -> ChatFn:
         )
     # With no timeout, one stalled connection once hung an evaluation run for a day.
     client = genai.Client(  # reads GEMINI_API_KEY
-        http_options=types.HttpOptions(timeout=GEMINI_TIMEOUT_MS)
+        http_options=types.HttpOptions(
+            timeout=GEMINI_TIMEOUT_MS if timeout_s is None else int(timeout_s * 1000)
+        )
     )
+    retries = GEMINI_RETRIES if retries is None else retries
 
     def chat(model: str, messages: Sequence[Message]) -> ChatResult:
         # Gemini takes system text separately and calls the assistant role "model".
@@ -142,7 +165,7 @@ def _gemini_chat() -> ChatFn:
             if m["role"] != "system"
         ]
         config = types.GenerateContentConfig(system_instruction=system or None, temperature=0)
-        for attempt in range(GEMINI_RETRIES + 1):
+        for attempt in range(retries + 1):
             try:
                 started = time.perf_counter()
                 response = client.models.generate_content(
@@ -155,7 +178,7 @@ def _gemini_chat() -> ChatFn:
                 # Free-tier rate limits (429), overload (503), timeouts and dropped
                 # connections clear if you wait.
                 transient = isinstance(error, transport_errors) or error.code in (429, 500, 503)
-                if not transient or attempt == GEMINI_RETRIES:
+                if not transient or attempt == retries:
                     raise
                 time.sleep(min(60, 5 * 2**attempt))
         usage = response.usage_metadata
@@ -169,22 +192,33 @@ def _gemini_chat() -> ChatFn:
     return chat
 
 
-CHAT_PROVIDERS: dict[str, Callable[[], ChatFn]] = {"groq": _groq_chat, "gemini": _gemini_chat}
-"""Chat providers by configuration name. Each factory builds its client when first called."""
+CHAT_PROVIDERS: dict[str, Callable[..., ChatFn]] = {"groq": _groq_chat, "gemini": _gemini_chat}
+"""Chat providers by configuration name. Each factory builds its client when first called,
+taking optional ``retries`` and ``timeout_s`` (``None`` keeps the provider's default)."""
 
 
 class LiveGateway:
-    def __init__(self, provider: str) -> None:
+    """``retries`` and ``timeout_s`` override the provider's defaults, which suit batch
+    runs. The demo's live box fails fast instead (ADR 14). Neither is part of the cache
+    key: they change how long a call may take, not what it returns."""
+
+    def __init__(
+        self, provider: str, *, retries: int | None = None, timeout_s: float | None = None
+    ) -> None:
         if provider not in CHAT_PROVIDERS:
             known = ", ".join(sorted(CHAT_PROVIDERS))
             raise ValueError(f"Unknown provider {provider!r}. Known providers: {known}")
         self._provider = provider
+        self._retries = retries
+        self._timeout_s = timeout_s
         self._chat: ChatFn | None = None
         self._embedders: dict[str, Any] = {}
 
     def chat(self, model: str, messages: Sequence[Message]) -> ChatResult:
         if self._chat is None:
-            self._chat = CHAT_PROVIDERS[self._provider]()
+            self._chat = CHAT_PROVIDERS[self._provider](
+                retries=self._retries, timeout_s=self._timeout_s
+            )
         return self._chat(model, messages)
 
     def embed(self, model: str, texts: Sequence[str]) -> list[list[float]]:

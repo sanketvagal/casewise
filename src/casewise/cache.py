@@ -33,6 +33,10 @@ class CachedGateway:
     With ``backfill_latency``, a chat hit recorded before latency was stored is sent to
     the provider once more, only to time it: the entry keeps its text and token counts
     and gains ``latency_ms`` (ADR 9).
+
+    With ``record=False``, a miss still goes to the provider but its answer is not
+    stored: the demo's live box reads the committed cache and never writes a reviewer's
+    ticket to disk (ADR 14).
     """
 
     def __init__(
@@ -41,10 +45,12 @@ class CachedGateway:
         provider: ModelGateway | None = None,
         *,
         backfill_latency: bool = False,
+        record: bool = True,
     ) -> None:
         self._dir = Path(cache_dir)
         self._provider = provider
         self._backfill_latency = backfill_latency
+        self._record = record
 
     def chat(self, model: str, messages: Sequence[Message]) -> ChatResult:
         key = {"kind": "chat", "model": model, "messages": [dict(m) for m in messages]}
@@ -99,6 +105,8 @@ class CachedGateway:
         return json.loads(path.read_text(encoding="utf-8"))["value"]
 
     def _write(self, key: dict[str, Any], value: Any) -> None:
+        if not self._record:
+            return
         path = self._path(key)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"key": key, "value": value}, indent=1), encoding="utf-8")
