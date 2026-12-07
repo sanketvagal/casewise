@@ -4,7 +4,7 @@
 
 **Blocked by:** 12
 
-**Status:** ready-for-agent
+**Status:** done
 
 Scope changed on 2026-12-05 (see Comments): the hosted demo runs with no API key, so a reviewer triages a chosen held-out ticket from the cache; your own ticket runs live only with a key, e.g. locally.
 
@@ -12,7 +12,7 @@ Scope changed on 2026-12-05 (see Comments): the hosted demo runs with no API key
 - [x] With no key: a choice of held-out tickets, one per triage path, every model reply served from the committed cache
 - [x] With a key: a free-text ticket, a per-session rate limit and a global daily cap; once the cap is reached, the page explains that and the precomputed views keep working
 - [x] No API key in the hosted demo; a local key is read from `.env` and never committed
-- [ ] Deployed to a free public host, with the URL recorded for the README
+- [x] Deployed to a free public host, with the URL recorded for the README: https://casewise-demo.streamlit.app/
 - [x] ADR written (ADR 14)
 
 ## Comments
@@ -45,3 +45,7 @@ The author chose not to give the public demo a Groq key at all (rather than a se
 - **A key (e.g. local):** the free-text form and the limits as built.
 
 So `demo/requirements.txt` is just `-e .[demo]`: no torch, no Groq SDK, no memory concern; checked by installing it into a clean venv and running an example. Deploy needs no secret. User story 60 and the spec's demo bullet are amended to match. A bug found on the way: a live result's `cited_article` is a `CitedArticle`, which the page printed whole; it now shows the id.
+
+### 2026-12-07: deployed
+
+https://casewise-demo.streamlit.app/ on Streamlit Community Cloud, from `main`, entrypoint `demo/app.py`, Python 3.12, no secrets. The build installed from `demo/requirements.txt` with uv (the host warned that `uv.lock` and `pyproject.toml` also exist and chose the requirements file, as intended). The health endpoint answers `ok`. It is public: the author opened it in a private window, and an anonymous fetch reaches the app after Streamlit's cookie redirect. Not checked by Claude in a browser (Chrome extension not connected).
