@@ -2,7 +2,7 @@
 
 > casewise: safety-first LLM triage for clinical SaaS support, with evals that prove it.
 
-All data is synthetic. Work in progress.
+All data is synthetic. Work in progress. [Live demo](https://casewise-demo.streamlit.app/).
 
 ## Quick start
 
@@ -24,6 +24,8 @@ Otherwise a ticket auto-replies only when two checks pass: the closest article i
 Configuration is by environment variable; see `src/casewise/config.py`.
 
 ## Demo
+
+Live demo: https://casewise-demo.streamlit.app/ (hosted on Streamlit Community Cloud, no API key; it may take a minute to wake up).
 
 ```sh
 uv run --extra demo streamlit run demo/app.py                 # no API key, no model calls
