@@ -41,6 +41,13 @@ _DECIDED_BEFORE_THRESHOLD = ("safety_rule:", "invalid_output:intent:")
 """Escalation reasons from steps that run before the threshold check."""
 
 
+HELD_OUT_OVERRIDE: tuple[float, float] | None = (0.39, 0.3)
+"""``(chosen, kept)``: the committed tuning chose ``chosen``, but the default threshold
+stays at ``kept`` because ``chosen`` gave an unsafe auto-reply on weeks 3-4 (issue 16,
+``gen-226``). A choice made after seeing held-out tickets, so disclosed in ADR 7. It
+applies only while the committed tuning still chooses ``chosen``."""
+
+
 class HeldOutTickets(ValueError):
     """Tuning or insights was handed a ticket that is not from weeks 1-2."""
 

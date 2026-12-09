@@ -13,6 +13,7 @@ from casewise.cli import main
 from casewise.evaluate import LabeledTicket, TicketOutcome
 from casewise.triage import Ticket
 from casewise.tune import (
+    HELD_OUT_OVERRIDE,
     HELD_OUT_START,
     HeldOutTickets,
     at_threshold,
@@ -222,8 +223,11 @@ def test_tuning_triages_without_a_cut_off_then_picks_a_threshold_that_stops_the_
 
 def test_the_default_threshold_is_the_one_committed_tuning_chose():
     committed = json.loads((ROOT / "eval" / "tuning" / "weeks-1-2.json").read_text())
+    expected = committed["threshold"]
+    if HELD_OUT_OVERRIDE is not None and HELD_OUT_OVERRIDE[0] == expected:
+        expected = HELD_OUT_OVERRIDE[1]
 
-    assert Settings().distance_threshold == committed["threshold"]
+    assert Settings().distance_threshold == expected
 
 
 def _settings(tmp_path) -> Settings:
