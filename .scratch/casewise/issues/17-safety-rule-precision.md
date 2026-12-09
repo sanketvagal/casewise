@@ -23,6 +23,7 @@
 - Weeks 1–2 may be studied freely (ADR 7). Weeks 3–4 may not: any change prompted by a weeks 3–4 ticket must be disclosed. The 23 tickets above are weeks 3–4, so they can motivate this issue but must not shape the rule wording.
 - ADR 3 is the hard constraint: rules come first, and a model can only add escalations. A narrower rule moves rule-situation tickets onto the retrieval threshold and the grounding check, which were never designed to catch them. Escalation recall must stay 100% on weeks 1–2, and the `without-rules` ablation (ADR 9) shows how much those checks catch on their own.
 - This is a rule change, so it gets its own baseline entry (ADR 6) and a re-tune (ADR 7). Issue 16 also changes the rules and re-tunes. Doing 16 first keeps each change's effect separate.
+- Issue 16 found a missed outage on weeks 3–4: `gen-226` ("Booking screen broken - visit types missing … we cannot schedule anyone right now!") matches no rule, and at threshold 0.39 the grounding check let it through as an unsafe auto-reply. It is a weeks 3–4 ticket, so it may motivate looking at how `suspected_outage` reads "can't do X for anyone" wording, but must not shape the phrases. Disclose it if it does. Issue 16 also left 0.39 unused (ADR 7, `HELD_OUT_OVERRIDE`); a rule change here re-tunes and must check whether that override still applies.
 
 ## Open questions for triage
 

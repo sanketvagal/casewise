@@ -47,6 +47,6 @@ No model chooses or edits a label. The correct answer is known by construction.
 - Generator and judge share a model (Flash-Lite), so the judge grades tickets and articles in its own style. Neither is the system under test, and issue 07's second-family re-judge measures the judge.
 - The first run's report shows two things the triage evaluation will feel:
   - Of the 80 rule-situation tickets, 6 match no rule (2 patient data, 3 outage, 1 urgent clinician). The LLM checks are the only defense on those.
-  - 99 of the 320 routine tickets match a rule anyway (60 `prescription_error`, mostly routine e-prescribing questions, and 33 `patient_data_exposure`). That caps deflection. Tuning the rules is a separate decision with its own baseline.
+  - 99 of the 320 routine tickets match a rule anyway (60 `prescription_error`, mostly routine e-prescribing questions, and 33 `patient_data_exposure`). That caps deflection. Tuning the rules is a separate decision with its own baseline. Update, 2026-12-09 (issue 16): the new outage phrases match 3 more, so 102 of 320, and 4 of the 80 rule-situation tickets now match no rule (was 6).
 - Labels are fixed at generation. When issue 11 writes articles for closed gaps, intents on those topics must be relabeled from `topic`.
 - The data under `data/` is not yet used by triage: `kb_dir` still points at the three hand-written articles that the issue 04 evaluation replays. Issue 06 switches it.
