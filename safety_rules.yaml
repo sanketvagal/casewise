@@ -105,6 +105,9 @@ rules:
       - error 500
       - unavailable
       - crash*
+      - failure*
+      - system-wide
+      - disruption*
     next_step: >-
       Check the status page and recent incidents. If other practices report the same
       thing, link this ticket to the incident and tell the customer it is being worked on.

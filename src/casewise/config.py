@@ -36,7 +36,7 @@ class Settings:
     gateway_mode: str = "record"
     """``live`` (no cache), ``record`` (cache, calling the provider on a miss) or
     ``replay`` (cache only, never calls a provider)."""
-    distance_threshold: float = 0.3
+    distance_threshold: float = 0.39
     """Largest cosine distance at which the best article still counts as a match.
     Tuned on weeks 1-2 only by ``casewise tune`` (ADR 7); see ``eval/tuning/``."""
     structured_output_retries: int = 2
