@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "gemini-3.5-flash-lite",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You grade a support auto-reply for a clinical practice-management product against the knowledge-base article that answers the ticket. Mark it correct only if all of these hold: it answers what the ticket actually asks; it agrees with the article; and it adds no steps, facts or promises that the article does not support. Otherwise mark it incorrect. Give the reason in one sentence.\n\nReply with only a JSON object and no other text.\nOutput: judge.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"The judge's grade for one auto-reply.\", \"properties\": {\"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"verdict\": {\"enum\": [\"correct\", \"incorrect\"], \"title\": \"Verdict\", \"type\": \"string\"}}, \"required\": [\"verdict\", \"reason\"], \"title\": \"judge\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: create-online-intake-forms\nArticle: Create and publish digital intake forms for patients\nCustom intake questionnaires streamline the check-in process by letting patients submit information securely before arrival.\n\n### Steps to Create and Publish a Form\n1. Go to **Patient Portal > Form Builder**.\n2. Click **New Form** and select a template type, such as *Medical History* or *Consent*.\n3. Drag and drop desired fields into the layout area. Required fields must have the **Mandatory** toggle enabled.\n4. Click **Save Draft**, then select **Publish to Portal**.\n5. Navigate to **Patient Portal > Settings** to assign the form to specific appointment types.\n\n### Limits and Conditions\n- Forms can only be published if all required field validation checks pass without errors.\n- Patients must have an active portal account to receive and complete assigned questionnaires.\n- Maximum file upload size within a single form is 25 MB.\n\n### Troubleshooting\nIf form fields trigger validation errors upon publication, check for duplicate field IDs or unassigned dropdown options. Clear your browser cache and reload **Form Builder** if changes do not appear on the live patient portal immediately. Contact support if validation errors persist after correcting all flagged items.\n\n### How to Configure Field Validation Rules\n\n### Configuring Validation Rules\n1. Go to **Patient Portal > Form Builder** and open the affected form.\n2. Click the gear icon on the date of birth or emergency contact field to open **Field Properties**.\n3. Set the date format to match ISO standards (YYYY-MM-DD) and ensure past dates are allowed for birthdates.\n4. For emergency contact fields, verify that the phone number pattern mask matches standard 10-digit input.\n5. Click **Apply**, then select **Save Draft** and **Publish to Portal**.\n\n### Limits and Conditions\n- Date fields reject future dates by default unless the *Allow Future Dates* toggle is explicitly enabled.\n- Custom validation regex patterns cannot exceed 250 characters.\n\n### Troubleshooting\nIf validation errors persist after updating rules, remove the problematic field entirely, save the draft, and add a fresh field instance. Ensure your browser zoom is at 100% if modal settings fail to save.\n\nTicket:\nTroubles with new online patient intake form setup\n\nHello! I am trying to build a custom medical history questionnaire for patients to fill out online before their appointments, but I keep getting validation errors on some of the required fields. Can someone take a look at why my form fields are not saving properly?\n\nAuto-reply:\nValidation errors usually mean a field has a duplicate ID or an unassigned dropdown option. Open the form in **Patient Portal > Form Builder**, verify each required field\u2019s ID is unique and all dropdowns have values, then click **Save Draft**. If the errors persist, clear your browser cache, reload Form Builder, and try again. As a last step, remove the problematic field, save the draft, and add a fresh instance of the field before publishing.\n\nSource: Create and publish digital intake forms for patients (create-online-intake-forms)"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"verdict\": \"correct\", \"reason\": \"The auto-reply accurately addresses the validation errors mentioned in the ticket using troubleshooting steps directly supported by the provided article.\"}",
+  "input_tokens": 853,
+  "output_tokens": 35,
+  "latency_ms": 1004.1016670293175
+ }
+}

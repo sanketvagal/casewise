@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a support agent for a clinical practice-management product. Answer the customer's ticket using only the knowledge-base article provided. Be brief and concrete. Do not add steps or facts that are not in the article. Put the reply in reply and the article's id in cited_article_id.\n\nReply with only a JSON object and no other text.\nOutput: draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"An auto-reply and the article it is based on.\", \"properties\": {\"cited_article_id\": {\"title\": \"Cited Article Id\", \"type\": \"string\"}, \"reply\": {\"minLength\": 1, \"title\": \"Reply\", \"type\": \"string\"}}, \"required\": [\"reply\", \"cited_article_id\"], \"title\": \"draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: search-update-pharmacy-directory\nArticle: Search the pharmacy directory and update patient favorites\nTo update a patient's preferred pharmacy or add a custom entry, navigate to **Patients > Chart > Demographics** and select the **Pharmacy** tab. \n\n1. Click **Search Directory** to query the national e-prescribing database using the pharmacy name, NPI, or zip code.\n2. Select the correct facility from the results list and click **Set as Preferred** to update the patient's record.\n3. If a newly opened location is missing from the database, click **Add Custom Pharmacy**, complete the required fields (Name, Address, Phone, and Fax), and click **Save Entry**.\n\n**Limits & Conditions:** \nCustom pharmacies are restricted to your clinic's database and cannot receive electronic prescriptions until verified by network administrators. Only staff with Medical Assistant or Provider roles can modify pharmacy favorites.\n\n**Troubleshooting:** \nIf a pharmacy search yields no results, verify the zip code or try searching by phone number alone. If an added custom pharmacy fails to appear in the drop-down menu when prescribing, refresh your browser cache using `Ctrl+F5` (`Cmd+Shift+R` on Mac) and ensure all mandatory address fields were completed.\n\n### Manually Adding Custom Pharmacy Entries\n\nWhen a newly opened local pharmacy does not appear in the national database, clinic staff can manually create a custom entry.\n\n1. Go to **Settings > Practice Management > Pharmacy Directory** and click **New Custom Entry**.\n2. Complete all mandatory fields including the pharmacy Name, physical Address, Phone, and Fax numbers.\n3. Click **Save to Local Directory** to make the pharmacy available for selection.\n\n**Limits & Conditions:** \nCustom entries are restricted to your local clinic network and require network administrator verification before they can process electronic prescriptions. Only staff with Administrative or Provider roles can create custom directory entries.\n\n**Troubleshooting:** \nIf a saved custom pharmacy does not appear in the selection list, verify that all required address fields were filled correctly. If the issue persists, restart your application session or contact your internal system administrator.\n\nTicket:\nUpdating local pharmacy directory and adding favorites\n\nHello, a couple of pharmacies in our area have recently closed down or relocated. Could you guide me through updating the directory list and adding custom pharmacy entries for our patients' preferred locations? Thanks."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\n  \"cited_article_id\": \"search-update-pharmacy-directory\",\n  \"reply\": \"To update the directory, open a patient\u2019s chart (Patients\u202f>\u202fChart\u202f>\u202fDemographics) and select the Pharmacy tab. Use **Search Directory** to find the pharmacy by name, NPI, or zip code, then choose **Set as Preferred**. For closed or relocated pharmacies that are not in the national database, click **Add Custom Pharmacy**, fill in Name, Address, Phone, and Fax, and click **Save Entry**. \\n\\nIf you need to add a pharmacy for all patients, go to **Settings\u202f>\u202fPractice Management\u202f>\u202fPharmacy Directory**, click **New Custom Entry**, complete the mandatory fields, and click **Save to Local Directory**. Only Medical Assistant, Provider, or Administrative staff can make these changes. If the new entry does not appear, verify all required address fields and refresh the browser (Ctrl+F5 or Cmd+Shift+R).\"\n}",
+  "input_tokens": 724,
+  "output_tokens": 319,
+  "latency_ms": 979.4190000000001
+ }
+}

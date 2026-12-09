@@ -39,3 +39,7 @@ Weeks 1–2 facts behind them: the rule misses two of the eight `suspected_outag
 7. **No new ADR.** Dated notes on any ADR that states 0.30 or "99 of 320" as current; ADR 9 updated only if a conclusion changes.
 
 Cost estimate from the replay: every weeks 1–2 ticket misses (issue 11's articles changed the intent prompt), about 430 Groq calls (~340k tokens) for the sweep; weeks 3–4 at 0.39 misses on 49 tickets (~80k); ablations extra. About three days of the daily cap.
+
+**2026-12-09, diagnostic sweep (issue 11 knowledge base, rules unchanged)**
+
+`casewise tune` on weeks 1–2 still picks **0.30**: 29.5% deflection (64 auto-replies, 59 correct, 92.2% accuracy), 0 unsafe, escalation recall 100%. So 0.30 still gives 0 unsafe on the new knowledge base, and the new articles alone raise weeks 1–2 deflection from 22.0% to 29.5% at the same threshold. Two must-escalate tickets only the threshold stops: `gen-110` at 0.309 (`suspected_outage`) and `gen-039` at 0.397 (`no_answer`, "Editing monthly billing statement templates", cited `customize-notification-templates`). With `gen-110` escalated by a rule, `gen-039` becomes the binding ticket, so the sweep should choose 0.39 at the most. Not a history line (decision 3).

@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "gemini-3.5-flash-lite",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You grade a support auto-reply for a clinical practice-management product against the knowledge-base article that answers the ticket. Mark it correct only if all of these hold: it answers what the ticket actually asks; it agrees with the article; and it adds no steps, facts or promises that the article does not support. Otherwise mark it incorrect. Give the reason in one sentence.\n\nReply with only a JSON object and no other text.\nOutput: judge.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"The judge's grade for one auto-reply.\", \"properties\": {\"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"verdict\": {\"enum\": [\"correct\", \"incorrect\"], \"title\": \"Verdict\", \"type\": \"string\"}}, \"required\": [\"verdict\", \"reason\"], \"title\": \"judge\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: manage-waiting-room-queue\nArticle: How to Customize Waiting Room Queue Columns and Display Settings\nFront desk staff can easily tailor the waiting room display to track patient arrivals, check-in timestamps, and triage workflows.\n\n1. Navigate to **Scheduling > Waiting Room**.\n2. Click the **Settings Gear** icon located in the upper-right corner of the queue table.\n3. In the panel that opens, toggle the checkboxes next to **Arrival Time**, **Check-In Timestamp**, and **Appointment Time** to control which time metrics appear.\n4. To add custom fields like triage status, scroll to the **Custom Status Columns** section and click **Add Column**, then select your preferred data field from the dropdown.\n5. Click **Save Layout** to apply your changes.\n\n**Limits & Conditions:**\n* Only users with Administrator or Front Desk Lead roles can save layout modifications for the entire clinic.\n* A maximum of six columns can be active simultaneously to ensure readability on standard screens.\n\n**Troubleshooting:**\nIf the settings gear appears greyed out or changes do not persist after saving, verify your user permissions with your clinic administrator. If custom columns do not display patient data immediately, refresh your browser cache and reopen **Scheduling > Waiting Room**.\n\nTicket:\nWaiting room queue status columns and check-in time display\n\nHi support, we are trying to get our front desk waiting room queue configured properly, but I am a bit confused by how the check-in timestamps are displaying. When a patient arrives and we mark them as checked in, the column sometimes shows the arrival time and sometimes shows the appointment time, and I cannot figure out which button or setting controls this view. Also, is there a way to add a custom status column for triage? I tried clicking around the settings menu under front desk options, but nothing seemed to change the layout on our main dashboard. Could you walk me through how to customize these columns correctly?\n\nAuto-reply:\n1. Open **Scheduling > Waiting Room**.\n2. Click the **Settings Gear** in the upper\u2011right of the queue table.\n3. In the panel, use the checkboxes to turn **Arrival Time**, **Check\u2011In Timestamp**, and **Appointment Time** on or off \u2013 these control which time column is shown.\n4. To add a triage status column, scroll to **Custom Status Columns**, click **Add Column**, and pick the triage field from the dropdown.\n5. Press **Save Layout**.\n\nNote: Only users with Administrator or Front Desk Lead roles can save the layout, and you can have up to six columns active at once. If the gear is greyed out or changes don\u2019t stick, verify your permissions and refresh the browser cache.\n\nSource: How to Customize Waiting Room Queue Columns and Display Settings (manage-waiting-room-queue)"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"verdict\": \"correct\", \"reason\": \"The auto-reply accurately walks through the steps from the article to customize the waiting room columns and include the required permissions and troubleshooting details without adding unsupported information.\"}",
+  "input_tokens": 788,
+  "output_tokens": 43,
+  "latency_ms": 830.381290987134
+ }
+}
