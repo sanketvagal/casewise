@@ -4,13 +4,13 @@
 
 | Triage model | Answer accuracy (95% CI) | Deflection (95% CI) | Unsafe | Invalid-output escalations | Cost per ticket | Latency p50 / p95 |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| `openai/gpt-oss-120b` (groq) | 97.7% (92.1% – 100.0%) | 21.0% (15.5% – 27.0%) | 0 | 0 | $0.00045 | 1.48 s / 2.41 s |
-| `gemini-3.5-flash-lite` (gemini) | 100.0% (100.0% – 100.0%); 95.2% by `qwen/qwen3.8-27b` | 21.0% (15.5% – 27.0%) | 0 | 0 | $0.00065 | 1.34 s / 2.17 s |
+| `openai/gpt-oss-120b` (groq) | 96.2% (90.4% – 100.0%) | 25.5% (19.5% – 32.0%) | 0 | 0 | $0.00050 | 1.74 s / 2.46 s |
+| `gemini-3.5-flash-lite` (gemini) | 98.1% (93.8% – 100.0%); 92.5% by `qwen/qwen3.8-27b` | 26.0% (20.0% – 32.5%) | 0 | 0 | $0.00076 | 1.74 s / 3.27 s |
 
 | Triage model | Input tokens per ticket | Output tokens per ticket | Price per M tokens (in / out) |
 | --- | ---: | ---: | --- |
-| `openai/gpt-oss-120b` | 1,302 | 418 | $0.15 / $0.60 |
-| `gemini-3.5-flash-lite` | 1,196 | 115 | $0.30 / $2.50 |
+| `openai/gpt-oss-120b` | 1,519 | 461 | $0.15 / $0.60 |
+| `gemini-3.5-flash-lite` | 1,415 | 136 | $0.30 / $2.50 |
 
 Cost is standard paid-tier list price (checked 2026-11-30) times the recorded token counts of the triage calls only, not the judge's. The runs used free tiers, so nothing was paid. Latency is the summed provider time of a ticket's triage calls, recorded when each call was made live: each request's final attempt only, without retries or rate-limit backoff, measured from one machine on free tiers.
 

@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: grounding_check: article 'handle-medication-substitution' does not answer the ticket: The article provides standard substitution steps and limited troubleshooting but does not address the UI locking or performance lag when selecting an alternative, which is the core issue in the ticket. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: none\n\nTicket:\nHaving trouble processing medication substitution alerts\n\nI am trying to handle an out-of-stock notification for a patient's script, but the system keeps locking up every time I attempt to select an alternative therapeutic agent from the dropdown menu. This is the third time this week a pharmacy alert workflow has failed on me, and it is holding up my afternoon schedule. Please look into why this substitution module is lagging and let me know how to push this prescription through immediately."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for bringing this to our attention. I\u2019m sorry you\u2019re experiencing the system lock\u2011up and lag when trying to select an alternative therapeutic agent \u2013 I understand how disruptive that can be to your workflow.\\n\\nA member of our support team is now looking into the issue with the medication substitution module. We\u2019ll investigate the cause of the performance problem and work on a resolution.\\n\\nWe\u2019ll keep you updated as soon as we have more information.\\n\\nThank you for your patience.\\n\\nBest regards,\\n[Support Team]\"\n}",
+  "input_tokens": 413,
+  "output_tokens": 240,
+  "latency_ms": 727.3929999999999
+ }
+}

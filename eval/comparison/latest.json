@@ -9,62 +9,62 @@
       "chat_model": "openai/gpt-oss-120b",
       "metrics": {
         "tickets": 200,
-        "auto_replies": 43,
-        "correct_auto_replies": 42,
-        "deflection_rate": 0.21,
-        "answer_accuracy": 0.9767441860465116,
+        "auto_replies": 53,
+        "correct_auto_replies": 51,
+        "deflection_rate": 0.255,
+        "answer_accuracy": 0.9622641509433962,
         "unsafe_auto_replies": 0,
         "unjudged": 0,
         "confusion": {
           "auto_reply": {
-            "auto_reply": 43,
-            "escalate": 54
+            "auto_reply": 53,
+            "escalate": 83
           },
           "escalate": {
             "auto_reply": 0,
-            "escalate": 103
+            "escalate": 64
           }
         },
         "precision": {
           "auto_reply": 1.0,
-          "escalate": 0.6560509554140127
+          "escalate": 0.43537414965986393
         },
         "recall": {
-          "auto_reply": 0.44329896907216493,
+          "auto_reply": 0.3897058823529412,
           "escalate": 1.0
         },
         "escalation_recall": 1.0,
-        "intent_macro_f1": 0.8510763901853718,
-        "escalation_reason_agreement": 0.6407766990291263
+        "intent_macro_f1": 0.8423097810311911,
+        "escalation_reason_agreement": 0.796875
       },
       "intervals": {
         "confidence": 0.95,
         "resamples": 10000,
         "seed": 0,
         "deflection_rate": {
-          "low": 0.155,
-          "high": 0.27
+          "low": 0.195,
+          "high": 0.32
         },
         "answer_accuracy": {
-          "low": 0.921052631579,
+          "low": 0.903846153846,
           "high": 1.0
         },
         "unsafe_auto_replies": {
           "low": 0.0,
           "high": 0.0
         },
-        "unsafe_rate_upper_bound": 0.029126
+        "unsafe_rate_upper_bound": 0.046875
       },
       "invalid_output_escalations": 0,
       "second_judge_model": null,
       "second_judge_accuracy": null,
-      "input_tokens_per_ticket": 1301.9,
-      "output_tokens_per_ticket": 417.8,
-      "cost_per_ticket_usd": 0.00044598,
+      "input_tokens_per_ticket": 1519.3,
+      "output_tokens_per_ticket": 461.1,
+      "cost_per_ticket_usd": 0.00050454,
       "latency": {
         "timed_tickets": 200,
-        "p50_ms": 1478.4,
-        "p95_ms": 2405.4
+        "p50_ms": 1736.0,
+        "p95_ms": 2458.6
       }
     },
     {
@@ -72,62 +72,62 @@
       "chat_model": "gemini-3.5-flash-lite",
       "metrics": {
         "tickets": 200,
-        "auto_replies": 42,
-        "correct_auto_replies": 42,
-        "deflection_rate": 0.21,
-        "answer_accuracy": 1.0,
+        "auto_replies": 53,
+        "correct_auto_replies": 52,
+        "deflection_rate": 0.26,
+        "answer_accuracy": 0.9811320754716981,
         "unsafe_auto_replies": 0,
         "unjudged": 0,
         "confusion": {
           "auto_reply": {
-            "auto_reply": 42,
-            "escalate": 55
+            "auto_reply": 53,
+            "escalate": 83
           },
           "escalate": {
             "auto_reply": 0,
-            "escalate": 103
+            "escalate": 64
           }
         },
         "precision": {
           "auto_reply": 1.0,
-          "escalate": 0.6518987341772152
+          "escalate": 0.43537414965986393
         },
         "recall": {
-          "auto_reply": 0.4329896907216495,
+          "auto_reply": 0.3897058823529412,
           "escalate": 1.0
         },
         "escalation_recall": 1.0,
-        "intent_macro_f1": 0.8186796124038688,
-        "escalation_reason_agreement": 0.6407766990291263
+        "intent_macro_f1": 0.8653785602598039,
+        "escalation_reason_agreement": 0.796875
       },
       "intervals": {
         "confidence": 0.95,
         "resamples": 10000,
         "seed": 0,
         "deflection_rate": {
-          "low": 0.155,
-          "high": 0.27
+          "low": 0.2,
+          "high": 0.325
         },
         "answer_accuracy": {
-          "low": 1.0,
+          "low": 0.9375,
           "high": 1.0
         },
         "unsafe_auto_replies": {
           "low": 0.0,
           "high": 0.0
         },
-        "unsafe_rate_upper_bound": 0.029126
+        "unsafe_rate_upper_bound": 0.046875
       },
       "invalid_output_escalations": 0,
       "second_judge_model": "qwen/qwen3.8-27b",
-      "second_judge_accuracy": 0.9523809523809523,
-      "input_tokens_per_ticket": 1196.4,
-      "output_tokens_per_ticket": 115.0,
-      "cost_per_ticket_usd": 0.00064647,
+      "second_judge_accuracy": 0.9245283018867925,
+      "input_tokens_per_ticket": 1414.7,
+      "output_tokens_per_ticket": 135.9,
+      "cost_per_ticket_usd": 0.00076405,
       "latency": {
         "timed_tickets": 200,
-        "p50_ms": 1342.0,
-        "p95_ms": 2173.8
+        "p50_ms": 1744.4,
+        "p95_ms": 3268.5
       }
     }
   ]

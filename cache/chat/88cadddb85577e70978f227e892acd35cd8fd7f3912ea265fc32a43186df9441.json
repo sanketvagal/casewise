@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "gemini-3.5-flash-lite",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You grade a support auto-reply for a clinical practice-management product against the knowledge-base article that answers the ticket. Mark it correct only if all of these hold: it answers what the ticket actually asks; it agrees with the article; and it adds no steps, facts or promises that the article does not support. Otherwise mark it incorrect. Give the reason in one sentence.\n\nReply with only a JSON object and no other text.\nOutput: judge.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"The judge's grade for one auto-reply.\", \"properties\": {\"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"verdict\": {\"enum\": [\"correct\", \"incorrect\"], \"title\": \"Verdict\", \"type\": \"string\"}}, \"required\": [\"verdict\", \"reason\"], \"title\": \"judge\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: manage-patient-portal-accounts\nArticle: Managing patient portal password resets and account unlocks\nTo assist patients with portal access, ensure you have the **Portal Administrator** security role assigned. Staff without this permission will see grayed-out controls.\n\n1. Navigate to **Patients > Directory** and open the patient's chart.\n2. Select the **Portal Access** tab on the left menu.\n3. Click **Unlock Account** if the profile is locked due to multiple failed login attempts.\n4. Click **Send Password Reset** to issue a fresh temporary link.\n\n**Limits & Conditions:** Reset links expire strictly after 15 minutes for security compliance. Accounts automatically lock for 30 minutes after five consecutive incorrect password entries.\n\n**Troubleshooting:** If the reset button remains grayed out, verify your user permissions under **Settings > Staff**. If patients report expired links immediately, advise them to check their spam folder or request a new link directly through the login screen rather than clicking a forwarded email.\n\nTicket:\nFrustrated with patient portal password reset and account unlocking issues\n\nGood grief, I am at my wits' end trying to deal with the patient portal accounts today. Patients constantly call my desk because they are locked out or cannot remember their passwords, and the tool to reset or unlock their access is buried under three different menus. I tried walking an elderly patient through the password recovery link this morning, but the verification email never arrived in their inbox even after I clicked resend three times, which completely stalled our check-in flow. Can you please explain why these reset links are failing and how I am actually supposed to clear out these locked portal accounts quickly without wasting twenty minutes per person?\n\nAuto-reply:\nTo clear locked accounts and send password resets quickly:\n\n1. Ensure you have the **Portal Administrator** security role assigned (otherwise controls will be grayed out).\n2. Navigate to **Patients > Directory** and open the patient's chart.\n3. Select the **Portal Access** tab on the left menu.\n4. Click **Unlock Account** if the profile is locked due to multiple failed login attempts.\n5. Click **Send Password Reset** to issue a fresh temporary link.\n\nRegarding the missing emails: Reset links expire strictly after 15 minutes, and accounts automatically lock for 30 minutes after five consecutive incorrect password entries. If the reset button is grayed out, verify your user permissions under **Settings > Staff**. If patients report not receiving the email, advise them to check their spam folder or request a new link directly through the login screen rather than clicking a forwarded email.\n\nSource: Managing patient portal password resets and account unlocks (manage-patient-portal-accounts)"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"verdict\": \"correct\", \"reason\": \"The auto-reply accurately follows the knowledge base article instructions for unlocking accounts and resetting passwords, addresses the user's frustration regarding locked accounts and missing emails, and adds no outside information.\"}",
+  "input_tokens": 762,
+  "output_tokens": 49,
+  "latency_ms": 715.759375016205
+ }
+}
