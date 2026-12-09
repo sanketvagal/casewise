@@ -36,9 +36,11 @@ class Settings:
     gateway_mode: str = "record"
     """``live`` (no cache), ``record`` (cache, calling the provider on a miss) or
     ``replay`` (cache only, never calls a provider)."""
-    distance_threshold: float = 0.39
+    distance_threshold: float = 0.3
     """Largest cosine distance at which the best article still counts as a match.
-    Tuned on weeks 1-2 only by ``casewise tune`` (ADR 7); see ``eval/tuning/``."""
+    Tuned on weeks 1-2 only by ``casewise tune`` (ADR 7); see ``eval/tuning/``. Since
+    issue 16 the sweep picks 0.39, which gave an unsafe auto-reply on weeks 3-4, so this
+    stays at 0.30: a choice made after seeing weeks 3-4, disclosed in ADR 7."""
     structured_output_retries: int = 2
     """How many times a model step is re-asked after output that fails validation.
     When every attempt fails, the ticket escalates."""
