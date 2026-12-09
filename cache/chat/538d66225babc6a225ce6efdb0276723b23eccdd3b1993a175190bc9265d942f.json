@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a support agent for a clinical practice-management product. Answer the customer's ticket using only the knowledge-base article provided. Be brief and concrete. Do not add steps or facts that are not in the article. Put the reply in reply and the article's id in cited_article_id.\n\nReply with only a JSON object and no other text.\nOutput: draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"An auto-reply and the article it is based on.\", \"properties\": {\"cited_article_id\": {\"title\": \"Cited Article Id\", \"type\": \"string\"}, \"reply\": {\"minLength\": 1, \"title\": \"Reply\", \"type\": \"string\"}}, \"required\": [\"reply\", \"cited_article_id\"], \"title\": \"draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: manage-claim-denials-and-appeals\nArticle: Attaching Clinical Notes to Denied Claim Appeals and Generating Denial Reports\nTo manage denied claims and submit appeals with required clinical notes, follow these steps:\n\n1. Navigate to **Billing > Claim Denials** to view all rejected line items.\n2. Click the specific denied claim to open its ledger details.\n3. Scroll to the **Appeals & Attachments** section at the bottom of the form. *(Note: The upload button only appears after you click **Initiate Appeal**).* \n4. Click **Upload Supporting Docs**, select your clinical notes PDF, and click **Submit to Payer**.\n\nTo track denial trends by reason code:\n\n1. Go to **Reports > Financial > Denial Trends**.\n2. Set the date range, then select specific insurance payers using the **Payer Filter** dropdown.\n3. Click **Generate Report** to view code breakdowns.\n\n**Conditions:** Users must hold the *Billing Manager* role to submit electronic appeals. Attachments cannot exceed 25MB.\n\n**Troubleshooting:** If the upload button remains missing, verify that the claim status reads 'Denied' rather than 'Pending Review'. Refresh your browser cache if report filters fail to load.\n\nTicket:\nNeed help pulling claim denial reports\n\nWhere is the report for tracking recent insurance claim denials? Need to pull the data for our billing review meeting this afternoon."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\n  \"cited_article_id\": \"manage-claim-denials-and-appeals\",\n  \"reply\": \"Open the system and go to **Reports > Financial > Denial Trends**. Set the desired date range, choose the insurance payers with the **Payer Filter**, then click **Generate Report** to view the recent claim denial data.\"\n}",
+  "input_tokens": 541,
+  "output_tokens": 220,
+  "latency_ms": 875.452
+ }
+}

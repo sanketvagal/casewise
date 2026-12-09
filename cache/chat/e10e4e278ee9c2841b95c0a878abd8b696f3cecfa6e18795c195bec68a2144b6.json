@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: grounding_check: article 'manage-patient-portal-accounts' does not answer the ticket: The article covers patient portal password resets and account unlocks, not staff account lockouts or password reset email issues. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: none\n\nTicket:\nLocked out after password expiration policy change\n\nOur front desk staff got locked out of their accounts this morning after the system forced a password reset. When they try to use the temporary link, it throws an error code 403. I tried resetting one manually from my admin profile, but it didn't send the new email either. This is completely halting our check-in process right now."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for letting us know about the issue your front desk staff are experiencing with account lockouts and the password reset process. I understand how disruptive this can be for your check\u2011in workflow.\\n\\nI\u2019ve escalated this to a member of our support team, and they are now looking into the problem. We\u2019ll keep you updated as soon as we have more information.\\n\\nThank you for your patience.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
+  "input_tokens": 391,
+  "output_tokens": 209,
+  "latency_ms": 825.311
+ }
+}
