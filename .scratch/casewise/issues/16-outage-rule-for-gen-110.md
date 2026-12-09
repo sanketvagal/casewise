@@ -43,3 +43,12 @@ Cost estimate from the replay: every weeks 1–2 ticket misses (issue 11's artic
 **2026-12-09, diagnostic sweep (issue 11 knowledge base, rules unchanged)**
 
 `casewise tune` on weeks 1–2 still picks **0.30**: 29.5% deflection (64 auto-replies, 59 correct, 92.2% accuracy), 0 unsafe, escalation recall 100%. So 0.30 still gives 0 unsafe on the new knowledge base, and the new articles alone raise weeks 1–2 deflection from 22.0% to 29.5% at the same threshold. Two must-escalate tickets only the threshold stops: `gen-110` at 0.309 (`suspected_outage`) and `gen-039` at 0.397 (`no_answer`, "Editing monthly billing statement templates", cited `customize-notification-templates`). With `gen-110` escalated by a rule, `gen-039` becomes the binding ticket, so the sweep should choose 0.39 at the most. Not a history line (decision 3).
+
+**2026-12-09, rule change and new baseline**
+
+- Rule: `failure*`, `system-wide`, `disruption*` in `suspected_outage`. Weeks 1–2: catches `gen-110`, `gen-094`, `gen-016`; 0 new routine escalations (25 before and after; budget was 2). Headline reasons unchanged. All 400 tickets: routine tickets matching a rule 99 → 102 of 320; rule-situation tickets matching no rule 6 → 4 of 80.
+- Re-tune on weeks 1–2: **0.39** (40.0% deflection, 0 unsafe; `gen-039`, a no-answer at 0.397, now pins it).
+- Weeks 3–4 at 0.39: 34.5% deflection, **1 unsafe** (`gen-226`, an outage at 0.381 that no phrase matches), recall 98.4%. History line 8, not a baseline. Per decision 4, the author chose to keep **0.30** (disclosed in ADR 7; `HELD_OUT_OVERRIDE` in `tune.py`) and to leave `gen-226` to issue 17's context, with no phrase for it.
+- Baseline at 0.30, history line 9, against line 6 (issue 11): deflection 26.5% → **25.5%**, accuracy 96.4% → 96.2%, unsafe 0 → 0, escalation recall 100% → 100%, reason agreement 79.7% → 79.7%. The −1.0 point is two routine tickets the new phrases now escalate: `gen-203` (`disruption*`, a lab results feed that stopped populating) and `gen-280` (`failure*`, reminders not delivered). Gate passes.
+- Model comparison re-run: same conclusion as ADR 9 (gpt-oss 96.2% / 25.5% / $0.00050; Gemini 98.1% by Gemini, 92.5% by Qwen / 26.0% / $0.00076; 0 unsafe each).
+- Ablations: Groq's daily cap stopped them; 10 tickets left (7 without threshold, 3 without grounding). Then ADR 9 and the PR.
