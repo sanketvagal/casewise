@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "gemini-3.5-flash-lite",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You grade a support auto-reply for a clinical practice-management product against the knowledge-base article that answers the ticket. Mark it correct only if all of these hold: it answers what the ticket actually asks; it agrees with the article; and it adds no steps, facts or promises that the article does not support. Otherwise mark it incorrect. Give the reason in one sentence.\n\nReply with only a JSON object and no other text.\nOutput: judge.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"The judge's grade for one auto-reply.\", \"properties\": {\"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"verdict\": {\"enum\": [\"correct\", \"incorrect\"], \"title\": \"Verdict\", \"type\": \"string\"}}, \"required\": [\"verdict\", \"reason\"], \"title\": \"judge\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: handle-medication-substitution\nArticle: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow\nWhen a pharmacy reports an unavailable medication, process the substitution request correctly to avoid duplicate active orders in the patient chart.\n\n1. Go to **Patients > Chart > Medications** and locate the pending pharmacy alert.\n2. Click **Review Alert** to open the substitution message details.\n3. Select **Discontinue Original Order** to void the out-of-stock prescription.\n4. Click **Prescribe Alternative**, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\n**Limits & Conditions:**\nSubstitutions must be processed within 72 hours of the pharmacy notification. Controlled substances cannot use standard substitution workflows and require a brand-new prescription order.\n\n**Troubleshooting:**\nIf the alternative prescription fails to transmit or remains stuck in the queue, verify that the patient's active pharmacy is correctly synced in **Patients > Demographics**. If duplicates appear in the chart, manually archive the erroneous entry via **Medications > History**.\n\nTicket:\nFrustrated with pharmacy substitution alerts and out of stock messaging\n\nI am completely fed up with how the system handles out-of-stock medication notifications. Every time I try to switch a patient's prescription to an alternative therapeutic agent because the local pharmacy is out, the software loops me back to the original drug profile instead of saving the substitution. I spent twenty minutes this afternoon clicking through pharmacy messaging prompts for a patient, only for the interface to clear my notes and force me to start the electronic prescribing sequence all over again. This is wasting a massive amount of clinical time during our busy afternoon hours, and I need to know why the substitution workflow is malfunctioning so badly right now.\n\nAuto-reply:\nTo complete a substitution, open the pending alert in **Patients > Chart > Medications**, click **Review Alert**, choose **Discontinue Original Order**, then select **Prescribe Alternative**, pick the therapeutic equivalent from the formulary, and sign. Make sure you do this within 72\u202fhours of the pharmacy notification. If the new prescription does not transmit or stays in the queue, check that the patient\u2019s active pharmacy is correctly synced under **Patients > Demographics** and, if duplicate orders appear, archive the extra entry via **Medications > History**. Note that controlled substances require a brand\u2011new prescription and cannot use this workflow.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)"
+   }
+  ]
+ },
+ "value": {
+  "text": "```json\n{\"verdict\": \"correct\", \"reason\": \"The auto-reply accurately provides the steps, limits, and troubleshooting instructions from the article without adding unsupported facts or promises.\"}\n```",
+  "input_tokens": 722,
+  "output_tokens": 41,
+  "latency_ms": 719.1688329912722
+ }
+}

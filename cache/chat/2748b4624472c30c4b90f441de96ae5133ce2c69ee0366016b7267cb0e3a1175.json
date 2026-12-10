@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "gemini-3.5-flash-lite",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You grade a support auto-reply for a clinical practice-management product against the knowledge-base article that answers the ticket. Mark it correct only if all of these hold: it answers what the ticket actually asks; it agrees with the article; and it adds no steps, facts or promises that the article does not support. Otherwise mark it incorrect. Give the reason in one sentence.\n\nReply with only a JSON object and no other text.\nOutput: judge.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"The judge's grade for one auto-reply.\", \"properties\": {\"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"verdict\": {\"enum\": [\"correct\", \"incorrect\"], \"title\": \"Verdict\", \"type\": \"string\"}}, \"required\": [\"verdict\", \"reason\"], \"title\": \"judge\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: post-payments-and-remittances\nArticle: Post payments and insurance remittances to accounts\nRecording patient payments and electronic remittance advices (ERAs) ensures accurate ledger balances. Only users with the Billing Specialist role can apply or adjust remittance entries.\n\n1. Go to **Billing > Payment Processing**.\n2. Select the **Unposted Remittances** tab and choose the desired ERA or paper check batch.\n3. Click **Match Invoices** to auto-allocate funds, or manually enter amounts against specific service lines.\n4. Review the remaining balance and click **Post & Close** to finalize.\n\n**Limits:** Adjustments cannot exceed the original invoice line balance. Fully closed billing periods will reject new postings.\n\n**Troubleshooting:** If a payment is misapplied to the wrong invoice line, navigate to **Billing > Ledger History**, locate the transaction, and click **Reverse Allocation**. You can then reapply the funds using the steps above.\n\n### Correcting misapplied insurance remittance payments\n\nIf an electronic remittance advice distributes funds to incorrect invoice lines, you can reallocate them without harming month-end reconciliation.\n\n1. Go to **Billing > Ledger History**.\n2. Locate the posted payment transaction, click the row menu, and select **Reverse Allocation**.\n3. Navigate to **Billing > Payment Processing** and open the **Posted Batches** tab.\n4. Select the batch, click **Reallocate**, and manually assign the correct amounts to the proper service lines before clicking **Save & Re-post**.\n\n**Limits:** Reallocations are restricted to open billing periods. Fully closed periods prevent historical edits.\n\n**Troubleshooting:** If the **Reverse Allocation** option is grayed out, verify that the associated accounting period is still open under **Settings > Accounting Periods**. If the period is locked, contact your practice administrator to temporarily reopen it.\n\nTicket:\nCorrecting misapplied payments across invoice lines\n\nNeed instructions on how to correct a misapplied insurance payment that spans multiple invoice lines.\n\nAuto-reply:\n1. Open **Billing > Ledger History** and find the posted payment transaction. Use the row menu to select **Reverse Allocation**. 2. Go to **Billing > Payment Processing**, open the **Posted Batches** tab, and select the batch that contained the payment. 3. Click **Reallocate**, then manually assign the correct amounts to each appropriate invoice line. 4. Click **Save & Re\u2011post** to finalize. Note: Reallocations are only allowed in open billing periods; if **Reverse Allocation** is disabled, check the period status under **Settings > Accounting Periods**.\n\nSource: Post payments and insurance remittances to accounts (post-payments-and-remittances)"
+   }
+  ]
+ },
+ "value": {
+  "text": "```json\n{\"verdict\": \"correct\", \"reason\": \"The auto-reply accurately provides the steps and limits from the article for correcting misapplied insurance remittance payments across invoice lines.\"}\n```",
+  "input_tokens": 760,
+  "output_tokens": 41,
+  "latency_ms": 9483.877124963328
+ }
+}

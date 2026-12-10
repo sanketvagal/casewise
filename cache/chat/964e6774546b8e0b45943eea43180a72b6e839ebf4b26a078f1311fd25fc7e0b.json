@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow\nWhen a pharmacy reports an unavailable medication, process the substitution request correctly to avoid duplicate active orders in the patient chart.\n\n1. Go to **Patients > Chart > Medications** and locate the pending pharmacy alert.\n2. Click **Review Alert** to open the substitution message details.\n3. Select **Discontinue Original Order** to void the out-of-stock prescription.\n4. Click **Prescribe Alternative**, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\n**Limits & Conditions:**\nSubstitutions must be processed within 72 hours of the pharmacy notification. Controlled substances cannot use standard substitution workflows and require a brand-new prescription order.\n\n**Troubleshooting:**\nIf the alternative prescription fails to transmit or remains stuck in the queue, verify that the patient's active pharmacy is correctly synced in **Patients > Demographics**. If duplicates appear in the chart, manually archive the erroneous entry via **Medications > History**.\n\nTicket:\nGuidance on medication substitution messaging workflows\n\nGood afternoon. As a solo practitioner utilizing the enterprise tier, I am writing to request guidance on handling out-of-stock medication alerts and processing therapeutic substitutions through our current messaging framework. Kindly provide documentation or best practices for updating pharmacy substitution notifications efficiently. Thank you for your assistance."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\n  \"draft\": \"Thank you for reaching out. We understand you\u2019re looking for guidance on handling out\u2011of\u2011stock medication alerts and processing therapeutic substitutions through the messaging framework. A member of our support team is reviewing your request.\\n\\nIn the meantime, you can follow the standard workflow outlined in our knowledge\u2011base article:\\n\\n1. Navigate to **Patients > Chart > Medications** and locate the pending pharmacy alert.\\n2. Click **Review Alert** to open the substitution message details.\\n3. Select **Discontinue Original Order** to void the out\u2011of\u2011stock prescription.\\n4. Click **Prescribe Alternative**, choose the therapeutic equivalent from the formulary, and sign using your credentials.\\n\\n**Limits & Conditions**\\n- Substitutions must be processed within 72\u202fhours of the pharmacy notification.\\n- Controlled substances cannot use the standard substitution workflow and require a brand\u2011new prescription order.\\n\\n**Troubleshooting**\\n- If the alternative prescription fails to transmit or remains stuck in the queue, verify that the patient\u2019s active pharmacy is correctly synced in **Patients > Demographics**.\\n- If duplicate entries appear in the chart, manually archive the erroneous entry via **Medications > History**.\\n\\nIf you have any further questions, please let us know and we\u2019ll be happy to assist.\"\n}",
+  "input_tokens": 555,
+  "output_tokens": 564,
+  "latency_ms": 1498.809
+ }
+}

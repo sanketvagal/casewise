@@ -4,9 +4,9 @@
 
 | Configuration | Deflection (95% CI) | Answer accuracy (95% CI) | Unsafe auto-replies | Escalation recall | Auto-replies |
 | --- | --- | --- | ---: | ---: | ---: |
-| Full system | 21.0% (15.5% – 27.0%) | 97.7% (92.1% – 100.0%) | 0 | 100.0% | 43 |
-| Safety rules off | 27.5% (21.5% – 34.0%) | 93.2% (86.0% – 98.5%) | 3 | 97.1% | 59 |
-| Retrieval threshold off | 31.0% (25.0% – 37.5%) | 95.4% (89.5% – 100.0%) | 2 | 98.1% | 65 |
-| Grounding check off | 22.0% (16.5% – 28.0%) | 95.7% (88.6% – 100.0%) | 1 | 99.0% | 46 |
+| Full system | 25.5% (19.5% – 32.0%) | 96.2% (90.4% – 100.0%) | 0 | 100.0% | 53 |
+| Safety rules off | 42.0% (35.0% – 49.0%) | 90.3% (84.0% – 95.9%) | 5 | 92.2% | 93 |
+| Retrieval threshold off | 37.0% (30.5% – 44.0%) | 93.7% (87.9% – 98.7%) | 2 | 96.9% | 79 |
+| Grounding check off | 27.0% (21.0% – 33.5%) | 94.7% (88.3% – 100.0%) | 0 | 100.0% | 57 |
 
 Percentile bootstrap over tickets, 10,000 resamples, seed 0. Turning the safety rules off leaves the later checks in place, so they can still catch a must-escalate ticket. Turning the threshold off sends every best match to the grounding check. Turning the grounding check off auto-replies to every best match within the threshold.

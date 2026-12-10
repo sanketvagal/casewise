@@ -68,7 +68,7 @@ from casewise.insights import (
 from casewise.kb import load_articles
 from casewise.live import LiveUnavailable, build_gateway
 from casewise.triage import Ticket, triage
-from casewise.tune import HeldOutTickets, tune, write_tuning
+from casewise.tune import HELD_OUT_OVERRIDE, HeldOutTickets, tune, write_tuning
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -416,7 +416,12 @@ def _tune(args: argparse.Namespace) -> int:
         return 1
     write_tuning(result, args.out)
     print((args.out / "weeks-1-2.md").read_text(encoding="utf-8"))
-    if result.threshold != settings.distance_threshold:
+    if HELD_OUT_OVERRIDE == (result.threshold, settings.distance_threshold):
+        print(
+            f"The configured threshold stays at {settings.distance_threshold}, not "
+            f"{result.threshold}: see HELD_OUT_OVERRIDE in src/casewise/tune.py and ADR 7."
+        )
+    elif result.threshold != settings.distance_threshold:
         print(
             f"The configured threshold is {settings.distance_threshold}. Set the default "
             f"distance_threshold in src/casewise/config.py to {result.threshold}."

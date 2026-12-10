@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a knowledge-base article answers a support ticket for a clinical practice-management product. Set answers_ticket to true only if following the article would resolve what the ticket actually asks. An article about a related task does not answer it: an article on placing an order does not answer a question about cancelling one. If the ticket asks for more than one thing, the article must answer all of them: an article that covers only part of the request does not answer it. Give the reason in one sentence.\n\nReply with only a JSON object and no other text.\nOutput: grounding.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"Whether the best-matching article actually answers the ticket.\", \"properties\": {\"answers_ticket\": {\"title\": \"Answers Ticket\", \"type\": \"boolean\"}, \"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}}, \"required\": [\"answers_ticket\", \"reason\"], \"title\": \"grounding\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: handle-medication-substitution\nArticle: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow\nWhen a pharmacy reports an unavailable medication, process the substitution request correctly to avoid duplicate active orders in the patient chart.\n\n1. Go to **Patients > Chart > Medications** and locate the pending pharmacy alert.\n2. Click **Review Alert** to open the substitution message details.\n3. Select **Discontinue Original Order** to void the out-of-stock prescription.\n4. Click **Prescribe Alternative**, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\n**Limits & Conditions:**\nSubstitutions must be processed within 72 hours of the pharmacy notification. Controlled substances cannot use standard substitution workflows and require a brand-new prescription order.\n\n**Troubleshooting:**\nIf the alternative prescription fails to transmit or remains stuck in the queue, verify that the patient's active pharmacy is correctly synced in **Patients > Demographics**. If duplicates appear in the chart, manually archive the erroneous entry via **Medications > History**.\n\nTicket:\nAssistance Required for Updating Pharmacy Out-of-Stock Notification Preferences\n\nDear Support Team,\n\nI am writing to request guidance on managing medication substitution workflows and out-of-stock alerts within our patient management system. Earlier today, one of our physicians attempted to switch an unavailable prescription to an alternative agent, but the notification flags did not route properly to the designated pharmacy.\n\nWe have checked the provider settings and ensured that our local pharmacy directory is up to date, but the substitution messaging tabs appear greyed out on certain patient profiles. Could you please provide instructions on how our front desk and clinical staff can correctly configure these alert pathways so future notifications transmit without error?\n\nThank you for your time and assistance.\n\nSincerely,\nFront Office Coordinator"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\n  \"answers_ticket\": false,\n  \"reason\": \"The article explains how to process a substitution after an out-of-stock alert, but does not provide instructions for configuring alert pathways or fixing greyed\u2011out substitution messaging tabs.\"\n}",
+  "input_tokens": 643,
+  "output_tokens": 216,
+  "latency_ms": 936.293
+ }
+}

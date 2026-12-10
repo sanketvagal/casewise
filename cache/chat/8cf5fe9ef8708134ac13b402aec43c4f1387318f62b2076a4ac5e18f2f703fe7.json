@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You check whether a knowledge-base article answers a support ticket for a clinical practice-management product. Set answers_ticket to true only if following the article would resolve what the ticket actually asks. An article about a related task does not answer it: an article on placing an order does not answer a question about cancelling one. If the ticket asks for more than one thing, the article must answer all of them: an article that covers only part of the request does not answer it. Give the reason in one sentence.\n\nReply with only a JSON object and no other text.\nOutput: grounding.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"Whether the best-matching article actually answers the ticket.\", \"properties\": {\"answers_ticket\": {\"title\": \"Answers Ticket\", \"type\": \"boolean\"}, \"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}}, \"required\": [\"answers_ticket\", \"reason\"], \"title\": \"grounding\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: place-electronic-lab-order\nArticle: Create and submit an electronic lab order\nTo electronically transmit diagnostic tests to a reference laboratory, you must attach valid ICD-10 diagnosis codes to every panel. Unassigned codes cause immediate transmission rejections.\n\n### Creating and Submitting an Order\n1. Open the patient chart and go to **Clinical > Lab Orders**. Click **New Order**.\n2. Select the required test panels and scroll to the **Diagnosis Pointers** section.\n3. Search and select the appropriate ICD-10 codes, ensuring every test has at least one valid pointer.\n4. Click **Verify and Transmit** to send the requisition.\n\n### Resolving Rejection Errors\nIf an order fails with a generic rejection code, it indicates a missing or expired ICD-10 code mismatch.\n1. Navigate to **Billing > Transmission Queue > Failed Orders**.\n2. Click the rejected requisition to open the edit view.\n3. Update or re-select the correct ICD-10 code in the highlighting red row.\n4. Click **Clear Error and Resubmit**.\n\n### Limits and Conditions\nUsers must hold Provider or Clinical Staff roles to transmit orders. Expired ICD-10 codes cannot be saved; the system requires updating to current annual code sets before submission.\n\nIf the order continues to bounce back after updating diagnosis pointers, verify that the reference lab's directory is synchronized via **Settings > Labs > Integration Status**, then restart the transmission queue.\n\nTicket:\nTroubleshooting electronic lab requisition rejections\n\nGood morning, I am working on getting our electronic lab ordering workflow sorted out across the practice, but I hit a roadblock with some rejected requisitions. When I navigate to the diagnostic orders tab and click into the failed transmission queue, the error codes just say generic failure without explaining why the ICD-10 codes or test panels were rejected by the reference lab. I tried updating the diagnosis pointers on a few test orders and resubmitting them, but they bounced back again instantly. Could you walk me through how to properly clear these out and successfully transmit them?"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\n  \"answers_ticket\": true,\n  \"reason\": \"The article provides step\u2011by\u2011step instructions for locating failed lab orders, updating ICD\u201110 diagnosis pointers, clearing the error, and resubmitting, which directly addresses the ticket's request to clear and successfully transmit rejected requisitions.\"\n}",
+  "input_tokens": 707,
+  "output_tokens": 228,
+  "latency_ms": 1028.484
+ }
+}
