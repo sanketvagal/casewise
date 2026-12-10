@@ -651,7 +651,8 @@ def pct(value: float) -> str:
     return f"{value:.1%}"
 
 
-def _headline_rows(m: Metrics, intervals: Intervals | None) -> list[str]:
+def headline_rows(m: Metrics, intervals: Intervals | None) -> list[str]:
+    """The three headline numbers as a Markdown table, with their intervals when known."""
     if intervals is None:
         return [
             "| Metric | Value |",
@@ -681,22 +682,10 @@ def _headline_rows(m: Metrics, intervals: Intervals | None) -> list[str]:
     return rows
 
 
-def summary_markdown(results: EvalResults) -> str:
-    """A readable summary of an evaluation run."""
-    m = results.metrics
+def routing_rows(m: Metrics) -> list[str]:
+    """The routing confusion matrix and per-decision precision and recall, as Markdown."""
     c = m.confusion
-
-    lines = [
-        "# Evaluation results",
-        "",
-        f"{m.tickets} tickets, {m.auto_replies} auto-replies, {m.correct_auto_replies} correct.",
-        "",
-        "## Headline",
-        "",
-        *_headline_rows(m, results.intervals),
-        "",
-        "## Routing",
-        "",
+    return [
         "| Label \\ Decision | auto_reply | escalate |",
         "| --- | --- | --- |",
         f"| auto_reply | {c['auto_reply']['auto_reply']} | {c['auto_reply']['escalate']} |",
@@ -706,6 +695,24 @@ def summary_markdown(results: EvalResults) -> str:
         "| Class | Precision | Recall |",
         "| --- | --- | --- |",
         *(f"| {d} | {pct(m.precision[d])} | {pct(m.recall[d])} |" for d in DECISIONS),
+    ]
+
+
+def summary_markdown(results: EvalResults) -> str:
+    """A readable summary of an evaluation run."""
+    m = results.metrics
+    lines = [
+        "# Evaluation results",
+        "",
+        f"{m.tickets} tickets, {m.auto_replies} auto-replies, {m.correct_auto_replies} correct.",
+        "",
+        "## Headline",
+        "",
+        *headline_rows(m, results.intervals),
+        "",
+        "## Routing",
+        "",
+        *routing_rows(m),
         "",
         f"Escalation recall: {pct(m.escalation_recall)}",
         "",
