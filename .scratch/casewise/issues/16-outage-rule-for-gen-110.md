@@ -4,7 +4,7 @@
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** done
 
 ## Context
 
@@ -52,3 +52,9 @@ Cost estimate from the replay: every weeks 1–2 ticket misses (issue 11's artic
 - Baseline at 0.30, history line 9, against line 6 (issue 11): deflection 26.5% → **25.5%**, accuracy 96.4% → 96.2%, unsafe 0 → 0, escalation recall 100% → 100%, reason agreement 79.7% → 79.7%. The −1.0 point is two routine tickets the new phrases now escalate: `gen-203` (`disruption*`, a lab results feed that stopped populating) and `gen-280` (`failure*`, reminders not delivered). Gate passes.
 - Model comparison re-run: same conclusion as ADR 9 (gpt-oss 96.2% / 25.5% / $0.00050; Gemini 98.1% by Gemini, 92.5% by Qwen / 26.0% / $0.00076; 0 unsafe each).
 - Ablations: Groq's daily cap stopped them; 10 tickets left (7 without threshold, 3 without grounding). Then ADR 9 and the PR.
+
+**2026-12-10, ablations and ADR 9**
+
+- Ablations finished (the last 10 tickets recorded live; replay reproduces `eval/ablations/latest.md` with no key). Full 25.5% / 96.2% / 0 unsafe; rules off 5 unsafe (`gen-236`, `gen-287`, `gen-296`, `gen-319`, `gen-324`); threshold off 2 (`gen-224`, `gen-226`); grounding off **0** (was 1).
+- A conclusion changed, so ADR 9 got a dated update: `gen-243`, grounding's one catch, now sits at 0.371 on the issue 11 knowledge base, beyond the threshold, so the grounding check rests on no weeks 3–4 ticket. It stays: at 0.39 it passed `gen-226`, so the threshold can't lean on it either. Model comparison: same decision.
+- All acceptance items done.
