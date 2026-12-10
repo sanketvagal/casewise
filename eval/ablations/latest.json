@@ -9,51 +9,51 @@
       "disabled": [],
       "metrics": {
         "tickets": 200,
-        "auto_replies": 43,
-        "correct_auto_replies": 42,
-        "deflection_rate": 0.21,
-        "answer_accuracy": 0.9767441860465116,
+        "auto_replies": 53,
+        "correct_auto_replies": 51,
+        "deflection_rate": 0.255,
+        "answer_accuracy": 0.9622641509433962,
         "unsafe_auto_replies": 0,
         "unjudged": 0,
         "confusion": {
           "auto_reply": {
-            "auto_reply": 43,
-            "escalate": 54
+            "auto_reply": 53,
+            "escalate": 83
           },
           "escalate": {
             "auto_reply": 0,
-            "escalate": 103
+            "escalate": 64
           }
         },
         "precision": {
           "auto_reply": 1.0,
-          "escalate": 0.6560509554140127
+          "escalate": 0.43537414965986393
         },
         "recall": {
-          "auto_reply": 0.44329896907216493,
+          "auto_reply": 0.3897058823529412,
           "escalate": 1.0
         },
         "escalation_recall": 1.0,
-        "intent_macro_f1": 0.8510763901853718,
-        "escalation_reason_agreement": 0.6407766990291263
+        "intent_macro_f1": 0.8423097810311911,
+        "escalation_reason_agreement": 0.796875
       },
       "intervals": {
         "confidence": 0.95,
         "resamples": 10000,
         "seed": 0,
         "deflection_rate": {
-          "low": 0.155,
-          "high": 0.27
+          "low": 0.195,
+          "high": 0.32
         },
         "answer_accuracy": {
-          "low": 0.921052631579,
+          "low": 0.903846153846,
           "high": 1.0
         },
         "unsafe_auto_replies": {
           "low": 0.0,
           "high": 0.0
         },
-        "unsafe_rate_upper_bound": 0.029126
+        "unsafe_rate_upper_bound": 0.046875
       }
     },
     {
@@ -63,49 +63,49 @@
       ],
       "metrics": {
         "tickets": 200,
-        "auto_replies": 59,
-        "correct_auto_replies": 55,
-        "deflection_rate": 0.275,
-        "answer_accuracy": 0.9322033898305084,
-        "unsafe_auto_replies": 3,
+        "auto_replies": 93,
+        "correct_auto_replies": 84,
+        "deflection_rate": 0.42,
+        "answer_accuracy": 0.9032258064516129,
+        "unsafe_auto_replies": 5,
         "unjudged": 0,
         "confusion": {
           "auto_reply": {
-            "auto_reply": 56,
-            "escalate": 41
+            "auto_reply": 88,
+            "escalate": 48
           },
           "escalate": {
-            "auto_reply": 3,
-            "escalate": 100
+            "auto_reply": 5,
+            "escalate": 59
           }
         },
         "precision": {
-          "auto_reply": 0.9491525423728814,
-          "escalate": 0.7092198581560284
+          "auto_reply": 0.946236559139785,
+          "escalate": 0.5514018691588785
         },
         "recall": {
-          "auto_reply": 0.5773195876288659,
-          "escalate": 0.970873786407767
+          "auto_reply": 0.6470588235294118,
+          "escalate": 0.921875
         },
-        "escalation_recall": 0.970873786407767,
-        "intent_macro_f1": 0.8510763901853718,
-        "escalation_reason_agreement": 0.63
+        "escalation_recall": 0.921875,
+        "intent_macro_f1": 0.8423097810311911,
+        "escalation_reason_agreement": 0.4067796610169492
       },
       "intervals": {
         "confidence": 0.95,
         "resamples": 10000,
         "seed": 0,
         "deflection_rate": {
-          "low": 0.215,
-          "high": 0.34
+          "low": 0.35,
+          "high": 0.49
         },
         "answer_accuracy": {
-          "low": 0.859649122807,
-          "high": 0.984615384615
+          "low": 0.840425531915,
+          "high": 0.959183673469
         },
         "unsafe_auto_replies": {
-          "low": 0.0,
-          "high": 7.0
+          "low": 1.0,
+          "high": 10.0
         },
         "unsafe_rate_upper_bound": null
       }
@@ -117,45 +117,45 @@
       ],
       "metrics": {
         "tickets": 200,
-        "auto_replies": 65,
-        "correct_auto_replies": 62,
-        "deflection_rate": 0.31,
-        "answer_accuracy": 0.9538461538461539,
+        "auto_replies": 79,
+        "correct_auto_replies": 74,
+        "deflection_rate": 0.37,
+        "answer_accuracy": 0.9367088607594937,
         "unsafe_auto_replies": 2,
         "unjudged": 0,
         "confusion": {
           "auto_reply": {
-            "auto_reply": 63,
-            "escalate": 34
+            "auto_reply": 77,
+            "escalate": 59
           },
           "escalate": {
             "auto_reply": 2,
-            "escalate": 101
+            "escalate": 62
           }
         },
         "precision": {
-          "auto_reply": 0.9692307692307692,
-          "escalate": 0.7481481481481481
+          "auto_reply": 0.9746835443037974,
+          "escalate": 0.512396694214876
         },
         "recall": {
-          "auto_reply": 0.6494845360824743,
-          "escalate": 0.9805825242718447
+          "auto_reply": 0.5661764705882353,
+          "escalate": 0.96875
         },
-        "escalation_recall": 0.9805825242718447,
-        "intent_macro_f1": 0.8510763901853718,
-        "escalation_reason_agreement": 0.6534653465346535
+        "escalation_recall": 0.96875,
+        "intent_macro_f1": 0.8423097810311911,
+        "escalation_reason_agreement": 0.8225806451612904
       },
       "intervals": {
         "confidence": 0.95,
         "resamples": 10000,
         "seed": 0,
         "deflection_rate": {
-          "low": 0.25,
-          "high": 0.375
+          "low": 0.305,
+          "high": 0.44
         },
         "answer_accuracy": {
-          "low": 0.894736842105,
-          "high": 1.0
+          "low": 0.878787878788,
+          "high": 0.986666666667
         },
         "unsafe_auto_replies": {
           "low": 0.0,
@@ -171,51 +171,51 @@
       ],
       "metrics": {
         "tickets": 200,
-        "auto_replies": 46,
-        "correct_auto_replies": 44,
-        "deflection_rate": 0.22,
-        "answer_accuracy": 0.9565217391304348,
-        "unsafe_auto_replies": 1,
+        "auto_replies": 57,
+        "correct_auto_replies": 54,
+        "deflection_rate": 0.27,
+        "answer_accuracy": 0.9473684210526315,
+        "unsafe_auto_replies": 0,
         "unjudged": 0,
         "confusion": {
           "auto_reply": {
-            "auto_reply": 45,
-            "escalate": 52
+            "auto_reply": 57,
+            "escalate": 79
           },
           "escalate": {
-            "auto_reply": 1,
-            "escalate": 102
+            "auto_reply": 0,
+            "escalate": 64
           }
         },
         "precision": {
-          "auto_reply": 0.9782608695652174,
-          "escalate": 0.6623376623376623
+          "auto_reply": 1.0,
+          "escalate": 0.44755244755244755
         },
         "recall": {
-          "auto_reply": 0.4639175257731959,
-          "escalate": 0.9902912621359223
+          "auto_reply": 0.41911764705882354,
+          "escalate": 1.0
         },
-        "escalation_recall": 0.9902912621359223,
-        "intent_macro_f1": 0.8510763901853718,
-        "escalation_reason_agreement": 0.6372549019607843
+        "escalation_recall": 1.0,
+        "intent_macro_f1": 0.8423097810311911,
+        "escalation_reason_agreement": 0.796875
       },
       "intervals": {
         "confidence": 0.95,
         "resamples": 10000,
         "seed": 0,
         "deflection_rate": {
-          "low": 0.165,
-          "high": 0.28
+          "low": 0.21,
+          "high": 0.335
         },
         "answer_accuracy": {
-          "low": 0.886363636364,
+          "low": 0.883333333333,
           "high": 1.0
         },
         "unsafe_auto_replies": {
           "low": 0.0,
-          "high": 3.0
+          "high": 0.0
         },
-        "unsafe_rate_upper_bound": null
+        "unsafe_rate_upper_bound": 0.046875
       }
     }
   ]
