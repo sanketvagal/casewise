@@ -96,15 +96,9 @@ def _with_ci(value: float, low: float, high: float) -> str:
     return f"{pct(value)} ({pct(low)} – {pct(high)})"
 
 
-def ablations_markdown(result: AblationResult) -> str:
-    full = next(row for row in result.rows if row.name == FULL).metrics
+def ablations_table(result: AblationResult) -> list[str]:
+    """One row per configuration, as a Markdown table."""
     lines = [
-        "# Ablations",
-        "",
-        f"`{result.tickets}`, {full.tickets} tickets. Triage `{result.chat_model}`, judge "
-        f"`{result.judge_model}`, threshold {result.distance_threshold}. Each row turns off "
-        "one component of the full system. See ADR 9.",
-        "",
         "| Configuration | Deflection (95% CI) | Answer accuracy (95% CI) | Unsafe auto-replies "
         "| Escalation recall | Auto-replies |",
         "| --- | --- | --- | ---: | ---: | ---: |",
@@ -117,6 +111,20 @@ def ablations_markdown(result: AblationResult) -> str:
             f"| {_with_ci(m.answer_accuracy, ci.answer_accuracy.low, ci.answer_accuracy.high)} "
             f"| {m.unsafe_auto_replies} | {pct(m.escalation_recall)} | {m.auto_replies} |"
         )
+    return lines
+
+
+def ablations_markdown(result: AblationResult) -> str:
+    full = next(row for row in result.rows if row.name == FULL).metrics
+    lines = [
+        "# Ablations",
+        "",
+        f"`{result.tickets}`, {full.tickets} tickets. Triage `{result.chat_model}`, judge "
+        f"`{result.judge_model}`, threshold {result.distance_threshold}. Each row turns off "
+        "one component of the full system. See ADR 9.",
+        "",
+        *ablations_table(result),
+    ]
     ci = result.rows[0].intervals
     lines += [
         "",

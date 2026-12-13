@@ -4,17 +4,17 @@
 
 **Blocked by:** 08, 09, 11, 13
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The README opens with "casewise: safety-first LLM triage for clinical SaaS support, with evals that prove it." and the three headline numbers with confidence intervals
-- [ ] Includes the ML, ablation, model-comparison and before-and-after tables
-- [ ] Includes a triage-graph diagram
-- [ ] Includes an honest description of the synthetic data, labels-first generation and simulated gaps
-- [ ] "Built AI-native" section: what AI tools did, what the author decided, and where the author overruled the AI
-- [ ] Includes the demo link and an index linking every ADR
-- [ ] A CI check fails when the README numbers don't match the latest results history
-- [ ] CLAUDE.md is committed
-- [ ] Doesn't name or frame the project around any single company
+- [x] The README opens with "casewise: safety-first LLM triage for clinical SaaS support, with evals that prove it." and the three headline numbers with confidence intervals
+- [x] Includes the ML, ablation, model-comparison and before-and-after tables
+- [x] Includes a triage-graph diagram
+- [x] Includes an honest description of the synthetic data, labels-first generation and simulated gaps
+- [x] "Built AI-native" section: what AI tools did, what the author decided, and where the author overruled the AI
+- [x] Includes the demo link and an index linking every ADR
+- [x] A CI check fails when the README numbers don't match the latest results history
+- [x] CLAUDE.md is committed
+- [x] Doesn't name or frame the project around any single company
 
 ## Comments
 
@@ -32,3 +32,10 @@ Order: finish issue 16 first (remaining ablations, ADR 9, PR), then 14, then tri
 8. **Built AI-native:** names the tools (Claude Code with the grill / triage / ADR / TDD skill workflow; Gemini for generation and judging; Groq gpt-oss for triage; Qwen as second judge). Claude drafts it only from evidence (ADRs, issue comments, git history), each claim with its source; the author approves or strikes every line before it is committed. No invented overrule stories.
 9. **No-company check:** one manual grep of the README at review time, no CI blocklist.
 10. **Branching:** 14 branches from `main` after 16 merges; stack on `16-outage-rule` only if the merge is delayed.
+
+**2026-12-12, wrap-up decisions**
+
+- **No "overruled the AI" heading.** The record (ADRs, issue comments, git history) shows no overrule, and invented stories are ruled out (decision 8), so the heading was dropped. What the author decided stays, each line with its source.
+- **Built AI-native approved line by line** against its sources. Two claims were narrowed: grilling sessions are recorded from issue 08 on (05–07 say "settled with the author before coding"), and "every issue" became "each issue from 05 on".
+- **No-company check:** the README grep found no company or brand names other than the tools used.
+- **Next:** triage 17. Record 15 before 17 lands if the video should match the README's numbers.

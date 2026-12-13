@@ -169,17 +169,12 @@ def _ci(interval: Interval) -> str:
     return f"{pct(interval.low)} – {pct(interval.high)}"
 
 
-def before_after_markdown(r: BeforeAfter) -> str:
+def before_after_table(r: BeforeAfter) -> list[str]:
+    """Both sides' headline numbers, then the paired change in deflection."""
     b, a = r.before, r.after
     bi, ai = b.intervals, a.intervals
     level = f"{r.confidence:.0%}"
-    lines = [
-        "# Before and after closing the gaps",
-        "",
-        f"`{r.tickets}`, {a.metrics.tickets} tickets, the same thresholds and prompts on both "
-        f"sides. Before: `{b.kb_dir}`. After: `{a.kb_dir}`, with the articles the weeks 1–2 "
-        "insights report called for (ADR 12).",
-        "",
+    return [
         f"| Metric | Before | {level} CI | After | {level} CI |",
         "| --- | --- | --- | --- | --- |",
         f"| Deflection rate | {pct(b.metrics.deflection_rate)} | {_ci(bi.deflection_rate)} "
@@ -198,6 +193,19 @@ def before_after_markdown(r: BeforeAfter) -> str:
         f"{_points(r.deflection_change_interval.high)}). Paired percentile bootstrap: each of "
         f"{r.resamples:,} resamples (seed {r.seed}) draws tickets once and scores both runs "
         "on them.",
+    ]
+
+
+def before_after_markdown(r: BeforeAfter) -> str:
+    b, a = r.before, r.after
+    lines = [
+        "# Before and after closing the gaps",
+        "",
+        f"`{r.tickets}`, {a.metrics.tickets} tickets, the same thresholds and prompts on both "
+        f"sides. Before: `{b.kb_dir}`. After: `{a.kb_dir}`, with the articles the weeks 1–2 "
+        "insights report called for (ADR 12).",
+        "",
+        *before_after_table(r),
         "",
         "Labels follow the knowledge base each side runs on (ADR 12): a ticket on a topic "
         "that now has an article counts as answerable, unless a safety rule applies.",
