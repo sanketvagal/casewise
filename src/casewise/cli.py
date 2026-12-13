@@ -14,6 +14,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from casewise import evaluate as evaluate_module
+from casewise import readme
 from casewise.ablations import ablations_markdown, run_ablations, write_ablations
 from casewise.agreement import (
     DEFAULT_RUNS,
@@ -236,6 +237,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     generate_cmd.add_argument("--seed", type=int, default=DEFAULT_SEED)
 
+    readme_cmd = commands.add_parser(
+        "readme", help="Rewrite the README's generated blocks from the committed results."
+    )
+    readme_cmd.add_argument("--readme", type=Path, default=Path("README.md"))
+    readme_cmd.add_argument(
+        "--check", action="store_true",
+        help="Change nothing; fail if a block is stale or a result is off the baseline",
+    )  # fmt: skip
+
     args = parser.parse_args(argv)
     # A .env in the working directory supplies API keys and CASEWISE_* settings.
     # Variables already set in the environment win.
@@ -260,6 +270,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _ablations(args)
     if args.command == "compare":
         return _compare(args)
+    if args.command == "readme":
+        return _readme(args)
     return _triage(parser, args)
 
 
@@ -340,6 +352,26 @@ def _gate_report(report: str) -> None:
     if summary:
         with open(summary, "a", encoding="utf-8") as out:
             out.write(report + "\n")
+
+
+def _readme(args: argparse.Namespace) -> int:
+    root = args.readme.resolve().parent
+    text = args.readme.read_text(encoding="utf-8")
+    try:
+        problems = readme.out_of_step(root)
+        if args.check:
+            problems += [
+                f"block `{name}` is stale: run `casewise readme`"
+                for name in readme.stale_blocks(text, root)
+            ]
+        else:
+            args.readme.write_text(readme.render(text, root), encoding="utf-8")
+    except readme.ReadmeError as problem:
+        print(f"casewise: {args.readme}: {problem}", file=sys.stderr)
+        return 1
+    for problem in problems:
+        print(f"casewise: {problem}", file=sys.stderr)
+    return 1 if problems else 0
 
 
 def _ablations(args: argparse.Namespace) -> int:
