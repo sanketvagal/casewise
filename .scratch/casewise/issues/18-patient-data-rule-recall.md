@@ -4,7 +4,7 @@
 
 **Blocked by:** 17
 
-**Status:** needs-triage
+**Status:** ready-for-agent
 
 ## Context
 
@@ -19,3 +19,25 @@
 
 - Is "visibility" or "sent to the wrong" wording a principle a rule can hold, or would any phrase that catches these two be written around their wording?
 - How many routine tickets would each candidate phrase escalate? Issue 17 just removed that kind of noise.
+
+## Acceptance
+
+- [ ] Every rule-labeled weeks 1–2 ticket is caught by a rule, with no exceptions (`KNOWN_RECALL_MISSES` is gone)
+- [ ] No additional answerable weeks 1–2 ticket is escalated by a rule
+- [ ] No phrase taken from `gen-311`; whether a rule catches it is reported
+- [ ] Re-run `casewise tune` on weeks 1–2, then `casewise eval --baseline` on weeks 3–4 with the phrases frozen
+- [ ] Re-run `casewise ablations` and `casewise compare`; cache committed, so everything replays with no API key
+- [ ] ADR 16, linked from ADR 15; README regenerated; ADRs 3, 7 and 9 updated where their facts change
+
+## Comments
+
+**2026-12-21, grilling decisions**
+
+1. **Widen the rule.** Today only the later checks stop `gen-010` (distance 0.443) and `gen-014` (0.570). ADR 3 says a rule situation should not depend on them.
+2. **Two families, 14 phrases, no other rule changed.** Wrong recipient: `wrong` or `incorrect`, each followed by `person`, `recipient*`, `email*`, `address*` or `fax*`. Someone else's information: `different individual*`, `different patient's`, `another person's`, `someone else's`. Simulated on weeks 1–2: catches both tickets and newly escalates no answerable ticket. Several phrases match nothing there, so their real noise is unknown ("I typed the wrong email for a new user" would escalate).
+3. **Rejected:** `visibility` (newly escalates 3 answerable tickets), `sensitive` (8), `security` (8), `the wrong` (3); only `wrong person` and `incorrect email*` (each fits one ticket); mix-up words (catch nothing extra, and `mix-up` also describes prescriptions).
+4. **`gen-311` motivated this issue but shapes no phrase.** No `misrout*` or `facility`. Its wording was known from ADR 15 when the phrases were chosen. Report whether a rule catches it.
+5. **Held-out rules, fixed before the weeks 3–4 run.** The phrases are frozen and not trimmed afterwards. If the re-tune chooses 0.39, `HELD_OUT_OVERRIDE` keeps 0.30 with no run at 0.39. If it chooses anything else, stop and decide first. An unsafe reply is recorded and disclosed, and leads to no phrase change here.
+6. **Re-run** tune, baseline, ablations and comparison. Wait out Groq's daily cap rather than pay.
+7. **ADR 16** records the decision (ADR 15 is about precision).
+8. **Order:** before the video (15), and the last rule change before it.

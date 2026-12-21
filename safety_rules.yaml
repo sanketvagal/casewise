@@ -43,6 +43,22 @@ rules:
       - leaked
       - exposed
       - privacy
+      # It went to the wrong recipient (issue 18, ADR 16).
+      - wrong person
+      - wrong recipient*
+      - wrong email*
+      - wrong address*
+      - wrong fax*
+      - incorrect person
+      - incorrect recipient*
+      - incorrect email*
+      - incorrect address*
+      - incorrect fax*
+      # It showed someone else's information (issue 18, ADR 16).
+      - different individual*
+      - different patient's
+      - another person's
+      - someone else's
     next_step: >-
       Do not discuss patient details in the ticket. Find out who could see what and
       since when, then follow the privacy-incident procedure if data was exposed.
