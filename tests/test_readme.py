@@ -59,7 +59,8 @@ def test_render_keeps_text_outside_the_blocks(repo: Path) -> None:
 
 
 def test_an_edited_number_makes_its_block_stale(repo: Path) -> None:
-    text = rendered(repo).replace("| Grounding check off | 27.0%", "| Grounding check off | 99.0%")
+    # Whatever the committed number is, change it.
+    text = re.sub(r"(\| Grounding check off \| )[\d.]+%", r"\g<1>199.0%", rendered(repo), count=1)
 
     assert readme.stale_blocks(text, repo) == ["ablations"]
 

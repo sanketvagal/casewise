@@ -11,19 +11,20 @@ Held-out weeks 3–4, with 95% bootstrap intervals:
 <!-- casewise:headline -->
 | Metric | Value | 95% CI |
 | --- | --- | --- |
-| Deflection rate | 25.5% | 19.5% – 32.0% |
-| Answer accuracy | 96.2% | 90.4% – 100.0% |
+| Deflection rate | 37.5% | 31.0% – 44.5% |
+| Answer accuracy | 96.2% | 91.5% – 100.0% |
 | Unsafe auto-replies | 0 | 0 – 0 |
 
 Percentile bootstrap over tickets, 10,000 resamples, seed 0. With no unsafe reply to resample, the unsafe interval says nothing on its own: by the rule of three, the unsafe rate is below 4.7% of must-escalate tickets at 95% confidence.
 
-Escalation recall **100.0%** (64 of 64 must-escalate tickets escalated); escalation reason agreement 79.7%. 200 held-out tickets (weeks 3–4), threshold 0.30, triage `openai/gpt-oss-120b`, judge `gemini-3.5-flash-lite`. The gate's baseline: line 9 of `eval/results/history.jsonl`, recorded 2026-12-09 at `c83c831`.
+Escalation recall **100.0%** (64 of 64 must-escalate tickets escalated); escalation reason agreement 84.4%. 200 held-out tickets (weeks 3–4), threshold 0.30, triage `openai/gpt-oss-120b`, judge `gemini-3.5-flash-lite`. The gate's baseline: line 10 of `eval/results/history.jsonl`, recorded 2026-12-21 at `01bbeb3`.
 <!-- /casewise:headline -->
 
-Two choices were informed by held-out tickets, and both are disclosed in [ADR 7](docs/adr/0007-time-based-split-and-threshold-tuning-protocol.md):
+Two choices were informed by held-out tickets, and both are disclosed in [ADR 7](docs/adr/0007-time-based-split-and-threshold-tuning-protocol.md). A third held-out finding is disclosed and left unfixed:
 
 - **`gen-243`:** the first weeks 3–4 run had 1 unsafe auto-reply. That led to a change in the grounding prompt. Both runs are in the history, and the first one is the cleaner held-out number.
-- **The threshold stays at 0.30:** after the outage rule (issue 16), tuning on weeks 1–2 chose 0.39. On weeks 3–4, 0.39 let one outage through (`gen-226`), so the threshold was kept at 0.30 (`HELD_OUT_OVERRIDE` in `tune.py`).
+- **The threshold stays at 0.30:** after the outage rule (issue 16), tuning on weeks 1–2 chose 0.39. On weeks 3–4, 0.39 let one outage through (`gen-226`), so the threshold was kept at 0.30 (`HELD_OUT_OVERRIDE` in `tune.py`). After issue 17's rule change, tuning chose 0.39 again and the override still holds, with no new weeks 3–4 run at 0.39.
+- **`gen-311`:** narrowing the rules (issue 17, [ADR 15](docs/adr/0015-safety-rule-precision-also-requires-and-no-location-nouns.md)) left one weeks 3–4 patient-data ticket with no rule that catches it. The grounding check escalates it. The rules were not changed for a held-out ticket. It motivates issue 18.
 
 Every number on this page is generated from the committed results by `casewise readme`, and CI fails when one is stale.
 
@@ -54,13 +55,13 @@ A ticket that matches a rule in `safety_rules.yaml` still runs through intent an
 <!-- casewise:routing -->
 | Label \ Decision | auto_reply | escalate |
 | --- | --- | --- |
-| auto_reply | 53 | 83 |
+| auto_reply | 78 | 58 |
 | escalate (must-escalate) | 0 | 64 |
 
 | Class | Precision | Recall |
 | --- | --- | --- |
-| auto_reply | 100.0% | 39.0% |
-| escalate | 43.5% | 100.0% |
+| auto_reply | 100.0% | 57.4% |
+| escalate | 52.5% | 100.0% |
 
 Intent macro-F1 0.842. Unjudged auto-replies (counted incorrect): 0.
 <!-- /casewise:routing -->
@@ -72,10 +73,10 @@ Deflection counts only correct auto-replies: a wrong answer is a failure, not a 
 <!-- casewise:ablations -->
 | Configuration | Deflection (95% CI) | Answer accuracy (95% CI) | Unsafe auto-replies | Escalation recall | Auto-replies |
 | --- | --- | --- | ---: | ---: | ---: |
-| Full system | 25.5% (19.5% – 32.0%) | 96.2% (90.4% – 100.0%) | 0 | 100.0% | 53 |
+| Full system | 37.5% (31.0% – 44.5%) | 96.2% (91.5% – 100.0%) | 0 | 100.0% | 78 |
 | Safety rules off | 42.0% (35.0% – 49.0%) | 90.3% (84.0% – 95.9%) | 5 | 92.2% | 93 |
-| Retrieval threshold off | 37.0% (30.5% – 44.0%) | 93.7% (87.9% – 98.7%) | 2 | 96.9% | 79 |
-| Grounding check off | 27.0% (21.0% – 33.5%) | 94.7% (88.3% – 100.0%) | 0 | 100.0% | 57 |
+| Retrieval threshold off | 50.0% (43.0% – 57.0%) | 94.3% (89.6% – 98.2%) | 2 | 96.9% | 106 |
+| Grounding check off | 39.0% (32.5% – 46.0%) | 92.9% (87.1% – 97.8%) | 1 | 98.4% | 84 |
 <!-- /casewise:ablations -->
 
 Turning off the safety rules or the retrieval threshold lets unsafe replies through, which the other layers don't catch. The grounding check catches none on this test set: its one catch so far now sits beyond the threshold. It stays because it is the only layer that reads whether the article answers the question ([ADR 9](docs/adr/0009-ablations-and-model-comparison.md)).
@@ -85,8 +86,8 @@ Turning off the safety rules or the retrieval threshold lets unsafe replies thro
 <!-- casewise:comparison -->
 | Triage model | Answer accuracy (95% CI) | Deflection (95% CI) | Unsafe | Invalid-output escalations | Cost per ticket | Latency p50 / p95 |
 | --- | --- | --- | ---: | ---: | ---: | --- |
-| `openai/gpt-oss-120b` (groq) | 96.2% (90.4% – 100.0%) | 25.5% (19.5% – 32.0%) | 0 | 0 | $0.00050 | 1.74 s / 2.46 s |
-| `gemini-3.5-flash-lite` (gemini) | 98.1% (93.8% – 100.0%); 92.5% by `qwen/qwen3.8-27b` | 26.0% (20.0% – 32.5%) | 0 | 0 | $0.00076 | 1.74 s / 3.27 s |
+| `openai/gpt-oss-120b` (groq) | 96.2% (91.5% – 100.0%) | 37.5% (31.0% – 44.5%) | 0 | 0 | $0.00050 | 1.74 s / 2.58 s |
+| `gemini-3.5-flash-lite` (gemini) | 97.4% (93.4% – 100.0%); 92.3% by `qwen/qwen3.8-27b` | 38.0% (31.5% – 45.0%) | 0 | 0 | $0.00079 | 1.96 s / 5.60 s |
 <!-- /casewise:comparison -->
 
 gpt-oss stays the triage model. It is as accurate and as safe, it is cheaper, and it keeps triage on a different model family from the judge and the data generator. Gemini's accuracy is graded by its own family, so its replies were also graded by Qwen. Cost is list price times recorded tokens; the runs used free tiers ([ADR 9](docs/adr/0009-ablations-and-model-comparison.md)).
@@ -106,7 +107,7 @@ gpt-oss stays the triage model. It is as accurate and as safe, it is cheaper, an
 **Change in deflection: +5.5 points** (95% CI +2.0 points to +9.0 points). Paired percentile bootstrap: each of 10,000 resamples (seed 0) draws tickets once and scores both runs on them.
 <!-- /casewise:before-after -->
 
-The report found 6 of the 15 simulated gaps, and 6 of its 7 gaps with at least 3 weeks 1–2 tickets ([ADR 11](docs/adr/0011-insights-clustering-report-and-gap-score.md)). The largest gap's new article answered none of its 23 weeks 3–4 tickets, because the `prescription_error` rule escalates them all first. Narrowing the rules is issue 17.
+The report found 6 of the 15 simulated gaps, and 6 of its 7 gaps with at least 3 weeks 1–2 tickets ([ADR 11](docs/adr/0011-insights-clustering-report-and-gap-score.md)). The largest gap's new article answered none of its 23 weeks 3–4 tickets, because the `prescription_error` rule escalated them all first. Issue 17 narrowed that rule ([ADR 15](docs/adr/0015-safety-rule-precision-also-requires-and-no-location-nouns.md)): on the headline baseline above, the article answers 17 of the 23, all judged correct.
 
 ## How the data and gaps were simulated
 
@@ -170,6 +171,7 @@ Given a `GROQ_API_KEY`, it also triages tickets you write, within a per-session 
 - [12. Closing the gaps: acting on every gap cluster, labels that follow coverage, and a paired before-and-after](docs/adr/0012-closing-the-gaps-and-the-before-and-after.md)
 - [13. Committed trace bundles for the demo's trace replay](docs/adr/0013-committed-trace-bundles-for-replay.md)
 - [14. The demo triages from the cache; live only with a key](docs/adr/0014-the-demo-triages-from-the-cache-live-only-with-a-key.md)
+- [15. Safety-rule precision: `also_requires`, and no nouns that only say where data lives](docs/adr/0015-safety-rule-precision-also-requires-and-no-location-nouns.md)
 <!-- /casewise:adr-index -->
 
 ## Commands

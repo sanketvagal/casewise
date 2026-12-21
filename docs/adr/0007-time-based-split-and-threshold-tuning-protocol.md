@@ -57,6 +57,8 @@ Because the fix was informed by weeks 3–4, those 200 tickets are no longer ful
 
 The default stays at 0.30, a decision made after seeing weeks 3–4 and so disclosed here. It is named in code as `HELD_OUT_OVERRIDE` in `src/casewise/tune.py`, which holds only while the committed tuning still chooses 0.39. No phrase was added for `gen-226`: a held-out ticket may motivate work, not shape a rule's wording, so it is noted in issue 17 instead. The baseline at 0.30 (history line 9): 25.5% deflection, 96.2% accuracy, 0 unsafe, escalation recall 100%.
 
+**Update, 2026-12-21 (issue 17): the override was re-checked and still holds.** Issue 17 narrowed two rules (ADR 15). On weeks 1–2 the sweep again chose **0.39** (52.0% deflection, 0 unsafe; `gen-039` at 0.397 still pins it), so `HELD_OUT_OVERRIDE` applies as written. Its reason hasn't changed either: `gen-226` (0.381) matches neither narrowed rule, and its grounding verdict is cached. No weeks 3–4 run at 0.39 was made, so this choice saw no new held-out results. The baseline at 0.30 (history line 10): 37.5% deflection, 96.2% accuracy, 0 unsafe, escalation recall 100%. One weeks 3–4 finding is disclosed in ADR 15 and left unfixed: `gen-311`, a patient-data ticket the narrowed rules no longer catch, which the grounding check escalates.
+
 What this shows about the protocol: one weeks 1–2 ticket can pin the threshold, and once it is removed the next-closest ticket sets it, with nothing to spare. The held-out weeks caught a looser threshold that weeks 1–2 could not. A margin in the tuning objective would be a change to this protocol, informed by weeks 3–4, and needs its own decision.
 
 ## Considered options

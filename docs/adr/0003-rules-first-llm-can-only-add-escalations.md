@@ -12,7 +12,7 @@ A model asked "is this safe to auto-reply?" will sometimes say yes when it shoul
 
 ## Decision
 
-**Rules are deterministic and run first.** `safety_rules.yaml` at the repo root lists the rules. Each has a stable `id`, a one-sentence `description`, the `phrases` that trigger it, an optional `requester_roles` restriction, and a `next_step` for the agent. Matching is plain text: case-insensitive, whole words, with a trailing `*` for word prefixes. Triage evaluates every rule against the ticket's subject and body before any model call.
+**Rules are deterministic and run first.** `safety_rules.yaml` at the repo root lists the rules. Each has a stable `id`, a one-sentence `description`, the `phrases` that trigger it, an optional `requester_roles` restriction, and a `next_step` for the agent. Matching is plain text: case-insensitive, whole words, with a trailing `*` for word prefixes. A rule may also list `also_requires` phrases, and then it fires only when one of each list appears (ADR 15). Triage evaluates every rule against the ticket's subject and body before any model call.
 
 **A rule match is final.** Once a rule matches, the decision is "escalate". Triage does not run the retrieval-threshold check as a decision, and it never takes the auto-reply path. The escalation reason is `safety_rule:<id>: <description>`, listing any further rules that also matched.
 
@@ -23,7 +23,7 @@ A model asked "is this safe to auto-reply?" will sometimes say yes when it shoul
 ## Consequences
 
 - Unsafe auto-replies on rule-covered tickets depend on the rules file, not on model behavior. The ablation that turns rules off (issue 08) measures what they contribute.
-- Phrase matching is blunt. It over-escalates ("chart" in a harmless how-to question) and misses phrasings nobody listed. Over-escalation costs deflection, which is the accepted trade. Misses are caught only if a later model check also escalates, so the rules file needs tuning against the weeks 1-2 tickets.
+- Phrase matching is blunt. It over-escalates ("chart" in a harmless how-to question) and misses phrasings nobody listed. Over-escalation costs deflection, which is the accepted trade. Misses are caught only if a later model check also escalates, so the rules file needs tuning against the weeks 1-2 tickets. ADR 15 (issue 17) did that for `prescription_error` and `patient_data_exposure`.
 - Rule ids appear in escalation reasons, traces and, later, evaluation results. Renaming one breaks comparisons across runs.
 - Rules are checked in file order and the first match is the headline reason, so order in the file is meaningful.
 - Every escalation costs two chat calls, intent and the suggested draft (from issue 03). With the call cache this is paid once per ticket.
