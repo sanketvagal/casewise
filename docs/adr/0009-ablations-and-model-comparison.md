@@ -88,6 +88,8 @@ So the earlier conclusion no longer holds as written: on this data, turning off 
 
 So every layer again stops an unsafe reply that no other layer catches. The model comparison re-run keeps gpt-oss (`eval/comparison/latest.md`): gpt-oss 96.2% accuracy, 37.5% deflection, $0.00050 per ticket; Gemini 97.4% by Gemini, 92.3% by Qwen, 38.0%, $0.00079; 0 unsafe each.
 
+**Update, 2026-12-21 (issue 18): re-run, no change.** The wider `patient_data_exposure` rule (ADR 16) changed no weeks 3–4 outcome, so both tables come out the same as for issue 17. `gen-311` still matches no rule, and grounding is still the only layer that stops it.
+
 ### Model comparison
 
 | Triage model | Answer accuracy | Deflection | Unsafe | Invalid-output escalations | Cost per ticket | Latency p50 / p95 |

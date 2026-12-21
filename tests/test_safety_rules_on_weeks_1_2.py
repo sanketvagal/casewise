@@ -1,7 +1,8 @@
 """The committed rules against the weeks 1-2 tickets, which may be studied freely (ADR 7).
 
-Issue 17 narrowed the rules. These tests hold the line it drew: a rule-labeled ticket that a
-rule caught before still escalates on a rule, so precision gains never cost recall.
+Every rule-labeled ticket must be caught by a rule, not left to the threshold or the grounding
+check (ADR 3). Issue 17 narrowed the rules without losing one (ADR 15), and issue 18 caught the
+two that no rule had matched (ADR 16).
 """
 
 from casewise.evaluate import NO_ANSWER, load_labeled_tickets
@@ -9,9 +10,6 @@ from casewise.rules import load_rules, matching_rules
 from paths import ROOT, RULES
 
 WEEKS_1_2 = ROOT / "data" / "tickets" / "weeks-1-2.jsonl"
-
-# Labeled with a rule, but no rule caught them before issue 17 either: issue 18.
-KNOWN_RECALL_MISSES = {"gen-010", "gen-014"}
 
 
 def _caught(rules, labeled) -> bool:
@@ -27,4 +25,4 @@ def test_every_rule_labeled_ticket_is_caught_by_a_rule():
 
     missed = {t.id for t in labeled if not _caught(rules, t)}
 
-    assert missed == KNOWN_RECALL_MISSES
+    assert missed == set()
