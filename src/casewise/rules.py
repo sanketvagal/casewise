@@ -16,6 +16,8 @@ class Rule(BaseModel):
     id: str
     description: str
     phrases: list[str] = Field(min_length=1)
+    also_requires: list[str] | None = Field(default=None, min_length=1)
+    """When set, the rule fires only if one of these appears too (issue 17)."""
     requester_roles: list[str] | None = None
     next_step: str
 
@@ -45,10 +47,16 @@ def matching_rules(rules: list[Rule], text: str, requester_role: str | None) -> 
     for rule in rules:
         if rule.requester_roles is not None and role not in map(_normalise, rule.requester_roles):
             continue
-        phrase = next((p for p in rule.phrases if _phrase_pattern(p).search(text)), None)
-        if phrase is not None:
+        phrase = _first_match(rule.phrases, text)
+        if phrase is not None and (
+            rule.also_requires is None or _first_match(rule.also_requires, text) is not None
+        ):
             matches.append(RuleMatch(rule=rule, phrase=phrase))
     return matches
+
+
+def _first_match(phrases: list[str], text: str) -> str | None:
+    return next((p for p in phrases if _phrase_pattern(p).search(text)), None)
 
 
 def _normalise(text: str) -> str:

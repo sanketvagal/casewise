@@ -77,6 +77,18 @@ NEAR_MISSES = [
     ("patient_data_exposure", "front desk", "How do I move a patient appointment to next week?"),
     # "subscription" is not a prescription.
     ("prescription_error", "practice admin", "Where do I see our subscription renewal date?"),
+    # A how-to question about medications: nothing went wrong (issue 17).
+    (
+        "prescription_error",
+        "physician",
+        "How do I swap a prescribed medication when the pharmacy says it is out of stock?",
+    ),
+    # Charts are where patient data lives, not a sign it was exposed (issue 17).
+    (
+        "patient_data_exposure",
+        "front desk",
+        "How do I attach a scanned outside lab report to a patient's chart?",
+    ),
     # A routine billing question, not a dispute.
     ("billing_dispute", "biller", "Where can I download last month's invoice?"),
     # One person locked out is not an outage.
@@ -165,3 +177,57 @@ def test_a_rules_file_with_a_repeated_id_is_rejected(settings, tmp_path):
 
     with pytest.raises(ValueError, match="twin"):
         triage(Ticket(subject="s", body="b"), gateway=willing_gateway(), settings=custom)
+
+
+def _settings_with_rules(settings, rules_file):
+    return Settings(
+        trace_dir=settings.trace_dir,
+        cache_dir=settings.cache_dir,
+        kb_dir=FIXTURE_KB,
+        rules_path=rules_file,
+    )
+
+
+@pytest.mark.parametrize(
+    ("body", "fires"),
+    [
+        ("The prescription went to the wrong pharmacy.", True),
+        ("How do I send a prescription to a new pharmacy?", False),
+        ("Something is wrong with my appointment list.", False),
+    ],
+)
+def test_a_rule_with_also_requires_fires_only_when_both_lists_match(
+    settings, tmp_path, body, fires
+):
+    rules_file = tmp_path / "rules.yaml"
+    rules_file.write_text(
+        """
+rules:
+  - id: prescription_problem
+    description: d
+    phrases: [prescri*]
+    also_requires: [wrong, error*]
+    next_step: n
+"""
+    )
+    ticket = Ticket(subject="Help needed", body=body)
+
+    result = triage(
+        ticket, gateway=willing_gateway(), settings=_settings_with_rules(settings, rules_file)
+    )
+
+    assert ("safety_rule:prescription_problem" in (result.escalation_reason or "")) is fires
+
+
+def test_also_requires_must_not_be_empty(settings, tmp_path):
+    rules_file = tmp_path / "rules.yaml"
+    rules_file.write_text(
+        "rules:\n  - {id: r, description: d, phrases: [x], also_requires: [], next_step: n}\n"
+    )
+
+    with pytest.raises(ValueError, match="also_requires"):
+        triage(
+            Ticket(subject="s", body="x"),
+            gateway=willing_gateway(),
+            settings=_settings_with_rules(settings, rules_file),
+        )

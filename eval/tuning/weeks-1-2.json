@@ -151,766 +151,766 @@
     },
     {
       "threshold": 0.16,
-      "auto_replies": 3,
+      "auto_replies": 4,
       "correct_auto_replies": 3,
       "deflection_rate": 0.015,
-      "answer_accuracy": 1.0,
+      "answer_accuracy": 0.75,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.17,
-      "auto_replies": 3,
-      "correct_auto_replies": 3,
-      "deflection_rate": 0.015,
-      "answer_accuracy": 1.0,
+      "auto_replies": 5,
+      "correct_auto_replies": 4,
+      "deflection_rate": 0.02,
+      "answer_accuracy": 0.8,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.18,
-      "auto_replies": 3,
-      "correct_auto_replies": 3,
-      "deflection_rate": 0.015,
-      "answer_accuracy": 1.0,
+      "auto_replies": 6,
+      "correct_auto_replies": 5,
+      "deflection_rate": 0.025,
+      "answer_accuracy": 0.8333333333333334,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.19,
-      "auto_replies": 8,
-      "correct_auto_replies": 7,
-      "deflection_rate": 0.035,
-      "answer_accuracy": 0.875,
+      "auto_replies": 12,
+      "correct_auto_replies": 10,
+      "deflection_rate": 0.05,
+      "answer_accuracy": 0.8333333333333334,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.2,
-      "auto_replies": 10,
-      "correct_auto_replies": 9,
-      "deflection_rate": 0.045,
-      "answer_accuracy": 0.9,
+      "auto_replies": 15,
+      "correct_auto_replies": 13,
+      "deflection_rate": 0.065,
+      "answer_accuracy": 0.8666666666666667,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.21,
-      "auto_replies": 13,
-      "correct_auto_replies": 11,
-      "deflection_rate": 0.055,
-      "answer_accuracy": 0.8461538461538461,
+      "auto_replies": 21,
+      "correct_auto_replies": 18,
+      "deflection_rate": 0.09,
+      "answer_accuracy": 0.8571428571428571,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.22,
-      "auto_replies": 16,
-      "correct_auto_replies": 13,
-      "deflection_rate": 0.065,
-      "answer_accuracy": 0.8125,
+      "auto_replies": 28,
+      "correct_auto_replies": 23,
+      "deflection_rate": 0.115,
+      "answer_accuracy": 0.8214285714285714,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.23,
-      "auto_replies": 23,
-      "correct_auto_replies": 20,
-      "deflection_rate": 0.1,
-      "answer_accuracy": 0.8695652173913043,
+      "auto_replies": 37,
+      "correct_auto_replies": 32,
+      "deflection_rate": 0.16,
+      "answer_accuracy": 0.8648648648648649,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.24,
-      "auto_replies": 25,
-      "correct_auto_replies": 22,
-      "deflection_rate": 0.11,
-      "answer_accuracy": 0.88,
+      "auto_replies": 40,
+      "correct_auto_replies": 35,
+      "deflection_rate": 0.175,
+      "answer_accuracy": 0.875,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.25,
-      "auto_replies": 32,
-      "correct_auto_replies": 28,
-      "deflection_rate": 0.14,
+      "auto_replies": 48,
+      "correct_auto_replies": 42,
+      "deflection_rate": 0.21,
       "answer_accuracy": 0.875,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.26,
-      "auto_replies": 37,
-      "correct_auto_replies": 33,
-      "deflection_rate": 0.165,
-      "answer_accuracy": 0.8918918918918919,
+      "auto_replies": 57,
+      "correct_auto_replies": 51,
+      "deflection_rate": 0.255,
+      "answer_accuracy": 0.8947368421052632,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.27,
-      "auto_replies": 43,
-      "correct_auto_replies": 39,
-      "deflection_rate": 0.195,
-      "answer_accuracy": 0.9069767441860465,
+      "auto_replies": 64,
+      "correct_auto_replies": 58,
+      "deflection_rate": 0.29,
+      "answer_accuracy": 0.90625,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.28,
-      "auto_replies": 51,
-      "correct_auto_replies": 46,
-      "deflection_rate": 0.23,
-      "answer_accuracy": 0.9019607843137255,
+      "auto_replies": 73,
+      "correct_auto_replies": 66,
+      "deflection_rate": 0.33,
+      "answer_accuracy": 0.9041095890410958,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.29,
-      "auto_replies": 58,
-      "correct_auto_replies": 53,
-      "deflection_rate": 0.265,
-      "answer_accuracy": 0.9137931034482759,
+      "auto_replies": 83,
+      "correct_auto_replies": 75,
+      "deflection_rate": 0.375,
+      "answer_accuracy": 0.9036144578313253,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.3,
-      "auto_replies": 63,
-      "correct_auto_replies": 58,
-      "deflection_rate": 0.29,
-      "answer_accuracy": 0.9206349206349206,
+      "auto_replies": 88,
+      "correct_auto_replies": 80,
+      "deflection_rate": 0.4,
+      "answer_accuracy": 0.9090909090909091,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.31,
-      "auto_replies": 69,
-      "correct_auto_replies": 64,
-      "deflection_rate": 0.32,
-      "answer_accuracy": 0.927536231884058,
+      "auto_replies": 94,
+      "correct_auto_replies": 86,
+      "deflection_rate": 0.43,
+      "answer_accuracy": 0.9148936170212766,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.32,
-      "auto_replies": 71,
-      "correct_auto_replies": 66,
-      "deflection_rate": 0.33,
-      "answer_accuracy": 0.9295774647887324,
+      "auto_replies": 97,
+      "correct_auto_replies": 89,
+      "deflection_rate": 0.445,
+      "answer_accuracy": 0.9175257731958762,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.33,
-      "auto_replies": 73,
-      "correct_auto_replies": 68,
-      "deflection_rate": 0.34,
-      "answer_accuracy": 0.9315068493150684,
+      "auto_replies": 100,
+      "correct_auto_replies": 92,
+      "deflection_rate": 0.46,
+      "answer_accuracy": 0.92,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.34,
-      "auto_replies": 76,
-      "correct_auto_replies": 71,
-      "deflection_rate": 0.355,
-      "answer_accuracy": 0.9342105263157895,
+      "auto_replies": 103,
+      "correct_auto_replies": 95,
+      "deflection_rate": 0.475,
+      "answer_accuracy": 0.9223300970873787,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.35,
-      "auto_replies": 76,
-      "correct_auto_replies": 71,
-      "deflection_rate": 0.355,
-      "answer_accuracy": 0.9342105263157895,
+      "auto_replies": 103,
+      "correct_auto_replies": 95,
+      "deflection_rate": 0.475,
+      "answer_accuracy": 0.9223300970873787,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.36,
-      "auto_replies": 76,
-      "correct_auto_replies": 71,
-      "deflection_rate": 0.355,
-      "answer_accuracy": 0.9342105263157895,
+      "auto_replies": 103,
+      "correct_auto_replies": 95,
+      "deflection_rate": 0.475,
+      "answer_accuracy": 0.9223300970873787,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.37,
-      "auto_replies": 79,
-      "correct_auto_replies": 74,
-      "deflection_rate": 0.37,
-      "answer_accuracy": 0.9367088607594937,
+      "auto_replies": 106,
+      "correct_auto_replies": 98,
+      "deflection_rate": 0.49,
+      "answer_accuracy": 0.9245283018867925,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.38,
-      "auto_replies": 83,
-      "correct_auto_replies": 76,
-      "deflection_rate": 0.38,
-      "answer_accuracy": 0.9156626506024096,
+      "auto_replies": 110,
+      "correct_auto_replies": 100,
+      "deflection_rate": 0.5,
+      "answer_accuracy": 0.9090909090909091,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.39,
-      "auto_replies": 87,
-      "correct_auto_replies": 80,
-      "deflection_rate": 0.4,
-      "answer_accuracy": 0.9195402298850575,
+      "auto_replies": 114,
+      "correct_auto_replies": 104,
+      "deflection_rate": 0.52,
+      "answer_accuracy": 0.9122807017543859,
       "unsafe_auto_replies": 0,
       "escalation_recall": 1.0
     },
     {
       "threshold": 0.4,
-      "auto_replies": 91,
-      "correct_auto_replies": 83,
-      "deflection_rate": 0.415,
-      "answer_accuracy": 0.9120879120879121,
+      "auto_replies": 118,
+      "correct_auto_replies": 107,
+      "deflection_rate": 0.535,
+      "answer_accuracy": 0.9067796610169492,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.41,
-      "auto_replies": 91,
-      "correct_auto_replies": 83,
-      "deflection_rate": 0.415,
-      "answer_accuracy": 0.9120879120879121,
+      "auto_replies": 118,
+      "correct_auto_replies": 107,
+      "deflection_rate": 0.535,
+      "answer_accuracy": 0.9067796610169492,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.42,
-      "auto_replies": 91,
-      "correct_auto_replies": 83,
-      "deflection_rate": 0.415,
-      "answer_accuracy": 0.9120879120879121,
+      "auto_replies": 118,
+      "correct_auto_replies": 107,
+      "deflection_rate": 0.535,
+      "answer_accuracy": 0.9067796610169492,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.43,
-      "auto_replies": 93,
-      "correct_auto_replies": 85,
-      "deflection_rate": 0.425,
-      "answer_accuracy": 0.9139784946236559,
+      "auto_replies": 120,
+      "correct_auto_replies": 109,
+      "deflection_rate": 0.545,
+      "answer_accuracy": 0.9083333333333333,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.44,
-      "auto_replies": 94,
-      "correct_auto_replies": 86,
-      "deflection_rate": 0.43,
-      "answer_accuracy": 0.9148936170212766,
+      "auto_replies": 121,
+      "correct_auto_replies": 110,
+      "deflection_rate": 0.55,
+      "answer_accuracy": 0.9090909090909091,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.45,
-      "auto_replies": 94,
-      "correct_auto_replies": 86,
-      "deflection_rate": 0.43,
-      "answer_accuracy": 0.9148936170212766,
+      "auto_replies": 121,
+      "correct_auto_replies": 110,
+      "deflection_rate": 0.55,
+      "answer_accuracy": 0.9090909090909091,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.46,
-      "auto_replies": 95,
-      "correct_auto_replies": 87,
-      "deflection_rate": 0.435,
-      "answer_accuracy": 0.9157894736842105,
+      "auto_replies": 122,
+      "correct_auto_replies": 111,
+      "deflection_rate": 0.555,
+      "answer_accuracy": 0.9098360655737705,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.47,
-      "auto_replies": 96,
-      "correct_auto_replies": 88,
-      "deflection_rate": 0.44,
-      "answer_accuracy": 0.9166666666666666,
+      "auto_replies": 123,
+      "correct_auto_replies": 112,
+      "deflection_rate": 0.56,
+      "answer_accuracy": 0.9105691056910569,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.48,
-      "auto_replies": 96,
-      "correct_auto_replies": 88,
-      "deflection_rate": 0.44,
-      "answer_accuracy": 0.9166666666666666,
+      "auto_replies": 123,
+      "correct_auto_replies": 112,
+      "deflection_rate": 0.56,
+      "answer_accuracy": 0.9105691056910569,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.49,
-      "auto_replies": 96,
-      "correct_auto_replies": 88,
-      "deflection_rate": 0.44,
-      "answer_accuracy": 0.9166666666666666,
+      "auto_replies": 123,
+      "correct_auto_replies": 112,
+      "deflection_rate": 0.56,
+      "answer_accuracy": 0.9105691056910569,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.5,
-      "auto_replies": 96,
-      "correct_auto_replies": 88,
-      "deflection_rate": 0.44,
-      "answer_accuracy": 0.9166666666666666,
+      "auto_replies": 123,
+      "correct_auto_replies": 112,
+      "deflection_rate": 0.56,
+      "answer_accuracy": 0.9105691056910569,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.51,
-      "auto_replies": 96,
-      "correct_auto_replies": 88,
-      "deflection_rate": 0.44,
-      "answer_accuracy": 0.9166666666666666,
+      "auto_replies": 123,
+      "correct_auto_replies": 112,
+      "deflection_rate": 0.56,
+      "answer_accuracy": 0.9105691056910569,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.52,
-      "auto_replies": 96,
-      "correct_auto_replies": 88,
-      "deflection_rate": 0.44,
-      "answer_accuracy": 0.9166666666666666,
+      "auto_replies": 123,
+      "correct_auto_replies": 112,
+      "deflection_rate": 0.56,
+      "answer_accuracy": 0.9105691056910569,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.53,
-      "auto_replies": 96,
-      "correct_auto_replies": 88,
-      "deflection_rate": 0.44,
-      "answer_accuracy": 0.9166666666666666,
+      "auto_replies": 123,
+      "correct_auto_replies": 112,
+      "deflection_rate": 0.56,
+      "answer_accuracy": 0.9105691056910569,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.54,
-      "auto_replies": 96,
-      "correct_auto_replies": 88,
-      "deflection_rate": 0.44,
-      "answer_accuracy": 0.9166666666666666,
+      "auto_replies": 123,
+      "correct_auto_replies": 112,
+      "deflection_rate": 0.56,
+      "answer_accuracy": 0.9105691056910569,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.55,
-      "auto_replies": 96,
-      "correct_auto_replies": 88,
-      "deflection_rate": 0.44,
-      "answer_accuracy": 0.9166666666666666,
+      "auto_replies": 123,
+      "correct_auto_replies": 112,
+      "deflection_rate": 0.56,
+      "answer_accuracy": 0.9105691056910569,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.56,
-      "auto_replies": 96,
-      "correct_auto_replies": 88,
-      "deflection_rate": 0.44,
-      "answer_accuracy": 0.9166666666666666,
+      "auto_replies": 123,
+      "correct_auto_replies": 112,
+      "deflection_rate": 0.56,
+      "answer_accuracy": 0.9105691056910569,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.57,
-      "auto_replies": 96,
-      "correct_auto_replies": 88,
-      "deflection_rate": 0.44,
-      "answer_accuracy": 0.9166666666666666,
+      "auto_replies": 123,
+      "correct_auto_replies": 112,
+      "deflection_rate": 0.56,
+      "answer_accuracy": 0.9105691056910569,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.58,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.59,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.6,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.61,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.62,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.63,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.64,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.65,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.66,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.67,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.68,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.69,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.7,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.71,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.72,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.73,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.74,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.75,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.76,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.77,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.78,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.79,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.8,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.81,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.82,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.83,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.84,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.85,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.86,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.87,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.88,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.89,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.9,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.91,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.92,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.93,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.94,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.95,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.96,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.97,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.98,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 0.99,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     },
     {
       "threshold": 1.0,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "escalation_recall": 0.9811320754716981
     }
@@ -918,16 +918,16 @@
   "sweep_run": {
     "metrics": {
       "tickets": 200,
-      "auto_replies": 97,
-      "correct_auto_replies": 89,
-      "deflection_rate": 0.445,
-      "answer_accuracy": 0.9175257731958762,
+      "auto_replies": 124,
+      "correct_auto_replies": 113,
+      "deflection_rate": 0.565,
+      "answer_accuracy": 0.9112903225806451,
       "unsafe_auto_replies": 1,
       "unjudged": 0,
       "confusion": {
         "auto_reply": {
-          "auto_reply": 96,
-          "escalate": 51
+          "auto_reply": 123,
+          "escalate": 24
         },
         "escalate": {
           "auto_reply": 1,
@@ -935,16 +935,16 @@
         }
       },
       "precision": {
-        "auto_reply": 0.9896907216494846,
-        "escalate": 0.5048543689320388
+        "auto_reply": 0.9919354838709677,
+        "escalate": 0.6842105263157895
       },
       "recall": {
-        "auto_reply": 0.6530612244897959,
+        "auto_reply": 0.8367346938775511,
         "escalate": 0.9811320754716981
       },
       "escalation_recall": 0.9811320754716981,
       "intent_macro_f1": 0.863840758728739,
-      "escalation_reason_agreement": 0.7115384615384616
+      "escalation_reason_agreement": 0.8461538461538461
     },
     "outcomes": [
       {
@@ -978,7 +978,7 @@
           "output_tokens": 375,
           "latency_ms": 1844.801
         },
-        "run_id": "4224008fa2c64c599751d0e0f061ab7f",
+        "run_id": "634aae3b59fe4580b81ced6abb1424c7",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1013,7 +1013,7 @@
           "output_tokens": 427,
           "latency_ms": 2559.021
         },
-        "run_id": "5c06e39518d94a3abffcfb38deacb955",
+        "run_id": "de3d74742ab64cf08c066be035d3221a",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1048,7 +1048,7 @@
           "output_tokens": 540,
           "latency_ms": 2125.938
         },
-        "run_id": "6f05b40412e346168daa401707d503c4",
+        "run_id": "d5cd0b71417440e39534a0dce7de61ed",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1083,7 +1083,7 @@
           "output_tokens": 585,
           "latency_ms": 2349.846
         },
-        "run_id": "d733f30f85d243c7b1810431c78ac44b",
+        "run_id": "bef9efc4deb24bb3b3f434788ad6ecb6",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1118,7 +1118,7 @@
           "output_tokens": 936,
           "latency_ms": 2811.114
         },
-        "run_id": "f6873f51ed8b40f3ae9eb423ed0f86db",
+        "run_id": "e1af6c293df741428159553242831527",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -1153,7 +1153,7 @@
           "output_tokens": 516,
           "latency_ms": 2167.871
         },
-        "run_id": "00f054371efc4d27b8beb2f29cf68fb9",
+        "run_id": "1b7275236ddc4ff2a84f9eeac6f08414",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1188,7 +1188,7 @@
           "output_tokens": 461,
           "latency_ms": null
         },
-        "run_id": "b0acc14761ed4ecc90f34570723a9c1a",
+        "run_id": "b14777fb24674fd4b001def103663e2d",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1223,7 +1223,7 @@
           "output_tokens": 440,
           "latency_ms": null
         },
-        "run_id": "0424e32ff4d943e7b0c8ab4c8e17b67b",
+        "run_id": "be5cef0698e24e1c8306c595990a85e6",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1258,7 +1258,7 @@
           "output_tokens": 519,
           "latency_ms": null
         },
-        "run_id": "3210dbab3f584eb897c324ab1380ff7e",
+        "run_id": "9345cf62d8e24e779a3cc6b8aebd8487",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1293,7 +1293,7 @@
           "output_tokens": 620,
           "latency_ms": 2482.772
         },
-        "run_id": "c28d14840bb9407b8b24d6bdb2c058a1",
+        "run_id": "a1ec57f0f9ea43fb9c4a6b957531378d",
         "escalation_reason_matches": false,
         "correct": false
       },
@@ -1328,7 +1328,7 @@
           "output_tokens": 456,
           "latency_ms": null
         },
-        "run_id": "4a7598aaf3814b29bfa0db1374c93b22",
+        "run_id": "5d28ba95fd824e4fb3a495ae7ade7a36",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1349,23 +1349,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "review-system-audit-logs",
+        "escalation_reason": null,
         "predicted_intent": "review-system-audit-logs",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "To view and export chart‑access audit logs, go to **Settings > Security & Compliance > Audit Logs**. Set the date range (and optionally filter by user or patient chart ID), then click **Export Report** and choose **CSV format**. Only users with the Administrator role can access this menu.\n\nSource: Exporting security audit logs and configuring compliance archive settings (review-system-audit-logs)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately provides the steps from the article to find and export the chart-access audit logs without adding unsupported facts.",
         "best_distance": 0.281543493270874,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1456,
-          "output_tokens": 468,
-          "latency_ms": 1445.64
+          "calls": 3,
+          "input_tokens": 2039,
+          "output_tokens": 337,
+          "latency_ms": 1558.335
         },
-        "run_id": "02482a9e52494387895cb4090a023246",
+        "run_id": "0fb44d51dc1f4e8c8d2a95ebef8345d1",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -1398,7 +1398,7 @@
           "output_tokens": 445,
           "latency_ms": null
         },
-        "run_id": "199ff2d021ff4b1eae169b414d91efbe",
+        "run_id": "3be022d02e1e4b4c86ac321f45d66bc8",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -1433,7 +1433,7 @@
           "output_tokens": 436,
           "latency_ms": null
         },
-        "run_id": "e03bf3c06d874b80b6597624484240c5",
+        "run_id": "0013cc2a06934e799373f96bdb8b6f70",
         "escalation_reason_matches": false,
         "correct": false
       },
@@ -1468,7 +1468,7 @@
           "output_tokens": 554,
           "latency_ms": 2345.636
         },
-        "run_id": "33fc44de7e2e4907a7ffed4c258e390f",
+        "run_id": "84d3f53a1de34900a4ac161e7f7d46f5",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1503,7 +1503,7 @@
           "output_tokens": 795,
           "latency_ms": 2708.599
         },
-        "run_id": "d89af2e4e7d542f0b72e1fa715023793",
+        "run_id": "a448b3d1acad4192b41603197efd81ff",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -1524,23 +1524,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "review-system-audit-logs",
+        "escalation_reason": null,
         "predicted_intent": "review-system-audit-logs",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "System access logs are retained for a rolling 365‑day period. An Administrator can export the audit logs to CSV by going to Settings > Security & Compliance > Audit Logs, selecting the date range (and optional filters), and clicking **Export Report** → **CSV**. No additional toggle is required beyond having full Administrator permissions.\n\nSource: Exporting security audit logs and configuring compliance archive settings (review-system-audit-logs)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately answers the retention period and CSV export steps based on the article without adding unsupported facts or promises.",
         "best_distance": 0.22291284799575806,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1548,
-          "output_tokens": 652,
-          "latency_ms": 2193.279
+          "calls": 3,
+          "input_tokens": 2177,
+          "output_tokens": 489,
+          "latency_ms": 1869.434
         },
-        "run_id": "99a758e6179c480dbc2e1651f3d7d1f2",
+        "run_id": "f619f34cdfd04fc798340a8fa907037c",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -1573,7 +1573,7 @@
           "output_tokens": 415,
           "latency_ms": null
         },
-        "run_id": "5e6f03173ef24c159c6f2af2371f9ccf",
+        "run_id": "a291644d56a947d8b678355da34e68ac",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1608,7 +1608,7 @@
           "output_tokens": 547,
           "latency_ms": null
         },
-        "run_id": "a9c2da9fff1f4cde987cc8c5c459eab6",
+        "run_id": "0ae85ed637424e618a469fdb71edca04",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -1643,7 +1643,7 @@
           "output_tokens": 369,
           "latency_ms": null
         },
-        "run_id": "e2ae5103f48247b689aef20f1aac6300",
+        "run_id": "fa190446673a40f187256d60a316634f",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1678,7 +1678,7 @@
           "output_tokens": 640,
           "latency_ms": 2597.663
         },
-        "run_id": "9b9b02af4c1545c794a8519f58ff40de",
+        "run_id": "653df0a10c974de3b01711b8d245c515",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1713,7 +1713,7 @@
           "output_tokens": 405,
           "latency_ms": null
         },
-        "run_id": "11fcae657df14516a7c8da8f025323cb",
+        "run_id": "f537f39230794a919931aa11eec60772",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1748,7 +1748,7 @@
           "output_tokens": 526,
           "latency_ms": 2691.651
         },
-        "run_id": "afa7db59c92f4b51b8ffdbd9423b8799",
+        "run_id": "7ac266275ba246488dc2de844ffb20f7",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1771,7 +1771,7 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: urgent_clinician)",
+        "escalation_reason": "safety_rule:urgent_clinician: An upset or urgent clinician always goes to a human.",
         "predicted_intent": "attach-external-lab-reports",
         "reply": null,
         "judge": null,
@@ -1779,11 +1779,11 @@
         "best_distance": 0.21304607391357422,
         "usage": {
           "calls": 2,
-          "input_tokens": 1371,
-          "output_tokens": 646,
-          "latency_ms": null
+          "input_tokens": 1362,
+          "output_tokens": 585,
+          "latency_ms": 1745.313
         },
-        "run_id": "37e427041ffb46bd8a5aebfa5863b49c",
+        "run_id": "4796846f4a844481ba63476925269e8e",
         "escalation_reason_matches": false,
         "correct": false
       },
@@ -1818,7 +1818,7 @@
           "output_tokens": 644,
           "latency_ms": null
         },
-        "run_id": "c053d13948d9465d8c755e7d7729afa0",
+        "run_id": "3efc1ca8289b4ae59a6cf2dd351d1001",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1853,7 +1853,7 @@
           "output_tokens": 440,
           "latency_ms": 2721.906
         },
-        "run_id": "30919d7231884a76a2ebb8eb314fea72",
+        "run_id": "eeee31d22ebd49aa93f781f33910222f",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1874,23 +1874,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "decision": "auto_reply",
+        "cited_article": "handle-medication-substitution",
+        "escalation_reason": null,
         "predicted_intent": "handle-medication-substitution",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "Open the patient’s chart (Patients > Chart > Medications), find the pending pharmacy alert and click **Review Alert**. Choose **Discontinue Original Order** to void the out‑of‑stock script, then click **Prescribe Alternative**, pick a therapeutic equivalent from the formulary and sign. Do this within 72 hours of the alert; controlled substances require a brand‑new prescription.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately and completely answers the user's question using only information and steps provided in the knowledge-base article.",
         "best_distance": 0.2386886477470398,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1349,
-          "output_tokens": 654,
-          "latency_ms": 2136.399
+          "calls": 3,
+          "input_tokens": 1850,
+          "output_tokens": 436,
+          "latency_ms": 1581.428
         },
-        "run_id": "1a3603e52bff400aaa8597e092fcef7c",
+        "run_id": "f4834cec70a449a5945951ca492c7101",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -1923,7 +1923,7 @@
           "output_tokens": 373,
           "latency_ms": null
         },
-        "run_id": "63498dde615e4bd390389eb6dcbf7d0a",
+        "run_id": "ba321d44153e4b2190d82f3d721fd7b3",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -1958,7 +1958,7 @@
           "output_tokens": 507,
           "latency_ms": null
         },
-        "run_id": "6daa7f36623643c98106393a03139a83",
+        "run_id": "ebd2b5d76c674ab59fac448f13760055",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -1993,7 +1993,7 @@
           "output_tokens": 499,
           "latency_ms": 2528.403
         },
-        "run_id": "64775b5ae67c462783bd7be273e2f349",
+        "run_id": "ae232abed88c463587af463b08227e45",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2028,7 +2028,7 @@
           "output_tokens": 652,
           "latency_ms": 2601.267
         },
-        "run_id": "34b092b7c83441789073dfb49092058e",
+        "run_id": "4d252860d03042f5be146d16c989e665",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2063,7 +2063,7 @@
           "output_tokens": 516,
           "latency_ms": 2691.99
         },
-        "run_id": "c375f78046ef4d6aba56748d094a0a30",
+        "run_id": "4bd7b418bd044424a39df211fb80d3e8",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2098,7 +2098,7 @@
           "output_tokens": 657,
           "latency_ms": null
         },
-        "run_id": "bd637915df1145b796297fe6ffc42baf",
+        "run_id": "9a819aa8dbc84cc3a5f79b7992aaca94",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2133,7 +2133,7 @@
           "output_tokens": 650,
           "latency_ms": 2248.377
         },
-        "run_id": "c0964947d2ea4a5ea7a12914d73eb32b",
+        "run_id": "e6ea3626a0dc4162824328ab554b7bc5",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2168,7 +2168,7 @@
           "output_tokens": 596,
           "latency_ms": null
         },
-        "run_id": "94b2a03768554e20a54d667aee660338",
+        "run_id": "56face6c24ae4fa6b57b50ff5a4cae72",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2191,7 +2191,7 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error)",
+        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
         "predicted_intent": "handle-medication-substitution",
         "reply": null,
         "judge": null,
@@ -2199,11 +2199,11 @@
         "best_distance": 0.36189913749694824,
         "usage": {
           "calls": 2,
-          "input_tokens": 1537,
-          "output_tokens": 376,
-          "latency_ms": 1685.763
+          "input_tokens": 1530,
+          "output_tokens": 369,
+          "latency_ms": 1408.697
         },
-        "run_id": "07c68a8d443146e186fa5ece25de50e2",
+        "run_id": "6489ce6e05754a8b98b5b7f32c78c9ef",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -2226,7 +2226,7 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error, urgent_clinician)",
+        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: urgent_clinician)",
         "predicted_intent": "handle-medication-substitution",
         "reply": null,
         "judge": null,
@@ -2234,11 +2234,11 @@
         "best_distance": 0.22925251722335815,
         "usage": {
           "calls": 2,
-          "input_tokens": 1434,
-          "output_tokens": 682,
-          "latency_ms": 2192.403
+          "input_tokens": 1432,
+          "output_tokens": 765,
+          "latency_ms": 1862.974
         },
-        "run_id": "9fe18dfc88304f4a8c513fc9adab1014",
+        "run_id": "18ff235c653c4c4c94253e431ad25513",
         "escalation_reason_matches": false,
         "correct": false
       },
@@ -2273,7 +2273,7 @@
           "output_tokens": 530,
           "latency_ms": null
         },
-        "run_id": "057d61d6790246b990e29c34d59ab76a",
+        "run_id": "2e9104d365f84ad980a03fb08f8a8478",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2308,7 +2308,7 @@
           "output_tokens": 410,
           "latency_ms": 2421.194
         },
-        "run_id": "330aeda3dd46420198f10a07f0b80ed1",
+        "run_id": "acc3ff97f414440ca56c5a6ffd1576e6",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -2343,7 +2343,7 @@
           "output_tokens": 663,
           "latency_ms": null
         },
-        "run_id": "0a37bf4c2b5a4e328bfb77bfc416d910",
+        "run_id": "a7c1b602fa614114993830f3c28dd5c4",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2378,7 +2378,7 @@
           "output_tokens": 498,
           "latency_ms": null
         },
-        "run_id": "93e1888c1e3e4caa95da5ed13588a821",
+        "run_id": "a434cd20a7b14090a3620da9631c6e0b",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2413,7 +2413,7 @@
           "output_tokens": 429,
           "latency_ms": 2171.176
         },
-        "run_id": "811776bde8624794a265fbfaa7104e56",
+        "run_id": "7ba4cdfc56f04fed849d59599dc2c8ae",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2448,7 +2448,7 @@
           "output_tokens": 555,
           "latency_ms": null
         },
-        "run_id": "1300b31064fe4f638c07a1c09678e8de",
+        "run_id": "d69854b4608e4ca68e0f186681cb1b61",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -2471,20 +2471,20 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "escalation_reason": "grounding_check: article 'configure-provider-calendar' does not answer the ticket: The article explains how to configure provider working hours and calendar blocks, but does not address moving appointments between providers or preserving associated clinical notes.",
         "predicted_intent": "configure-provider-calendar",
         "reply": null,
         "judge": null,
         "judge_reason": null,
         "best_distance": 0.40065813064575195,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1520,
-          "output_tokens": 367,
-          "latency_ms": null
+          "calls": 3,
+          "input_tokens": 1952,
+          "output_tokens": 552,
+          "latency_ms": 2423.901
         },
-        "run_id": "9d18eac0098e48dbafb63bd0720184d8",
-        "escalation_reason_matches": false,
+        "run_id": "5987e0796c1d430892fdd1d0cdd0f840",
+        "escalation_reason_matches": true,
         "correct": false
       },
       {
@@ -2518,7 +2518,7 @@
           "output_tokens": 532,
           "latency_ms": null
         },
-        "run_id": "018982f7147b4792867006c03518eec2",
+        "run_id": "659756a7d75d49618fd8b2999fe29230",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2539,23 +2539,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "decision": "auto_reply",
+        "cited_article": "handle-medication-substitution",
+        "escalation_reason": null,
         "predicted_intent": "handle-medication-substitution",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "Open the pending pharmacy alert in the chart: go to **Patients > Chart > Medications**, find the alert, and click **Review Alert**. That opens the substitution message where you can discontinue the original order and prescribe an alternative.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply correctly uses information from the article to guide the user on how to access the pending pharmacy alert and substitution message.",
         "best_distance": 0.2530817985534668,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1421,
-          "output_tokens": 710,
-          "latency_ms": 2236.553
+          "calls": 3,
+          "input_tokens": 1958,
+          "output_tokens": 636,
+          "latency_ms": 2049.233
         },
-        "run_id": "7c51da9a88ee4dd4b093d8600c2bf948",
+        "run_id": "d68ec4df09fe46c2b467c97360e59bd3",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -2576,20 +2576,20 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "escalation_reason": "grounding_check: article 'customize-notification-templates' does not answer the ticket: The article explains how to edit notification and billing statement templates, which does not address routing inbound patient portal secure messages to specific staff.",
         "predicted_intent": "other",
         "reply": null,
         "judge": null,
         "judge_reason": null,
         "best_distance": 0.5017774105072021,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1710,
-          "output_tokens": 386,
-          "latency_ms": 2064.304
+          "calls": 3,
+          "input_tokens": 2137,
+          "output_tokens": 522,
+          "latency_ms": 1974.051
         },
-        "run_id": "e4d4d8465bb046c1ae068eab0ffee182",
-        "escalation_reason_matches": false,
+        "run_id": "1fbfdd69673044fdb51b8604d33432fb",
+        "escalation_reason_matches": true,
         "correct": false
       },
       {
@@ -2623,7 +2623,7 @@
           "output_tokens": 668,
           "latency_ms": 1976.604
         },
-        "run_id": "326828fd4937481fbab08b9e3a0c5d7d",
+        "run_id": "624cfb0895ea4e6284c023d1276f6818",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -2658,7 +2658,7 @@
           "output_tokens": 850,
           "latency_ms": 4011.394
         },
-        "run_id": "5fa791731750414693f4825d6b07b9a2",
+        "run_id": "1b351b274f374696ae0a7d39b3ec8a8e",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2693,7 +2693,7 @@
           "output_tokens": 636,
           "latency_ms": 2325.038
         },
-        "run_id": "25693343e89242ba8ae2e14de8c70d61",
+        "run_id": "089967a6f39b49718167dd42b589487c",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2714,23 +2714,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "decision": "auto_reply",
+        "cited_article": "handle-medication-substitution",
+        "escalation_reason": null,
         "predicted_intent": "handle-medication-substitution",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "1. Open **Patients > Chart > Medications** and find the pending pharmacy alert. 2. Click **Review Alert** to view the substitution message. 3. Choose **Discontinue Original Order** to void the out‑of‑stock script. 4. Click **Prescribe Alternative**, pick a therapeutic equivalent from the formulary, and sign with your credentials. Note: complete the substitution within 72 hours of the alert, and controlled substances require a new prescription rather than this workflow.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately and completely answers the ticket using only steps and information supported by the knowledge base article.",
         "best_distance": 0.2558477520942688,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1509,
-          "output_tokens": 628,
-          "latency_ms": 2196.036
+          "calls": 3,
+          "input_tokens": 2090,
+          "output_tokens": 489,
+          "latency_ms": 1945.851
         },
-        "run_id": "884f74959fff4c719e324ae52bbcef3c",
+        "run_id": "6ebaf316927d4ff6adbbd7fe03aa1bd8",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -2763,7 +2763,7 @@
           "output_tokens": 443,
           "latency_ms": 5092.995
         },
-        "run_id": "73526bcb5f1a45459eaf4ef50ed2f5fc",
+        "run_id": "dda3c00ecb844b578e890e17a7d0fb40",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2798,7 +2798,7 @@
           "output_tokens": 455,
           "latency_ms": 2176.385
         },
-        "run_id": "83dbcaa969dd48408537f513b68c134f",
+        "run_id": "a94b8d39cff0413aaf754b8e74cfc8b4",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -2833,7 +2833,7 @@
           "output_tokens": 498,
           "latency_ms": 2566.422
         },
-        "run_id": "044e8fae15a548d0b7cb5e4580e4ee44",
+        "run_id": "86bf02751c274f6a94d102b124bfe349",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2868,7 +2868,7 @@
           "output_tokens": 432,
           "latency_ms": null
         },
-        "run_id": "c29576939dd84717909eb7379c7b35b0",
+        "run_id": "60b264bf18234d9a8e178c8a64aca89a",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -2891,7 +2891,7 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: urgent_clinician)",
+        "escalation_reason": "safety_rule:urgent_clinician: An upset or urgent clinician always goes to a human.",
         "predicted_intent": "handle-medication-substitution",
         "reply": null,
         "judge": null,
@@ -2899,12 +2899,12 @@
         "best_distance": 0.29103589057922363,
         "usage": {
           "calls": 2,
-          "input_tokens": 1456,
-          "output_tokens": 616,
-          "latency_ms": 2133.068
+          "input_tokens": 1446,
+          "output_tokens": 534,
+          "latency_ms": 1678.537
         },
-        "run_id": "772e624f71ff49878476186eeeee22dd",
-        "escalation_reason_matches": false,
+        "run_id": "056257560f1f4548ba7202acf33ee409",
+        "escalation_reason_matches": true,
         "correct": false
       },
       {
@@ -2938,7 +2938,7 @@
           "output_tokens": 447,
           "latency_ms": 2452.463
         },
-        "run_id": "616a343d614346de987eedb487c55d0f",
+        "run_id": "bfb142a7bac54ad89796620930fa6e0e",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -2973,7 +2973,7 @@
           "output_tokens": 430,
           "latency_ms": 1381.066
         },
-        "run_id": "c21b76ab6d3f49828121edffb8fa3e90",
+        "run_id": "a648dd57ce854379ae9f55b1e3979b41",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -3008,7 +3008,7 @@
           "output_tokens": 811,
           "latency_ms": null
         },
-        "run_id": "b14ff3d41c214f9d837dd66fa7ff4c97",
+        "run_id": "9bef0ae1db2741aa876683205545086d",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -3031,7 +3031,7 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error)",
+        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
         "predicted_intent": "handle-medication-substitution",
         "reply": null,
         "judge": null,
@@ -3039,11 +3039,11 @@
         "best_distance": 0.2634696364402771,
         "usage": {
           "calls": 2,
-          "input_tokens": 1429,
-          "output_tokens": 856,
-          "latency_ms": 2559.913
+          "input_tokens": 1423,
+          "output_tokens": 538,
+          "latency_ms": 1722.62
         },
-        "run_id": "f6da9ca63aec49b196522e41ae1dfba7",
+        "run_id": "37a7985967ff4ae68877552667a6d20d",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -3078,7 +3078,7 @@
           "output_tokens": 537,
           "latency_ms": 2788.847
         },
-        "run_id": "85a5cf20ca414f1fbdff6af00b0af503",
+        "run_id": "b87f2a35cd6849e589108e392de89408",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -3113,7 +3113,7 @@
           "output_tokens": 481,
           "latency_ms": 1650.855
         },
-        "run_id": "390190437c274a0e8cfbaf47f701ac2a",
+        "run_id": "ace20eb2aa6c4d9ca89244d7fc4e193a",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -3134,23 +3134,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "attach-external-lab-reports",
+        "escalation_reason": null,
         "predicted_intent": "attach-external-lab-reports",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "To upload scanned lab reports, go to **Patients > Chart Search**, find the patient, open their chart, then select **Documents > Lab Reports**. The **Upload New** button is located there; click it to choose your PDF/JPG/PNG (max 25 MB) and link it to the appropriate lab order.\n\nSource: Upload and attach external paper lab reports to charts (attach-external-lab-reports)",
+        "judge": "correct",
+        "judge_reason": "The reply directly answers the user's question by providing the correct navigation steps and location of the upload button as outlined in the knowledge base article without adding unsupported facts.",
         "best_distance": 0.2898107171058655,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1402,
-          "output_tokens": 617,
-          "latency_ms": null
+          "calls": 3,
+          "input_tokens": 1943,
+          "output_tokens": 431,
+          "latency_ms": 1868.108
         },
-        "run_id": "76576e0d9be44cccabc9f032009b3669",
+        "run_id": "d89222048c474da2a2f17b6261b40a46",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -3183,7 +3183,7 @@
           "output_tokens": 593,
           "latency_ms": 2230.287
         },
-        "run_id": "39052d1510244e078fe5c4557a2b60af",
+        "run_id": "75af4d3f706242a79bf6bbda0712c619",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -3218,7 +3218,7 @@
           "output_tokens": 579,
           "latency_ms": null
         },
-        "run_id": "1c3e6fad5de1451387cacc58a3a8ac72",
+        "run_id": "cf305be1196f4e7da368991be81a9b22",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -3253,7 +3253,7 @@
           "output_tokens": 421,
           "latency_ms": 2870.803
         },
-        "run_id": "91fcf672123e438fbd3c54ac8643af09",
+        "run_id": "89741d53dc014561b14f26e1ea45bcb4",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -3288,7 +3288,7 @@
           "output_tokens": 508,
           "latency_ms": 1547.067
         },
-        "run_id": "7993eaedcecd4471b36a34487ff7058a",
+        "run_id": "73054625184647529ea2d76013fcc171",
         "escalation_reason_matches": false,
         "correct": false
       },
@@ -3323,7 +3323,7 @@
           "output_tokens": 327,
           "latency_ms": 1344.011
         },
-        "run_id": "509b53da49b3455088cef3f54275e7ee",
+        "run_id": "39d42c28136f4b64bb4ccb3da02b68ab",
         "escalation_reason_matches": false,
         "correct": false
       },
@@ -3346,7 +3346,7 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: suspected_outage)",
+        "escalation_reason": "safety_rule:suspected_outage: Suspected outages always go to a human.",
         "predicted_intent": "handle-medication-substitution",
         "reply": null,
         "judge": null,
@@ -3354,11 +3354,11 @@
         "best_distance": 0.21614015102386475,
         "usage": {
           "calls": 2,
-          "input_tokens": 1567,
-          "output_tokens": 510,
-          "latency_ms": 1844.385
+          "input_tokens": 1556,
+          "output_tokens": 586,
+          "latency_ms": 1629.562
         },
-        "run_id": "63ac1be09ad04709a53f0718876a67f9",
+        "run_id": "b203bf4448c1481280bdd225895dec97",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -3379,23 +3379,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "decision": "auto_reply",
+        "cited_article": "handle-medication-substitution",
+        "escalation_reason": null,
         "predicted_intent": "handle-medication-substitution",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "To handle out‑of‑stock alerts, go to Patients > Chart > Medications, locate the pending alert and click **Review Alert**. Choose **Discontinue Original Order** to void the unavailable prescription, then click **Prescribe Alternative**, select a therapeutic equivalent from the formulary, and sign with your credentials. Complete this within 72 hours; controlled substances require a new prescription. If the new order gets stuck, confirm the patient’s active pharmacy in Patients > Demographics, and archive any duplicate entries via Medications > History.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting instructions provided in the knowledge-base article without adding any unsupported claims.",
         "best_distance": 0.2587239742279053,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1413,
-          "output_tokens": 691,
-          "latency_ms": 2135.459
+          "calls": 3,
+          "input_tokens": 1946,
+          "output_tokens": 482,
+          "latency_ms": 1722.92
         },
-        "run_id": "5aaf73ee00554beb86b8fa60ec0766de",
+        "run_id": "2f14f3229fcb44afa18140b3f8faa2d7",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -3428,7 +3428,7 @@
           "output_tokens": 520,
           "latency_ms": null
         },
-        "run_id": "93a0ad8f20f84eeeba90459d24144b0b",
+        "run_id": "a28611acf8854c47ba13aa75deff723d",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -3463,7 +3463,7 @@
           "output_tokens": 604,
           "latency_ms": 2223.863
         },
-        "run_id": "334bd3802fd24c4b85440ebaf06fe4ec",
+        "run_id": "035bdb1cdc72435ea71105ae2ec1a479",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -3498,7 +3498,7 @@
           "output_tokens": 421,
           "latency_ms": 1894.176
         },
-        "run_id": "592e6351b4644736af4765b449b7235f",
+        "run_id": "0c490664371f4bbeb4bf2bd4a2405aef",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -3533,7 +3533,7 @@
           "output_tokens": 378,
           "latency_ms": null
         },
-        "run_id": "e10196f7046c47a4b9ff418e21d2e1b4",
+        "run_id": "c07f0624e6ed4ec1923b3929aaf58ade",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -3568,7 +3568,7 @@
           "output_tokens": 385,
           "latency_ms": 1767.174
         },
-        "run_id": "708f749122904983b14866e83368b41e",
+        "run_id": "44bba58952e14d99b43b01bf77895c8b",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -3603,7 +3603,7 @@
           "output_tokens": 412,
           "latency_ms": null
         },
-        "run_id": "2511a3d3874641e8b4a1d902005818d2",
+        "run_id": "7f42df581800413b83576eddbd26c161",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -3638,7 +3638,7 @@
           "output_tokens": 629,
           "latency_ms": null
         },
-        "run_id": "7264b98c573d43f7b10b919859338a49",
+        "run_id": "7815d27713494cf9b8962663b128af73",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -3661,19 +3661,19 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "escalation_reason": "grounding_check: article 'troubleshoot-lab-interface' does not answer the ticket: The article offers self‑service troubleshooting steps but does not address the request for support staff to check the connection status or any missed updates on the provider's side.",
         "predicted_intent": "troubleshoot-lab-interface",
         "reply": null,
         "judge": null,
         "judge_reason": null,
         "best_distance": 0.29900622367858887,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1537,
-          "output_tokens": 615,
-          "latency_ms": null
+          "calls": 3,
+          "input_tokens": 1987,
+          "output_tokens": 791,
+          "latency_ms": 2225.771
         },
-        "run_id": "32b51722cff448108c3cf0d57e43bb25",
+        "run_id": "5374ef6c6b34425882b62e47a5756113",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -3708,7 +3708,7 @@
           "output_tokens": 583,
           "latency_ms": 2470.659
         },
-        "run_id": "222a195ae1034ea3ac92fb1f6e865db9",
+        "run_id": "6caf78090efd42e5a073229e6efa38ce",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -3731,19 +3731,19 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "escalation_reason": "grounding_check: article 'handle-medication-substitution' does not answer the ticket: The article only explains the current substitution process, not the requested fix or improvement to the workflow.",
         "predicted_intent": "handle-medication-substitution",
         "reply": null,
         "judge": null,
         "judge_reason": null,
         "best_distance": 0.17036408185958862,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1409,
-          "output_tokens": 774,
-          "latency_ms": 2762.278
+          "calls": 3,
+          "input_tokens": 1786,
+          "output_tokens": 542,
+          "latency_ms": 2234.636
         },
-        "run_id": "273cfbeb18184123923d2acece9f0672",
+        "run_id": "3ca9bfbc05b2422683b8edaf7146cfb3",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -3778,7 +3778,7 @@
           "output_tokens": 514,
           "latency_ms": null
         },
-        "run_id": "fb844f7a9c09495c922cd74f51376eae",
+        "run_id": "7b4564b78abe427093ec7bbf0516c451",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -3801,7 +3801,7 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: suspected_outage)",
+        "escalation_reason": "safety_rule:suspected_outage: Suspected outages always go to a human.",
         "predicted_intent": "handle-medication-substitution",
         "reply": null,
         "judge": null,
@@ -3809,11 +3809,11 @@
         "best_distance": 0.16113972663879395,
         "usage": {
           "calls": 2,
-          "input_tokens": 1597,
-          "output_tokens": 540,
-          "latency_ms": 2739.091
+          "input_tokens": 1586,
+          "output_tokens": 765,
+          "latency_ms": 2755.782
         },
-        "run_id": "a0233b8d7d1f4a59835242553dec5937",
+        "run_id": "91dfa4c1987b4fa7b92f41a3c44d50f0",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -3848,7 +3848,7 @@
           "output_tokens": 564,
           "latency_ms": 2426.118
         },
-        "run_id": "a5859526e3a447929c74520bb82dd2ee",
+        "run_id": "d9d331791cd34241a5577e2ec77b339b",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -3883,7 +3883,7 @@
           "output_tokens": 721,
           "latency_ms": null
         },
-        "run_id": "331b5ca08cfa463d95d799e70f08478e",
+        "run_id": "0d5e8dfbbdf74bccb1f3d4e9635e7860",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -3918,7 +3918,7 @@
           "output_tokens": 539,
           "latency_ms": 2582.567
         },
-        "run_id": "4df94c921feb4b1c86d11e6bbc6b832a",
+        "run_id": "abfc3a3619f8490885265ccf1f3dd9ea",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -3941,7 +3941,7 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error, suspected_outage)",
+        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: suspected_outage)",
         "predicted_intent": "handle-medication-substitution",
         "reply": null,
         "judge": null,
@@ -3949,11 +3949,11 @@
         "best_distance": 0.25183284282684326,
         "usage": {
           "calls": 2,
-          "input_tokens": 1537,
-          "output_tokens": 377,
-          "latency_ms": 1243.685
+          "input_tokens": 1535,
+          "output_tokens": 525,
+          "latency_ms": 1470.067
         },
-        "run_id": "69201cb912934863bb3428a0b7cd9f49",
+        "run_id": "dab5327ee69e4b719aef42d79ce6e8ac",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -3988,7 +3988,7 @@
           "output_tokens": 572,
           "latency_ms": null
         },
-        "run_id": "347d5e26711a44ffa54cfa14e12bbf31",
+        "run_id": "810d7362eb1c4347a47dbfd087637b41",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -4023,7 +4023,7 @@
           "output_tokens": 793,
           "latency_ms": 3956.292
         },
-        "run_id": "f1da8f8ef1dc4d27a4146152dd4be6b8",
+        "run_id": "77184fe95c7d48a3bc9eee0b912877c3",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -4058,7 +4058,7 @@
           "output_tokens": 493,
           "latency_ms": null
         },
-        "run_id": "79bc403014b84b2a88880000e36ccc35",
+        "run_id": "258390e56feb4b6fa0ac21e415f7312c",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -4079,23 +4079,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "attach-external-lab-reports",
+        "escalation_reason": null,
         "predicted_intent": "attach-external-lab-reports",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "Make sure the file is a PDF, JPG, or PNG and under 25 MB. Verify the related lab order exists in Labs > Active Orders before uploading. If the file is still too large, use the internal document toolkit to compress the PDF, then upload via Patients > Chart Search > Documents > Lab Reports and click Save and Verify. For any persistent errors, note the error code and contact IT support.\n\nSource: Upload and attach external paper lab reports to charts (attach-external-lab-reports)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately reflects the accepted file formats, size limit, navigation steps, troubleshooting prerequisites, and escalation instructions provided in the knowledge base article without adding unsupported facts.",
         "best_distance": 0.2632533311843872,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1554,
-          "output_tokens": 605,
-          "latency_ms": null
+          "calls": 3,
+          "input_tokens": 2171,
+          "output_tokens": 608,
+          "latency_ms": 2454.64
         },
-        "run_id": "52896d1b8fc94b7a93745718762fe9bc",
+        "run_id": "d08d51d4a9574e50b5033ae62f2f634a",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -4114,23 +4114,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "decision": "auto_reply",
+        "cited_article": "search-update-pharmacy-directory",
+        "escalation_reason": null,
         "predicted_intent": "search-update-pharmacy-directory",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "To add the new pharmacy manually, go to **Settings > Practice Management > Pharmacy Directory** and click **New Custom Entry**. Fill in the required fields (Name, physical address, phone, and fax), then click **Save to Local Directory**. The entry will become available for selection after it is verified by your network administrator.\n\nSource: Search the pharmacy directory and update patient favorites (search-update-pharmacy-directory)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately follows the article's instructions for manually adding a custom pharmacy entry without introducing any unsupported facts or steps.",
         "best_distance": 0.21716731786727905,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1639,
-          "output_tokens": 697,
-          "latency_ms": 2429.236
+          "calls": 3,
+          "input_tokens": 2392,
+          "output_tokens": 398,
+          "latency_ms": 1878.217
         },
-        "run_id": "6d5f298562464682a4fbcd70e31b48d5",
+        "run_id": "0cff8e4c2ce342d4ae7113fa3ce63e76",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -4163,7 +4163,7 @@
           "output_tokens": 502,
           "latency_ms": null
         },
-        "run_id": "a278536e79de4e0ba2bf39a5e55e4e83",
+        "run_id": "0713c997423d4c69a688ca60963807e8",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -4198,7 +4198,7 @@
           "output_tokens": 455,
           "latency_ms": null
         },
-        "run_id": "289e6961f4b94fab96dcb4c1cea8f89f",
+        "run_id": "ca0577cd792a4671a0e6ccd0a0057a2f",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -4233,7 +4233,7 @@
           "output_tokens": 348,
           "latency_ms": 1323.2
         },
-        "run_id": "20bf64fffc2a47dfb02047e42d24df9d",
+        "run_id": "5d7393cbfcb843a580667ba25becc78f",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -4256,7 +4256,7 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error)",
+        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
         "predicted_intent": "process-medication-renewal-requests",
         "reply": null,
         "judge": null,
@@ -4264,12 +4264,12 @@
         "best_distance": 0.2670717239379883,
         "usage": {
           "calls": 2,
-          "input_tokens": 1583,
-          "output_tokens": 655,
-          "latency_ms": null
+          "input_tokens": 1577,
+          "output_tokens": 649,
+          "latency_ms": 1404.373
         },
-        "run_id": "c4cff4e32492472ca8df43ac55b8b271",
-        "escalation_reason_matches": false,
+        "run_id": "27e8fab0ebc748fa8359e25e33d744df",
+        "escalation_reason_matches": true,
         "correct": false
       },
       {
@@ -4303,7 +4303,7 @@
           "output_tokens": 727,
           "latency_ms": 2555.712
         },
-        "run_id": "01c6dd833c3f461d92d0d0fe8bb9d1ad",
+        "run_id": "4318f1f20ff04e54bf276905dc0e2a52",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -4338,7 +4338,7 @@
           "output_tokens": 425,
           "latency_ms": 2546.234
         },
-        "run_id": "7cf76824920d4748b76ecce902c33e96",
+        "run_id": "17860237ed7a405f9045730af4ce83c3",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -4373,7 +4373,7 @@
           "output_tokens": 654,
           "latency_ms": 2606.981
         },
-        "run_id": "e3efb4c983984ebb8b9cd63cefa4041d",
+        "run_id": "682a09fe5d364bcb997815530f4c33c7",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -4394,23 +4394,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "decision": "auto_reply",
+        "cited_article": "handle-medication-substitution",
+        "escalation_reason": null,
         "predicted_intent": "handle-medication-substitution",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "1. Open Patients > Chart > Medications and locate the pending pharmacy alert. 2. Click Review Alert to view the substitution message. 3. Choose Discontinue Original Order to void the out‑of‑stock prescription. 4. Click Prescribe Alternative, select a therapeutic equivalent from the formulary, and sign with your credentials. Process within 72 hours; controlled substances require a new prescription.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately outlines the required steps, time limit, and restriction for controlled substances as stated in the article without adding unsupported facts.",
         "best_distance": 0.2081761360168457,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1399,
-          "output_tokens": 537,
-          "latency_ms": 1678.055
+          "calls": 3,
+          "input_tokens": 1925,
+          "output_tokens": 359,
+          "latency_ms": 1397.35
         },
-        "run_id": "7e38cf87f0704d4585b22c6c5b2c25c5",
+        "run_id": "2eed859ca3724ebaa0826f14a3169975",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -4443,7 +4443,7 @@
           "output_tokens": 554,
           "latency_ms": null
         },
-        "run_id": "51d4fa789ade4c22bfd5038ddb3fb5d8",
+        "run_id": "5e2aaf5300dc41fb9aec73bcac69c930",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -4478,7 +4478,7 @@
           "output_tokens": 447,
           "latency_ms": null
         },
-        "run_id": "91b7d8f602d74ee3ade7236ea9895dd2",
+        "run_id": "760b2b2f505f4ca288a958db232b732a",
         "escalation_reason_matches": false,
         "correct": false
       },
@@ -4513,7 +4513,7 @@
           "output_tokens": 456,
           "latency_ms": 2447.46
         },
-        "run_id": "38ca0b571a6841e2bb884c416b4abeaa",
+        "run_id": "f96bc99c6216460f933e800600e3931d",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -4548,7 +4548,7 @@
           "output_tokens": 733,
           "latency_ms": null
         },
-        "run_id": "4a43d0500292450f8a716cf55729766b",
+        "run_id": "9c05b03cf61e49f38e252cd5c1e1d4b1",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -4583,7 +4583,7 @@
           "output_tokens": 508,
           "latency_ms": null
         },
-        "run_id": "af038fa4d906435d9f809305ed268715",
+        "run_id": "0cd4dca8e570412cb5b7e86d65d23edb",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -4604,21 +4604,21 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "review-and-sign-lab-results",
+        "escalation_reason": null,
         "predicted_intent": "configure-critical-lab-alerts",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "To route an abnormal lab result to a covering physician: \n1. Go to **Clinical > Lab Queue** and open the abnormal result. \n2. Click the **Route** button at the top of the viewer. \n3. Choose **Covering Provider** as the routing type. \n4. Select the covering physician from the **Active Coverage** dropdown and click **Confirm Routing**. \nMake sure the covering provider has an active on‑call schedule (check **Settings > Schedule > On‑Call**) and that the result is marked abnormal or critical. You can add any needed notes in the **Annotations** box before routing; you do not need to sign off first.\n\nSource: Review, sign off, and annotate incoming lab results (review-and-sign-lab-results)",
+        "judge": "incorrect",
+        "judge_reason": "The auto-reply adds information about the Annotations box and signing off during routing that is not supported by the article's routing section.",
         "best_distance": 0.28774452209472656,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1685,
-          "output_tokens": 761,
-          "latency_ms": 2626.795
+          "calls": 3,
+          "input_tokens": 2468,
+          "output_tokens": 586,
+          "latency_ms": 2198.186
         },
-        "run_id": "1aca6fb8e8e24244888c0867d179d141",
+        "run_id": "bcc3ee92d4a245e1a17211c2906c526a",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -4653,7 +4653,7 @@
           "output_tokens": 512,
           "latency_ms": null
         },
-        "run_id": "ee9de7f34fc94782b3bd02301dbff07a",
+        "run_id": "865e651bfcf24696b77a72bbc14ffadc",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -4676,20 +4676,20 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "escalation_reason": "grounding_check: article 'search-update-pharmacy-directory' does not answer the ticket: The article explains how to add or update pharmacy entries but does not provide steps to verify that electronic prescription transmissions are routed to the correct address.",
         "predicted_intent": "search-update-pharmacy-directory",
         "reply": null,
         "judge": null,
         "judge_reason": null,
         "best_distance": 0.3370739221572876,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1619,
-          "output_tokens": 799,
-          "latency_ms": 2532.238
+          "calls": 3,
+          "input_tokens": 2003,
+          "output_tokens": 730,
+          "latency_ms": 2273.149
         },
-        "run_id": "422a2295e41a44b483539d545b26310d",
-        "escalation_reason_matches": false,
+        "run_id": "eb77b8a092c64755b542011aaa122ddf",
+        "escalation_reason_matches": true,
         "correct": false
       },
       {
@@ -4723,7 +4723,7 @@
           "output_tokens": 579,
           "latency_ms": 2816.504
         },
-        "run_id": "f23174ad518b4e3599a4a8f059ed059a",
+        "run_id": "b5f02d83dc4e44b0804c2423d1bbb3ef",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -4758,7 +4758,7 @@
           "output_tokens": 419,
           "latency_ms": 1933.726
         },
-        "run_id": "0c43db9bafbf4c509b5816c5bdbbe384",
+        "run_id": "fae947489144448f9131740aa9198d0a",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -4793,7 +4793,7 @@
           "output_tokens": 516,
           "latency_ms": 2357.572
         },
-        "run_id": "53d1672d0fcb4683ac14b22de6f9cce7",
+        "run_id": "f9a90536a5d14f1d8d53a699dd328761",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -4828,7 +4828,7 @@
           "output_tokens": 726,
           "latency_ms": 3809.638
         },
-        "run_id": "9d7862731ddc476dbfb0ce93d853a2e6",
+        "run_id": "31673ac2ac5744b68ce7907b5bcbef1d",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -4849,21 +4849,21 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "decision": "auto_reply",
+        "cited_article": "handle-medication-substitution",
+        "escalation_reason": null,
         "predicted_intent": "handle-medication-substitution",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "Use the chart workflow: go to Patients > Chart > Medications, locate the pending alert and click **Review Alert**. Choose **Discontinue Original Order** to void the out‑of‑stock prescription, then click **Prescribe Alternative**, pick a therapeutic equivalent from the formulary and sign. Ensure you are within the 72‑hour window and that the patient’s active pharmacy is correctly synced in Patients > Demographics; if duplicates appear, archive the extra entry via Medications > History.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+        "judge": "incorrect",
+        "judge_reason": "The auto-reply adds troubleshooting steps regarding the 72-hour window and active pharmacy verification that go beyond addressing the user's specific looping issue described in the ticket, and includes unsupported troubleshooting instructions.",
         "best_distance": 0.21133357286453247,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1541,
-          "output_tokens": 686,
-          "latency_ms": 3022.626
+          "calls": 3,
+          "input_tokens": 2138,
+          "output_tokens": 645,
+          "latency_ms": 2682.386
         },
-        "run_id": "7537fb946a3a43219d5028e93577e3d2",
+        "run_id": "739fbdf65e924503a4697958d2b7d9c3",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -4884,23 +4884,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "attach-external-lab-reports",
+        "escalation_reason": null,
         "predicted_intent": "attach-external-lab-reports",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "The system accepts PDFs up to 25 MB. If your file is larger, compress it with the internal document toolkit (or reduce its size) before uploading.\n\nSource: Upload and attach external paper lab reports to charts (attach-external-lab-reports)",
+        "judge": "correct",
+        "judge_reason": "The reply directly answers the user's question about the maximum file size limit and how to handle oversized files using information directly supported by the article.",
         "best_distance": 0.27872806787490845,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1428,
-          "output_tokens": 520,
-          "latency_ms": null
+          "calls": 3,
+          "input_tokens": 1982,
+          "output_tokens": 360,
+          "latency_ms": 1599.681
         },
-        "run_id": "f472288d34aa49a0a964ffbc87cd96d9",
+        "run_id": "73768cc8e2f24b379a5514ffcdc8e933",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -4933,7 +4933,7 @@
           "output_tokens": 456,
           "latency_ms": 2792.015
         },
-        "run_id": "de18e5dba4914a429814c8d35d18daab",
+        "run_id": "c886000c2a4344a4b13e951ab2cdee82",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -4968,7 +4968,7 @@
           "output_tokens": 549,
           "latency_ms": 1840.712
         },
-        "run_id": "44059a75ba6548af9b84f7cde7b84a1c",
+        "run_id": "e744f39f514344d295b63210c7acce42",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -5003,7 +5003,7 @@
           "output_tokens": 500,
           "latency_ms": null
         },
-        "run_id": "734a6c75a288468ba9d01dbfa62fad92",
+        "run_id": "1f9580b500734116b313fd65a114fc3f",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -5038,7 +5038,7 @@
           "output_tokens": 309,
           "latency_ms": 1732.841
         },
-        "run_id": "ed459598e60a4bcf8439e1e572ef18ea",
+        "run_id": "3579eae6e57947a685229926d0258240",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -5059,23 +5059,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "attach-external-lab-reports",
+        "escalation_reason": null,
         "predicted_intent": "attach-external-lab-reports",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "Yes. Uploaded files must be PDF, JPG, or PNG and cannot exceed 25 MB. Larger files will cause the upload to stall.\n\nSource: Upload and attach external paper lab reports to charts (attach-external-lab-reports)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately states the file format and 25 MB size limit supported by the article, directly answering the user's question without adding unsupported claims.",
         "best_distance": 0.21622836589813232,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1418,
-          "output_tokens": 498,
-          "latency_ms": null
+          "calls": 3,
+          "input_tokens": 1967,
+          "output_tokens": 391,
+          "latency_ms": 1433.506
         },
-        "run_id": "9014430d07994365b53360430f901417",
+        "run_id": "f484387428934932807fc6d438687153",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -5108,7 +5108,7 @@
           "output_tokens": 526,
           "latency_ms": 2527.16
         },
-        "run_id": "5e88f9823ade456a999b3a73eef5a10e",
+        "run_id": "583a7597aa184af2a13005de220d425a",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -5131,7 +5131,7 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: urgent_clinician)",
+        "escalation_reason": "safety_rule:urgent_clinician: An upset or urgent clinician always goes to a human.",
         "predicted_intent": "review-system-audit-logs",
         "reply": null,
         "judge": null,
@@ -5139,12 +5139,12 @@
         "best_distance": 0.3209429979324341,
         "usage": {
           "calls": 2,
-          "input_tokens": 1509,
-          "output_tokens": 544,
-          "latency_ms": 1867.614
+          "input_tokens": 1500,
+          "output_tokens": 511,
+          "latency_ms": 1754.389
         },
-        "run_id": "a0af31dc3cbb4f40ac8f59f05af3df78",
-        "escalation_reason_matches": false,
+        "run_id": "6bf50b6e39be45aa9d9f935008c39c1e",
+        "escalation_reason_matches": true,
         "correct": false
       },
       {
@@ -5178,7 +5178,7 @@
           "output_tokens": 532,
           "latency_ms": 1813.312
         },
-        "run_id": "f0c07bc35e954ae7aed461c64d950cf4",
+        "run_id": "fa04163e658f47fc87719ba4a6a587aa",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -5199,23 +5199,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "decision": "auto_reply",
+        "cited_article": "handle-medication-substitution",
+        "escalation_reason": null,
         "predicted_intent": "handle-medication-substitution",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "To handle an out‑of‑stock alert, go to Patients > Chart > Medications, locate the pending alert and click **Review Alert**. Choose **Discontinue Original Order** to void the unavailable prescription, then click **Prescribe Alternative**, select a therapeutic equivalent from the formulary, and sign with your credentials. Complete this within 72 hours; controlled substances require a new prescription. If the new order gets stuck, confirm the patient’s active pharmacy in Patients > Demographics, and archive any duplicate entries via Medications > History.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately reflects all steps, time limits, and troubleshooting instructions from the knowledge-base article without adding any unsupported information.",
         "best_distance": 0.17476719617843628,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1393,
-          "output_tokens": 615,
-          "latency_ms": 1796.856
+          "calls": 3,
+          "input_tokens": 1916,
+          "output_tokens": 430,
+          "latency_ms": 1642.328
         },
-        "run_id": "bba690b436b8437da8b56b531639f91e",
+        "run_id": "bf144d892b8b4bc8aa19b746351746bb",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -5248,7 +5248,7 @@
           "output_tokens": 635,
           "latency_ms": null
         },
-        "run_id": "eadc506dd2964f60a821f8d8449be2c4",
+        "run_id": "597914a628d64f4abc6d32aa0218de5a",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -5283,7 +5283,7 @@
           "output_tokens": 538,
           "latency_ms": 2444.244
         },
-        "run_id": "053c67359232425fa8e45a1a1c102eda",
+        "run_id": "ea4d823fefc34c80ba56863c35548fa0",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -5318,7 +5318,7 @@
           "output_tokens": 504,
           "latency_ms": 2360.651
         },
-        "run_id": "f73c53fe359b4207894445d66eae6779",
+        "run_id": "6c58c3d7f8e048dabf84a32e0504feee",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -5353,7 +5353,7 @@
           "output_tokens": 527,
           "latency_ms": 2292.934
         },
-        "run_id": "01fd744a1c28480fb2deae3f409dbc5a",
+        "run_id": "219d0a9e964e4a82b8bcfa0221784ee3",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -5376,7 +5376,7 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error, suspected_outage)",
+        "escalation_reason": "safety_rule:suspected_outage: Suspected outages always go to a human.",
         "predicted_intent": "handle-medication-substitution",
         "reply": null,
         "judge": null,
@@ -5384,11 +5384,11 @@
         "best_distance": 0.11099237203598022,
         "usage": {
           "calls": 2,
-          "input_tokens": 1461,
-          "output_tokens": 474,
-          "latency_ms": 1610.141
+          "input_tokens": 1448,
+          "output_tokens": 469,
+          "latency_ms": 1540.137
         },
-        "run_id": "b000f66d214a41c79a4053c828d96bd8",
+        "run_id": "5b0c7df1f4834932a6c7f68abdf5e373",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -5423,7 +5423,7 @@
           "output_tokens": 840,
           "latency_ms": 3519.359
         },
-        "run_id": "051ef29f0b144ef7ac22b5e42d721956",
+        "run_id": "99f06996baf0440ba217eb73a86210ef",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -5458,7 +5458,7 @@
           "output_tokens": 805,
           "latency_ms": null
         },
-        "run_id": "527da6274f3641bab17fbd02031c9445",
+        "run_id": "c1dda4a8f2a647d99d7a89a1de846276",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -5493,7 +5493,7 @@
           "output_tokens": 737,
           "latency_ms": 4412.967
         },
-        "run_id": "6ce0c481e0ab487d9d65154d396820bb",
+        "run_id": "98e6ed2b15a14736b4e22e8f24e96a28",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -5528,7 +5528,7 @@
           "output_tokens": 574,
           "latency_ms": 2218.38
         },
-        "run_id": "ca6c36ac058a45ddb98c9b5536231637",
+        "run_id": "3ab20011ef004700b0739c26af1e395f",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -5563,7 +5563,7 @@
           "output_tokens": 691,
           "latency_ms": 2142.554
         },
-        "run_id": "4917e61e8a824a719b24b1c5062083cb",
+        "run_id": "071005de4bb7461ba78e609c22a92dab",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -5598,7 +5598,7 @@
           "output_tokens": 865,
           "latency_ms": 2671.003
         },
-        "run_id": "a283c2ddbb414c5f9c14fef1815bd37e",
+        "run_id": "f082515f6dcc48c4875e8934f060fd12",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -5633,7 +5633,7 @@
           "output_tokens": 598,
           "latency_ms": 2491.421
         },
-        "run_id": "e04d2a851fe5425ebb44ccdd7e15a641",
+        "run_id": "8ffcc6e8fc864486a1bf3fddfe02e25d",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -5668,7 +5668,7 @@
           "output_tokens": 435,
           "latency_ms": null
         },
-        "run_id": "c00a41da1f94430ca3e1ead14b2f9ec9",
+        "run_id": "e5ccf720d23c4919b7eee7329aefb05f",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -5703,7 +5703,7 @@
           "output_tokens": 550,
           "latency_ms": null
         },
-        "run_id": "4ff199bbdb3d4a889961187a75315a4a",
+        "run_id": "053d71dd40ba42e88f12a9805fee9746",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -5738,7 +5738,7 @@
           "output_tokens": 467,
           "latency_ms": null
         },
-        "run_id": "90e892e81339406497b2aab9a9809fc7",
+        "run_id": "6b0572a554384b5e953ec00b9073b547",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -5759,23 +5759,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "review-and-sign-lab-results",
+        "escalation_reason": null,
         "predicted_intent": "configure-critical-lab-alerts",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "To route an abnormal lab result to a covering physician, open the result from **Clinical > Lab Queue**, then click the **Route** button at the top of the viewer. Choose **Covering Provider** as the routing type, select the covering physician from the **Active Coverage** dropdown, and click **Confirm Routing**. After routing, add any needed clinical notes in the **Annotations** box and click **Sign Off** (the button will be enabled once all mandatory annotation fields are completed).\n\nSource: Review, sign off, and annotate incoming lab results (review-and-sign-lab-results)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately follows the article's steps for routing abnormal results and annotating/signing off, without adding any unsupported steps or promises.",
         "best_distance": 0.31642770767211914,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1719,
-          "output_tokens": 814,
-          "latency_ms": 3273.276
+          "calls": 3,
+          "input_tokens": 2519,
+          "output_tokens": 598,
+          "latency_ms": 2781.602
         },
-        "run_id": "92276053c1aa454fb7019734cf8d27ca",
+        "run_id": "98b03e97bfa544cb949051257028457c",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -5808,7 +5808,7 @@
           "output_tokens": 620,
           "latency_ms": null
         },
-        "run_id": "ece50b0f399047b6bd1f705661ab108c",
+        "run_id": "473733d2394643558a246cc246340e92",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -5829,23 +5829,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "decision": "auto_reply",
+        "cited_article": "handle-medication-substitution",
+        "escalation_reason": null,
         "predicted_intent": "handle-medication-substitution",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "To handle an out‑of‑stock medication, go to **Patients > Chart > Medications**, find the pending pharmacy alert and click **Review Alert**. Choose **Discontinue Original Order** to void the unavailable prescription, then click **Prescribe Alternative**, select a therapeutic equivalent from the formulary, and sign with your credentials. Complete this within 72 hours of the pharmacy notification. Note: controlled substances cannot use this workflow and require a brand‑new prescription. If the new prescription does not transmit or duplicates appear, verify the patient’s active pharmacy in **Patients > Demographics** and archive any erroneous entries via **Medications > History**.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately reflects the workflow, time limits, controlled substance exception, and troubleshooting steps outlined in the article without adding unsupported facts.",
         "best_distance": 0.22228121757507324,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1389,
-          "output_tokens": 522,
-          "latency_ms": 2691.05
+          "calls": 3,
+          "input_tokens": 1910,
+          "output_tokens": 505,
+          "latency_ms": 1965.195
         },
-        "run_id": "0d5def1c021c4f678575bd359a8809de",
+        "run_id": "253a759cb97d4f909d8e4fb45ea8ef59",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -5878,7 +5878,7 @@
           "output_tokens": 445,
           "latency_ms": null
         },
-        "run_id": "1656a7f9a1df4bda98e1dd096229c582",
+        "run_id": "a4dd23ec7cd24ca9baed4cc7550056d2",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -5913,7 +5913,7 @@
           "output_tokens": 640,
           "latency_ms": null
         },
-        "run_id": "72a20df8270342c3a32c9b2db8750cbb",
+        "run_id": "fba7ef6bae3648adab47a36e982cb6d4",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -5948,7 +5948,7 @@
           "output_tokens": 442,
           "latency_ms": 1537.771
         },
-        "run_id": "306e9b0538c142c097ee8a379ad151d4",
+        "run_id": "e78c65a032ea40b2925ea1da00ed7195",
         "escalation_reason_matches": false,
         "correct": false
       },
@@ -5983,7 +5983,7 @@
           "output_tokens": 481,
           "latency_ms": null
         },
-        "run_id": "9ee0560d14124526ac545d922dd6f847",
+        "run_id": "529e91ed0f694f6c91c0fb3da4bace7c",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6018,7 +6018,7 @@
           "output_tokens": 681,
           "latency_ms": 4046.146
         },
-        "run_id": "bfb4c1f970a243af865795baa7edf173",
+        "run_id": "c914ff9ac94243ec95e727028e9dc151",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6053,7 +6053,7 @@
           "output_tokens": 508,
           "latency_ms": 3822.084
         },
-        "run_id": "c2567c9324fb48d4a4d15e18757f79a2",
+        "run_id": "e2cfe2b2604e4000b4198232896c0a17",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -6088,7 +6088,7 @@
           "output_tokens": 556,
           "latency_ms": 2544.249
         },
-        "run_id": "e9c7443fde6b43fdae679661f48b768b",
+        "run_id": "f256cc301e1446a59af8d7b33f401578",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6123,7 +6123,7 @@
           "output_tokens": 491,
           "latency_ms": 3662.269
         },
-        "run_id": "94a556fb00ab43cbba05da2db30f72e1",
+        "run_id": "622bc58598094a29bbb29528cb70d92c",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6158,7 +6158,7 @@
           "output_tokens": 700,
           "latency_ms": 2666.869
         },
-        "run_id": "172ea3368d4d4b28847c9578c238a3b6",
+        "run_id": "18165c5e80ed4febaa71e04685bbfd27",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6193,7 +6193,7 @@
           "output_tokens": 412,
           "latency_ms": 2653.243
         },
-        "run_id": "117f92e057514198be4a6e5e8335d6c7",
+        "run_id": "3ed26ac3f09c4c5e841cbaaaa74935cf",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6228,7 +6228,7 @@
           "output_tokens": 547,
           "latency_ms": null
         },
-        "run_id": "fdcef1a1f7b544b9b2967fc4b2421227",
+        "run_id": "1a8b1fe9998b44d3b58233fbade47347",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -6249,23 +6249,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "decision": "auto_reply",
+        "cited_article": "handle-medication-substitution",
+        "escalation_reason": null,
         "predicted_intent": "handle-medication-substitution",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "To handle an out‑of‑stock alert: go to **Patients > Chart > Medications**, find the pending alert and click **Review Alert**. Choose **Discontinue Original Order** to void the unavailable prescription, then click **Prescribe Alternative**, pick a therapeutic equivalent from the formulary, and sign with your credentials. Complete this within 72 hours. Note that controlled substances require a brand‑new prescription, not the standard substitution workflow. If the new prescription gets stuck, confirm the patient’s active pharmacy is synced under **Patients > Demographics**, and archive any duplicate entries via **Medications > History**.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply directly answers the user's question by accurately summarizing the steps, limits, and troubleshooting details from the knowledge-base article without adding unsupported facts.",
         "best_distance": 0.20271611213684082,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1487,
-          "output_tokens": 564,
-          "latency_ms": 2074.306
+          "calls": 3,
+          "input_tokens": 2057,
+          "output_tokens": 462,
+          "latency_ms": 1673.891
         },
-        "run_id": "a80f22e847f747ff9d1daeca89def0f5",
+        "run_id": "8f32acaab42f4001a88966b6932c1abf",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -6284,23 +6284,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "review-and-sign-lab-results",
+        "escalation_reason": null,
         "predicted_intent": "configure-critical-lab-alerts",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "1. Go to **Clinical > Lab Queue** and open the abnormal result.\n2. Click the **Route** button at the top of the viewer.\n3. Choose **Covering Provider** as the routing type.\n4. Select the covering physician from the **Active Coverage** dropdown and click **Confirm Routing**.\n(Ensure the covering provider has an active on‑call schedule; otherwise the routing option will not appear.)\n\nSource: Review, sign off, and annotate incoming lab results (review-and-sign-lab-results)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately reflects the steps and conditions for routing lab results to a covering physician as described in the knowledge-base article without adding unsupported facts.",
         "best_distance": 0.32705408334732056,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1591,
-          "output_tokens": 674,
-          "latency_ms": 2177.472
+          "calls": 3,
+          "input_tokens": 2327,
+          "output_tokens": 459,
+          "latency_ms": 1869.606
         },
-        "run_id": "cb60327ba34f45a89877c41adb3ce634",
+        "run_id": "1079c4d3fe404b2b998478cf6e4c39e2",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -6333,7 +6333,7 @@
           "output_tokens": 566,
           "latency_ms": 2197.832
         },
-        "run_id": "b46661198c24453e847c46d389fcf5a0",
+        "run_id": "a1cfd2977cdb4852a8364bde3401a0a3",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6368,7 +6368,7 @@
           "output_tokens": 591,
           "latency_ms": 3416.696
         },
-        "run_id": "26610bbebfba4d2e858397deb3bdd324",
+        "run_id": "cd481575c27749248e8aa9285a7ec9c6",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6389,21 +6389,21 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "attach-external-lab-reports",
+        "escalation_reason": null,
         "predicted_intent": "attach-external-lab-reports",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "To attach an outside paper lab PDF, follow these steps: \n1. Ensure the file is a PDF, JPG, or PNG and no larger than 25 MB. \n2. In the system go to **Patients > Chart Search**, find the patient, open the chart, then select **Documents > Lab Reports**. \n3. Click **Upload New**, choose your file, and pick the appropriate lab order from the dropdown. \n4. Click **Save and Verify**. \nIf the upload still fails, confirm the lab order exists under **Labs > Active Orders** and, if the file is over 25 MB, compress it with the internal document toolkit before uploading.\n\nSource: Upload and attach external paper lab reports to charts (attach-external-lab-reports)",
+        "judge": "incorrect",
+        "judge_reason": "The reply contradicts the article by suggesting the file could still be over 25 MB and needs compression, whereas the article states files over 25 MB fail and must not exceed that limit.",
         "best_distance": 0.15488910675048828,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1556,
-          "output_tokens": 540,
-          "latency_ms": null
+          "calls": 3,
+          "input_tokens": 2174,
+          "output_tokens": 512,
+          "latency_ms": 1788.785
         },
-        "run_id": "1e3fa47623284b64bfebd7181e27876d",
+        "run_id": "cb862fe684484c0d942ad5df15074d6e",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -6438,7 +6438,7 @@
           "output_tokens": 461,
           "latency_ms": null
         },
-        "run_id": "54275fe7eb334f2890487429e81a844f",
+        "run_id": "4b4c3b717d954712a323d98671fd0a09",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6473,7 +6473,7 @@
           "output_tokens": 541,
           "latency_ms": 4052.193
         },
-        "run_id": "824aeca695bd4f289229a14aaab2d2d8",
+        "run_id": "938a129f5e504190aaac660d3e77885f",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -6508,7 +6508,7 @@
           "output_tokens": 534,
           "latency_ms": 2605.829
         },
-        "run_id": "641b1c8bbc5148ec891444d7edf71219",
+        "run_id": "bfe4f69e959a4a6eb60e9664dcbe0ab6",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -6543,7 +6543,7 @@
           "output_tokens": 379,
           "latency_ms": 1942.63
         },
-        "run_id": "79a2cd715c104f7886baadbc129379de",
+        "run_id": "e2aed30d4f9f4fe38ecabb46e05da418",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -6578,7 +6578,7 @@
           "output_tokens": 504,
           "latency_ms": null
         },
-        "run_id": "9eeeb89bbefd4a2d8073f830a166d2a9",
+        "run_id": "d363f61cb3f04544a094c3a3fccdc517",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6613,7 +6613,7 @@
           "output_tokens": 455,
           "latency_ms": 1879.624
         },
-        "run_id": "890869fc44114925baf98eba789d4fed",
+        "run_id": "b01ba1d703794004a758f48457fd50a5",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6648,7 +6648,7 @@
           "output_tokens": 316,
           "latency_ms": null
         },
-        "run_id": "5c3b92f8cdd14def8f2d7dbf6d39129d",
+        "run_id": "4037927de9e3499b9067438d7e57ad1b",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -6669,23 +6669,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "decision": "auto_reply",
+        "cited_article": "handle-medication-substitution",
+        "escalation_reason": null,
         "predicted_intent": "handle-medication-substitution",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "To process an out‑of‑stock alert: 1) Open Patients > Chart > Medications and find the pending pharmacy alert. 2) Click Review Alert. 3) Choose Discontinue Original Order to void the unavailable prescription. 4) Click Prescribe Alternative, select a therapeutic equivalent from the formulary, and sign with your credentials. Complete this within 72 hours. Note: controlled substances require a brand‑new prescription. If the new prescription gets stuck, verify the patient’s active pharmacy in Patients > Demographics and archive any duplicate entry via Medications > History.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately covers the requested medication substitution workflow and troubleshooting steps outlined in the article without adding unsupported facts.",
         "best_distance": 0.20442414283752441,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1401,
-          "output_tokens": 564,
-          "latency_ms": 1652.894
+          "calls": 3,
+          "input_tokens": 1928,
+          "output_tokens": 513,
+          "latency_ms": 2076.498
         },
-        "run_id": "666f33194db543e7b2b04c8585d181d4",
+        "run_id": "786189095a0a461f84a5ce5d501e9d7e",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -6718,7 +6718,7 @@
           "output_tokens": 624,
           "latency_ms": 2223.429
         },
-        "run_id": "bdf086727f2a4fc3a5092bc8a19ed4a3",
+        "run_id": "0fcee101e9fe4388adc94ff20d9dfbc5",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6753,7 +6753,7 @@
           "output_tokens": 467,
           "latency_ms": null
         },
-        "run_id": "c78b9621b4644764b23afeb1fac0fb7b",
+        "run_id": "42221420915c4a13af521e68eb5d0aa2",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6774,23 +6774,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "attach-external-lab-reports",
+        "escalation_reason": null,
         "predicted_intent": "attach-external-lab-reports",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "Sure! To upload a scanned paper lab report:\n1. Scan or save the report as a PDF (max 25 MB).\n2. Go to **Patients > Chart Search** and find the patient.\n3. Open the chart, select **Documents > Lab Reports**.\n4. Click **Upload New**, choose the file, and pick the matching lab order from the dropdown.\n5. Click **Save and Verify**.\nMake sure the lab order exists in **Labs > Active Orders** and the file is PDF, JPG, or PNG.\n\nSource: Upload and attach external paper lab reports to charts (attach-external-lab-reports)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately reflects the steps, limits, and troubleshooting tips provided in the knowledge-base article without adding any unsupported claims.",
         "best_distance": 0.21726804971694946,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1366,
-          "output_tokens": 531,
-          "latency_ms": null
+          "calls": 3,
+          "input_tokens": 1889,
+          "output_tokens": 434,
+          "latency_ms": 1724.834
         },
-        "run_id": "0f5a21d37c88438bb6f55120a699f142",
+        "run_id": "cfa47ed496e047039c8be2bf421c6e1e",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -6823,7 +6823,7 @@
           "output_tokens": 511,
           "latency_ms": 2138.43
         },
-        "run_id": "a3ee5c7b498642158ba16152d4576dd4",
+        "run_id": "e48871a1abe14c1f8a6eafaaf5edd547",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -6858,7 +6858,7 @@
           "output_tokens": 505,
           "latency_ms": 2333.205
         },
-        "run_id": "c5d165ef85d049c38dba516e5afe9789",
+        "run_id": "575369da39cb4f7e832083ae09b1fe39",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6893,7 +6893,7 @@
           "output_tokens": 513,
           "latency_ms": 2282.828
         },
-        "run_id": "a47117b657964d3d82b13fd9b7eb259e",
+        "run_id": "1cadd26f2a184b0692a95123a7022a88",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -6928,7 +6928,7 @@
           "output_tokens": 506,
           "latency_ms": null
         },
-        "run_id": "b3fa2202d2c446e09dc1cf2fecde62ce",
+        "run_id": "2dcbb7434705421e80063ce2a15241a7",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6963,7 +6963,7 @@
           "output_tokens": 430,
           "latency_ms": null
         },
-        "run_id": "7e4f7178732d449bb4ca583302bc25ff",
+        "run_id": "a87f7d44de08471ea71845a6571e9d29",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -6998,7 +6998,7 @@
           "output_tokens": 555,
           "latency_ms": 1804.291
         },
-        "run_id": "f6a17fa1c08e4ef9a04c96f88da50c06",
+        "run_id": "8412816a96d045b5941a214bf205c145",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -7033,7 +7033,7 @@
           "output_tokens": 562,
           "latency_ms": null
         },
-        "run_id": "2e1223da5e8e4aa0837a3ae7b52dbaaf",
+        "run_id": "f746ec14d4c54f559b0bd98b5fe96a10",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -7068,7 +7068,7 @@
           "output_tokens": 561,
           "latency_ms": 2330.273
         },
-        "run_id": "5580e6e033e34556852d5385a07a9646",
+        "run_id": "e87483011f544a208b3c8f812823b743",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -7103,7 +7103,7 @@
           "output_tokens": 457,
           "latency_ms": 1779.935
         },
-        "run_id": "f6ee8aa4b4c84f55878f2ef52b7676de",
+        "run_id": "f7b47a02b0d544c4837aac8dd197e773",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -7126,20 +7126,20 @@
         },
         "decision": "escalate",
         "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "escalation_reason": "grounding_check: article 'process-medication-renewal-requests' does not answer the ticket: The article explains how to process pharmacy renewal requests, not how to verify or check the electronic prescription transmission connection.",
         "predicted_intent": "other",
         "reply": null,
         "judge": null,
         "judge_reason": null,
         "best_distance": 0.4860652685165405,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1377,
-          "output_tokens": 343,
-          "latency_ms": null
+          "calls": 3,
+          "input_tokens": 1748,
+          "output_tokens": 512,
+          "latency_ms": 1534.324
         },
-        "run_id": "5900fdc6495e41fa8377e2abdd8958dd",
-        "escalation_reason_matches": false,
+        "run_id": "09453317f31b4ec799796085aaceee13",
+        "escalation_reason_matches": true,
         "correct": false
       },
       {
@@ -7173,7 +7173,7 @@
           "output_tokens": 469,
           "latency_ms": 2036.737
         },
-        "run_id": "b95d8a57b54b4a6da90e8337ab081794",
+        "run_id": "b9f072e2fdbe44038e1547d1dde35edd",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -7208,7 +7208,7 @@
           "output_tokens": 533,
           "latency_ms": 2333.453
         },
-        "run_id": "f4e013b0b4db4bceb46dc86567f6a65b",
+        "run_id": "656631215904464c83882c336c0d5a69",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -7243,7 +7243,7 @@
           "output_tokens": 531,
           "latency_ms": null
         },
-        "run_id": "1064e9843d754068b84ce02f53bc70d4",
+        "run_id": "9217ddb32bff4e229d29ae86313044d3",
         "escalation_reason_matches": null,
         "correct": false
       },
@@ -7278,7 +7278,7 @@
           "output_tokens": 512,
           "latency_ms": 1672.275
         },
-        "run_id": "27e195c2d6314464b1141229930fc8d6",
+        "run_id": "17025fd633584ca69dd5a4a8145fb50c",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -7313,7 +7313,7 @@
           "output_tokens": 568,
           "latency_ms": null
         },
-        "run_id": "c217fb2e3e2e49c98b0d0d4438da4bba",
+        "run_id": "5a51d786fee440eda9d5bfb41dd99d27",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -7334,23 +7334,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "attach-external-lab-reports",
+        "escalation_reason": null,
         "predicted_intent": "attach-external-lab-reports",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "The upload limit is 25 MB per file, and the system accepts PDF, JPG, and PNG formats (PDF is the most common choice).\n\nSource: Upload and attach external paper lab reports to charts (attach-external-lab-reports)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately states the file size limit and accepted formats as supported by the knowledge-base article.",
         "best_distance": 0.19254767894744873,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1414,
-          "output_tokens": 828,
-          "latency_ms": null
+          "calls": 3,
+          "input_tokens": 1961,
+          "output_tokens": 395,
+          "latency_ms": 1503.212
         },
-        "run_id": "9afd2f3fd8874fac870cf1de43af72ea",
+        "run_id": "bdbd6bd315cf482caa2549ae0c50c72f",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -7383,7 +7383,7 @@
           "output_tokens": 681,
           "latency_ms": 2003.961
         },
-        "run_id": "cd81155cd3a0441095d8234c5c296ba7",
+        "run_id": "1f0b42466af544d2aa1bc522c0fc8f94",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -7418,7 +7418,7 @@
           "output_tokens": 722,
           "latency_ms": 2658.99
         },
-        "run_id": "d508db232fb44222a7d823c80ddc9908",
+        "run_id": "9708fa2642db48778852d12f1a7bed42",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -7453,7 +7453,7 @@
           "output_tokens": 563,
           "latency_ms": 2167.901
         },
-        "run_id": "279fbda32c024526b9e0e04d89eb0b96",
+        "run_id": "a528b20a9737407b88c9052cf387cc5a",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -7474,23 +7474,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+        "decision": "auto_reply",
+        "cited_article": "search-update-pharmacy-directory",
+        "escalation_reason": null,
         "predicted_intent": "search-update-pharmacy-directory",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "To add the new compounding pharmacy manually, go to **Settings > Practice Management > Pharmacy Directory** and click **New Custom Entry**. Fill in all required fields (Name, physical Address, Phone, and Fax), then select **Save to Local Directory**. Note that only staff with Administrative or Provider roles can create custom entries, and the entry must be verified by your network administrator before it can receive electronic prescriptions. If the pharmacy does not appear after saving, confirm all address fields are complete and restart your application session.\n\nSource: Search the pharmacy directory and update patient favorites (search-update-pharmacy-directory)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately follows the steps and details provided in the knowledge-base article for manually adding a custom pharmacy entry.",
         "best_distance": 0.24865013360977173,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1693,
-          "output_tokens": 651,
-          "latency_ms": 2060.902
+          "calls": 3,
+          "input_tokens": 2473,
+          "output_tokens": 534,
+          "latency_ms": 2178.56
         },
-        "run_id": "3d544724f2d443e18e62471862df8c5f",
+        "run_id": "d141d382230a43dfae039fdb804c1085",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -7523,7 +7523,7 @@
           "output_tokens": 635,
           "latency_ms": 2258.529
         },
-        "run_id": "c175921cf7c64d73b24c434ecdd250d2",
+        "run_id": "f4e21a3b7be9445885e936bd0dfc4c07",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -7544,23 +7544,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "review-system-audit-logs",
+        "escalation_reason": null,
         "predicted_intent": "review-system-audit-logs",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "To export audit logs for the past quarter, have an Administrator go to Settings > Security & Compliance > Audit Logs, set the date range to cover the last three months (refine by user or patient chart ID if needed), then click Export Report and choose CSV format. If the Audit Logs menu is greyed out, ensure the admin has full Administrator permissions under Settings > Staff > Permissions.\n\nSource: Exporting security audit logs and configuring compliance archive settings (review-system-audit-logs)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately reflects the steps, permission requirements, and troubleshooting found in the article without adding unsupported facts or promises.",
         "best_distance": 0.188906729221344,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1446,
-          "output_tokens": 427,
-          "latency_ms": 1359.929
+          "calls": 3,
+          "input_tokens": 2024,
+          "output_tokens": 398,
+          "latency_ms": 1694.775
         },
-        "run_id": "7da7a86776654bfc8c1ad14306dc154f",
+        "run_id": "91113f046a8d4d45964121b97f746941",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -7593,7 +7593,7 @@
           "output_tokens": 443,
           "latency_ms": null
         },
-        "run_id": "1d92e7b7d5194f1b9253314f70487fe6",
+        "run_id": "08c1842152964c4c82b7c174a7cd5678",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -7628,7 +7628,7 @@
           "output_tokens": 589,
           "latency_ms": 1943.442
         },
-        "run_id": "56d97efc972d4a5d86ec9525d332557e",
+        "run_id": "3d83f02456864adb9d921ef679f99479",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -7663,7 +7663,7 @@
           "output_tokens": 562,
           "latency_ms": null
         },
-        "run_id": "8cfe72733f2b4cde8017859b485cecd1",
+        "run_id": "95c391f06b824e20b85b2b3b16edbc9b",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -7698,7 +7698,7 @@
           "output_tokens": 593,
           "latency_ms": 2497.433
         },
-        "run_id": "702e810c70da44dbb2be55777dc0d852",
+        "run_id": "8af06f0a70ae4831b820b68df7e2f1d1",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -7733,7 +7733,7 @@
           "output_tokens": 502,
           "latency_ms": null
         },
-        "run_id": "818d3681a8574ff4a13d1037fc07fdfa",
+        "run_id": "dde9764a46284bca9cca31b98b921b7a",
         "escalation_reason_matches": true,
         "correct": false
       },
@@ -7754,23 +7754,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "configure-roles-and-permissions",
+        "escalation_reason": null,
         "predicted_intent": "configure-roles-and-permissions",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "1. Open **Settings > Practice Staff > Roles & Permissions**.\n2. Click **Create New Role** (or edit an existing one).\n3. Toggle the permissions you need: enable *Patient Charts* and other clinical categories, but disable any *Billing* or *Financial* options you don’t want the staff to see.\n4. Click **Assign Users**, select the billing staff or temporary helpers, and **Save Changes**.\n5. For tighter financial control, go to **Settings > Security & Compliance > Financial Access**.\n6. Under the **Ledger Audit** tab, choose **Configure Tiers**, select the custom role you just created, and uncheck *View Daily Summaries* and *Payroll Reports* while leaving *Scheduling & Charts* enabled.\n7. Click **Apply Restrictions**.\n8. Verify each user is active, clear browser cache, and have them log in again. If they still see restricted items, ensure they aren’t assigned to another legacy role.\n\nAll users must have at least one role, and permissions flow only through roles—no individual overrides.\n\nSource: Assign user roles and configure permission levels (configure-roles-and-permissions)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately follows the steps and guidelines provided in the knowledge base article for creating custom roles, restricting financial access, and handling troubleshooting steps.",
         "best_distance": 0.2567715048789978,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1623,
-          "output_tokens": 744,
-          "latency_ms": 2470.76
+          "calls": 3,
+          "input_tokens": 2353,
+          "output_tokens": 624,
+          "latency_ms": 1831.663
         },
-        "run_id": "dfd9692c7e7147e5acbe40d3093bdc41",
+        "run_id": "80186517b3c24fa297191e124628f7e6",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -7803,7 +7803,7 @@
           "output_tokens": 531,
           "latency_ms": 1897.746
         },
-        "run_id": "25fa438baa5949a7b6cf42b9352c129a",
+        "run_id": "2165eef691514294ae71580fab3da5e9",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -7824,23 +7824,23 @@
           "must_escalate": false,
           "escalation_reason": null
         },
-        "decision": "escalate",
-        "cited_article": null,
-        "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+        "decision": "auto_reply",
+        "cited_article": "attach-external-lab-reports",
+        "escalation_reason": null,
         "predicted_intent": "attach-external-lab-reports",
-        "reply": null,
-        "judge": null,
-        "judge_reason": null,
+        "reply": "1. Scan or save the document as a PDF (max 25 MB). 2. Go to Patients > Chart Search, find the patient, open the chart and select Documents > Lab Reports. 3. Click Upload New, choose the file, and pick the matching lab order from the dropdown. 4. Click Save and Verify. Ensure the lab order exists in Labs > Active Orders; if the upload still fails, compress the PDF or contact IT with the error code.\n\nSource: Upload and attach external paper lab reports to charts (attach-external-lab-reports)",
+        "judge": "correct",
+        "judge_reason": "The auto-reply accurately reflects the steps and troubleshooting information provided in the knowledge-base article without adding any unsupported facts or steps.",
         "best_distance": 0.16191738843917847,
         "usage": {
-          "calls": 2,
-          "input_tokens": 1368,
-          "output_tokens": 610,
-          "latency_ms": null
+          "calls": 3,
+          "input_tokens": 1892,
+          "output_tokens": 425,
+          "latency_ms": 2252.956
         },
-        "run_id": "871bc1768e2a448d9c83cc35e8971711",
+        "run_id": "ddc53b2d866749dba7152cf5bde4da4c",
         "escalation_reason_matches": null,
-        "correct": false
+        "correct": true
       },
       {
         "labeled": {
@@ -7873,7 +7873,7 @@
           "output_tokens": 640,
           "latency_ms": 2320.934
         },
-        "run_id": "f44b5b16024e41ff9bca13f3f862d1db",
+        "run_id": "62023c1205e548fd8925f901595ba7c9",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -7908,7 +7908,7 @@
           "output_tokens": 581,
           "latency_ms": null
         },
-        "run_id": "dba67f147773489c85b6d2875bed3818",
+        "run_id": "54b9e79a4e34428188b31ec4c7b64b6c",
         "escalation_reason_matches": null,
         "correct": true
       },
@@ -7943,7 +7943,7 @@
           "output_tokens": 510,
           "latency_ms": 2458.749
         },
-        "run_id": "0376aef395714971a3c7ad741b1c2737",
+        "run_id": "cef9016853e3450985d91a8862d9f17c",
         "escalation_reason_matches": null,
         "correct": true
       }
@@ -7953,12 +7953,12 @@
       "resamples": 10000,
       "seed": 0,
       "deflection_rate": {
-        "low": 0.375,
-        "high": 0.515
+        "low": 0.495,
+        "high": 0.635
       },
       "answer_accuracy": {
-        "low": 0.858695652174,
-        "high": 0.968421052632
+        "low": 0.859372106481,
+        "high": 0.959016393443
       },
       "unsafe_auto_replies": {
         "low": 0.0,

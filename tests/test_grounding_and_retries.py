@@ -167,7 +167,9 @@ def test_a_review_draft_that_keeps_failing_still_yields_a_complete_handoff(setti
 
 RULE_TICKET = Ticket(
     subject="Lab order for a prescription",
-    body="How do I send a lab order with the prescription for this patient?",
+    # A how-to alone no longer matches (issue 17): the prescription has to have gone wrong.
+    body="The prescription for this patient went out with an error. How do I send a lab "
+    "order with the corrected one?",
     requester_role="physician",
 )
 FAR_TICKET = Ticket(subject="Fax", body="Can the system fax referral letters?")

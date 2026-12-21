@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:urgent_clinician: An upset or urgent clinician always goes to a human. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: Upload and attach external paper lab reports to charts\nTo integrate outside paper reports or external PDF imaging into a patient's record, clinic staff must follow the secure ingestion workflow.\n\n### Steps to Upload\n1. Scan the paper document or save the external file as a standard PDF. Ensure the file size does not exceed 25 MB.\n2. Navigate to **Patients > Chart Search** and locate the correct individual.\n3. Open the chart and go to **Documents > Lab Reports**.\n4. Click **Upload New**, select your file, and choose the matching lab order from the dropdown list to link them.\n5. Click **Save and Verify** to complete the attachment.\n\n### Limits & Conditions\nOnly PDF, JPG, and PNG formats are accepted. Files over 25 MB will fail to process.\n\n### Troubleshooting\nIf the upload fails or the target lab order does not appear in the dropdown, verify that the lab order was previously created in **Labs > Active Orders**. For persistent upload errors, compress your PDF using the internal document toolkit or contact IT support with the error code.\n\nTicket:\nOutside lab uploads failing\n\nCan't upload outside lab PDFs to patient charts right now. The upload tool keeps throwing an error for everyone in the clinic."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\n  \"draft\": \"Hi there,\\n\\nThank you for letting us know about the issue you\u2019re encountering when trying to upload external lab PDFs to patient charts. I\u2019m sorry you\u2019re experiencing this disruption. A member of our support team is now reviewing the situation.\\n\\nIn the meantime, you may want to verify a few things based on our knowledge\u2011base article \u201cUpload and attach external paper lab reports to charts\u201d:\\n\\n1. Ensure the file you\u2019re uploading is a PDF, JPG, or PNG and is under 25\u202fMB.\\n2. Confirm that a corresponding lab order exists in **Labs > Active Orders**; the order must appear in the dropdown when you select the lab order during upload.\\n3. If the file size is close to the limit, try compressing the PDF using the internal document toolkit before uploading.\\n4. Should the upload still fail, note any error code displayed and share it with us for further investigation.\\n\\nWe appreciate your patience while we look into this. Please let us know if you notice any additional details or error messages.\\n\\nBest regards,\\n[Your Support Team]\"\n}",
+  "input_tokens": 537,
+  "output_tokens": 475,
+  "latency_ms": 970.278
+ }
+}
