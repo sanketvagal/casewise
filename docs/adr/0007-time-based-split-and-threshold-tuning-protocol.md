@@ -59,6 +59,8 @@ The default stays at 0.30, a decision made after seeing weeks 3–4 and so discl
 
 **Update, 2026-12-21 (issue 17): the override was re-checked and still holds.** Issue 17 narrowed two rules (ADR 15). On weeks 1–2 the sweep again chose **0.39** (52.0% deflection, 0 unsafe; `gen-039` at 0.397 still pins it), so `HELD_OUT_OVERRIDE` applies as written. Its reason hasn't changed either: `gen-226` (0.381) matches neither narrowed rule, and its grounding verdict is cached. No weeks 3–4 run at 0.39 was made, so this choice saw no new held-out results. The baseline at 0.30 (history line 10): 37.5% deflection, 96.2% accuracy, 0 unsafe, escalation recall 100%. One weeks 3–4 finding is disclosed in ADR 15 and left unfixed: `gen-311`, a patient-data ticket the narrowed rules no longer catch, which the grounding check escalates.
 
+**Update, 2026-12-21 (issue 18): the override still holds.** Issue 18 widened `patient_data_exposure` (ADR 16). The weeks 1–2 sweep chose **0.39** again with the same 52.0% deflection, `gen-226` still matches no rule, and no weeks 3–4 run at 0.39 was made. The baseline at 0.30 (history line 11) is identical to line 10, ticket by ticket. `gen-311` still matches no rule.
+
 What this shows about the protocol: one weeks 1–2 ticket can pin the threshold, and once it is removed the next-closest ticket sets it, with nothing to spare. The held-out weeks caught a looser threshold that weeks 1–2 could not. A margin in the tuning objective would be a change to this protocol, informed by weeks 3–4, and needs its own decision.
 
 ## Considered options

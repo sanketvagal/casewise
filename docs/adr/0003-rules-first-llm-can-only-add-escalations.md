@@ -23,7 +23,7 @@ A model asked "is this safe to auto-reply?" will sometimes say yes when it shoul
 ## Consequences
 
 - Unsafe auto-replies on rule-covered tickets depend on the rules file, not on model behavior. The ablation that turns rules off (issue 08) measures what they contribute.
-- Phrase matching is blunt. It over-escalates ("chart" in a harmless how-to question) and misses phrasings nobody listed. Over-escalation costs deflection, which is the accepted trade. Misses are caught only if a later model check also escalates, so the rules file needs tuning against the weeks 1-2 tickets. ADR 15 (issue 17) did that for `prescription_error` and `patient_data_exposure`.
+- Phrase matching is blunt. It over-escalates ("chart" in a harmless how-to question) and misses phrasings nobody listed. Over-escalation costs deflection, which is the accepted trade. Misses are caught only if a later model check also escalates, so the rules file needs tuning against the weeks 1-2 tickets. ADR 15 (issue 17) did that for `prescription_error` and `patient_data_exposure`, and ADR 16 (issue 18) widened `patient_data_exposure` for the weeks 1-2 tickets it missed.
 - Rule ids appear in escalation reasons, traces and, later, evaluation results. Renaming one breaks comparisons across runs.
 - Rules are checked in file order and the first match is the headline reason, so order in the file is meaningful.
 - Every escalation costs two chat calls, intent and the suggested draft (from issue 03). With the call cache this is paid once per ticket.

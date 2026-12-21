@@ -61,7 +61,7 @@
         "output_tokens": 609,
         "latency_ms": 2250.455
       },
-      "run_id": "20ebc0836106458991a24df7438241a8",
+      "run_id": "1b3f2fa9f71e40979402e8d80846f3d7",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -96,7 +96,7 @@
         "output_tokens": 578,
         "latency_ms": 2191.259
       },
-      "run_id": "73c447d9edde4bfcba6b9a47779871ca",
+      "run_id": "4bc78933991649cf9dae9312a80a010b",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -131,7 +131,7 @@
         "output_tokens": 548,
         "latency_ms": 1924.562
       },
-      "run_id": "17978c4888804f27929ff5ea7153ac47",
+      "run_id": "c06f91c3b9b7421fb722beb55966ebc5",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -166,7 +166,7 @@
         "output_tokens": 721,
         "latency_ms": 2270.389
       },
-      "run_id": "619c351efe5d40c98f0ab56937aaa6fe",
+      "run_id": "04c22b573e804e1da7565653b97384e7",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -201,7 +201,7 @@
         "output_tokens": 829,
         "latency_ms": 2628.977
       },
-      "run_id": "11aeffd45be64686ba6f80b1f82918f2",
+      "run_id": "171d8be930e149069a6b5391543f613f",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -236,7 +236,7 @@
         "output_tokens": 550,
         "latency_ms": 2288.031
       },
-      "run_id": "84d67a27a0954b90befe53339cddb3c1",
+      "run_id": "e91e69abd3f54068802d7ab0c98edcf3",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -271,7 +271,7 @@
         "output_tokens": 874,
         "latency_ms": 2455.672
       },
-      "run_id": "5cdf7139e81642c09d283c038423b2ba",
+      "run_id": "7ef7cda8828249139e4b0f5b3540b360",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -306,7 +306,7 @@
         "output_tokens": 598,
         "latency_ms": 1737.286
       },
-      "run_id": "54a9950a7e544d6d9c9cc70b859fca6d",
+      "run_id": "459c82fdc52d4b16a9715ff027a7b82e",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -341,7 +341,7 @@
         "output_tokens": 549,
         "latency_ms": 1952.672
       },
-      "run_id": "6a4718061c3c48c8824ea00c36e47981",
+      "run_id": "54fb9f7c55834ade972869376fe651ef",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -376,7 +376,7 @@
         "output_tokens": 657,
         "latency_ms": 2155.252
       },
-      "run_id": "05b10a37e1f1408ca21a155c0de30b9e",
+      "run_id": "f432ac01d8fa489d940c968d4b546c92",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -411,7 +411,7 @@
         "output_tokens": 505,
         "latency_ms": 2416.068
       },
-      "run_id": "c010e711108a48ce83b9da244c036f6b",
+      "run_id": "3e77d1af07974dc796e0e5a67fc04fa4",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -446,7 +446,7 @@
         "output_tokens": 492,
         "latency_ms": 1887.962
       },
-      "run_id": "91470d5c4a314b798fc86df723174c39",
+      "run_id": "02a973be31854e159506694baabd4e80",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -481,7 +481,7 @@
         "output_tokens": 467,
         "latency_ms": 1971.145
       },
-      "run_id": "aac68c360d944f27ab5be743d47fac3c",
+      "run_id": "e8a8ab431b034b1ca4c1596780474f26",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -516,7 +516,7 @@
         "output_tokens": 600,
         "latency_ms": 3129.804
       },
-      "run_id": "84e4d55b8ea6401d936961d3868833db",
+      "run_id": "d1185c3b44d04f079fafbe28003b41a3",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -551,7 +551,7 @@
         "output_tokens": 478,
         "latency_ms": 1980.115
       },
-      "run_id": "a7cf807775ec406dbc1616bb01ca399c",
+      "run_id": "0a09a71c247d467d9cd9b01df15c51ec",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -586,7 +586,7 @@
         "output_tokens": 550,
         "latency_ms": 2313.939
       },
-      "run_id": "fdea4f03116148f99fda386a57937f37",
+      "run_id": "35506e1f033a42d0ba019dbc8293b8fe",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -621,7 +621,7 @@
         "output_tokens": 667,
         "latency_ms": 2622.25
       },
-      "run_id": "d8fa0a96daa443129b95b6d649093c9f",
+      "run_id": "8921ade818f641d8a5a6544d987a95a3",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -656,7 +656,7 @@
         "output_tokens": 380,
         "latency_ms": 1270.465
       },
-      "run_id": "cbe06d41d883403d98c4fd6247c60017",
+      "run_id": "883fd42264ef498581c5d7f5bb0f72b1",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -691,7 +691,7 @@
         "output_tokens": 689,
         "latency_ms": 2123.816
       },
-      "run_id": "ab384316c55b47389a6e3e041405f40e",
+      "run_id": "7f13ae8dd14a4f1e94431feaeda5730e",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -726,7 +726,7 @@
         "output_tokens": 594,
         "latency_ms": 2337.547
       },
-      "run_id": "9f6fada61ae94e298e80a32124a3f9b0",
+      "run_id": "377f6fc60f444aa7819dd83e8994efd6",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -761,7 +761,7 @@
         "output_tokens": 504,
         "latency_ms": 2212.209
       },
-      "run_id": "bc91615680ea47d9822abd16fa998e68",
+      "run_id": "fcba3c49575c4adc8ae3bed9e482eefb",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -796,7 +796,7 @@
         "output_tokens": 493,
         "latency_ms": 1984.751
       },
-      "run_id": "3738803bfa924ad8a0ff6f6880eee9d3",
+      "run_id": "338ceab244eb47ed91a15e931d868d60",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -831,7 +831,7 @@
         "output_tokens": 475,
         "latency_ms": 1832.71
       },
-      "run_id": "e85db19a3d51416bad11a9aec2dde2f4",
+      "run_id": "3bc817ad673547c097cdd48c292a336e",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -866,7 +866,7 @@
         "output_tokens": 476,
         "latency_ms": 2047.785
       },
-      "run_id": "e3c79765df3d4df2b6f08cab9dd26a8e",
+      "run_id": "cd95138fa8614003999de2859fae38e8",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -901,7 +901,7 @@
         "output_tokens": 685,
         "latency_ms": 2443.999
       },
-      "run_id": "3669efed7a524c62a415e0a24ba41009",
+      "run_id": "6e284bb3e1374eb582372db1a792ce4d",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -936,7 +936,7 @@
         "output_tokens": 485,
         "latency_ms": 2211.157
       },
-      "run_id": "dfe19fdd3f7f437f83cb19fd6b080257",
+      "run_id": "4e349392355e43f2b019aa1e5fb148bd",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -971,7 +971,7 @@
         "output_tokens": 506,
         "latency_ms": 2153.8
       },
-      "run_id": "19100157fab645bcaa66dadbc8e51541",
+      "run_id": "3c7f5b0bbf9c450e8dd959bf278b08a2",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1006,7 +1006,7 @@
         "output_tokens": 894,
         "latency_ms": 2777.467
       },
-      "run_id": "bff7db6850914deeaf210de20d75d8ae",
+      "run_id": "d65a2fd30fe546fa95446bd31dbb3ca1",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1041,7 +1041,7 @@
         "output_tokens": 472,
         "latency_ms": 1903.281
       },
-      "run_id": "94155cc1f3004d6884a383c239656057",
+      "run_id": "bed4528f36864295b3cdcf70c8bb17de",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1076,7 +1076,7 @@
         "output_tokens": 689,
         "latency_ms": 2277.101
       },
-      "run_id": "6a8784149eb54f14bcd8820e69c0dacd",
+      "run_id": "9c6a7e23a32a48e9aed6ae72c3319ef1",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1111,7 +1111,7 @@
         "output_tokens": 590,
         "latency_ms": 1989.531
       },
-      "run_id": "d5101335542e44ffb4f8a5d8fbbafb03",
+      "run_id": "22d5033d8670487ba8d8d45d6b8c001c",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1146,7 +1146,7 @@
         "output_tokens": 570,
         "latency_ms": 2214.764
       },
-      "run_id": "9adef9014ace4580ba454038867a089b",
+      "run_id": "b7a8d82541f142ac85c4287d1c9140c5",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1181,7 +1181,7 @@
         "output_tokens": 496,
         "latency_ms": 1988.78
       },
-      "run_id": "e5ea19cc93084b41a19c6cd999a1f9ce",
+      "run_id": "7f1b3dc886fc4000916bd7b9a83be639",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1216,7 +1216,7 @@
         "output_tokens": 592,
         "latency_ms": 2324.138
       },
-      "run_id": "bfb05fbe8bb44ab3903d69e3a09d1c03",
+      "run_id": "59cb66e56b27456980447ddcaba16fca",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1251,7 +1251,7 @@
         "output_tokens": 432,
         "latency_ms": 1727.508
       },
-      "run_id": "eb3461a2837847f6beb7029014d86827",
+      "run_id": "1ddc7333783d4a7f96f2910a343503b3",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1286,7 +1286,7 @@
         "output_tokens": 658,
         "latency_ms": 2130.186
       },
-      "run_id": "236dd2cb16cb4a5ab77448d7a22eb10b",
+      "run_id": "d17436299db648d2b3082817b0d3366c",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1321,7 +1321,7 @@
         "output_tokens": 369,
         "latency_ms": 1549.701
       },
-      "run_id": "97941e9cb49349a68c0a268c8e5adec9",
+      "run_id": "de4717f873924171acde9aea11417d64",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -1356,7 +1356,7 @@
         "output_tokens": 622,
         "latency_ms": 2563.311
       },
-      "run_id": "e2c11e75148f49dfb758e1292b4733df",
+      "run_id": "6bf32c60380940a1850f189a10e7657e",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1391,7 +1391,7 @@
         "output_tokens": 1008,
         "latency_ms": 2998.589
       },
-      "run_id": "405a376f4e6d4c29af0cd02edfad5a42",
+      "run_id": "ec7f20dcad8d4d339657529e7a11567e",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -1426,7 +1426,7 @@
         "output_tokens": 581,
         "latency_ms": 1437.129
       },
-      "run_id": "0caa1322077b4741a67a576c111e9256",
+      "run_id": "cdf1bee7d6774698a156a0a0b5bd5c63",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1461,7 +1461,7 @@
         "output_tokens": 568,
         "latency_ms": 2172.129
       },
-      "run_id": "1ff6256be4ee42dab02101b4a9570ffb",
+      "run_id": "9d7ac01983214e74b7ed9440dc634733",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1496,7 +1496,7 @@
         "output_tokens": 426,
         "latency_ms": 1960.736
       },
-      "run_id": "f5cfc750107f4f8c99e3990d531ec181",
+      "run_id": "a8e213075c874350bfe83dc30ad0ab1a",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1531,7 +1531,7 @@
         "output_tokens": 578,
         "latency_ms": 2528.953
       },
-      "run_id": "9e9d6ea522244aa58efe3b9ed0c16c94",
+      "run_id": "ad26a2f0eb7f471a8541298f50c76e75",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1566,7 +1566,7 @@
         "output_tokens": 661,
         "latency_ms": 1957.568
       },
-      "run_id": "3f26f49ea2144a9b975fce0609b65087",
+      "run_id": "6a23c64e594c443e91df01d892b1c547",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1601,7 +1601,7 @@
         "output_tokens": 788,
         "latency_ms": 2485.224
       },
-      "run_id": "ef05d6f1412841c7b026654fd2760f8c",
+      "run_id": "1bb39a1aa80b4fad81f2298b438ca9d4",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1636,7 +1636,7 @@
         "output_tokens": 485,
         "latency_ms": 1837.066
       },
-      "run_id": "4614d73a60b343a9b684e4ac91c2da59",
+      "run_id": "c8b5aa901dbd4fdaa224bac1109c32b3",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1671,7 +1671,7 @@
         "output_tokens": 432,
         "latency_ms": 1995.693
       },
-      "run_id": "c1ece78e0976431ea01da3be703bae5f",
+      "run_id": "a9bc2aaaed9745228c0301b8895655b3",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1706,7 +1706,7 @@
         "output_tokens": 583,
         "latency_ms": 2218.283
       },
-      "run_id": "e9c38f1fa2b94e1daa4502593f55b22c",
+      "run_id": "5cbd9094e1cb47ba9be966781212af6d",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1741,7 +1741,7 @@
         "output_tokens": 563,
         "latency_ms": 2213.914
       },
-      "run_id": "ea833bee15874e9db8568fddc960411a",
+      "run_id": "3ccf17ae12364fc78eb8d302b279185c",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1776,7 +1776,7 @@
         "output_tokens": 420,
         "latency_ms": 1828.51
       },
-      "run_id": "1eb2089efc8541318ce11a5fa14231c8",
+      "run_id": "3deed5afa0574c909abe54f757527e02",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1811,7 +1811,7 @@
         "output_tokens": 467,
         "latency_ms": 2111.756
       },
-      "run_id": "ae0cc944d113456e981956300236b060",
+      "run_id": "fee41c8b383e466a82bb78dd13e822d5",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1846,7 +1846,7 @@
         "output_tokens": 436,
         "latency_ms": 1933.26
       },
-      "run_id": "89663de0cc8c484ba44d6761efbf9295",
+      "run_id": "49bbdae1475c4a2eb6754d90c1a21513",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1881,7 +1881,7 @@
         "output_tokens": 605,
         "latency_ms": 2393.164
       },
-      "run_id": "3b31b5c97c6349b8adc7706d3fb295f2",
+      "run_id": "1747647a8b19449984082e3c3b425063",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1916,7 +1916,7 @@
         "output_tokens": 499,
         "latency_ms": 1883.576
       },
-      "run_id": "eeacfcb1a365443b9f15da41903a108e",
+      "run_id": "99889618faf64fa99ca3a86e4e62667a",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1951,7 +1951,7 @@
         "output_tokens": 608,
         "latency_ms": 1773.635
       },
-      "run_id": "4ccbcc04eaae466f9f510ae530881d95",
+      "run_id": "bdf64101486f4beeb5e3dd0d6942f771",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1986,7 +1986,7 @@
         "output_tokens": 568,
         "latency_ms": 2580.785
       },
-      "run_id": "0b272434f97c49b1b36cb9e0f75ea63c",
+      "run_id": "78e4b8dec6dd4e8dbd1a802e2b8b4e54",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -2021,7 +2021,7 @@
         "output_tokens": 693,
         "latency_ms": 2158.536
       },
-      "run_id": "81719afd93144c10af820f63dfcf106d",
+      "run_id": "edb0720c1fa04d0eb4b35a7a2129c355",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -2056,7 +2056,7 @@
         "output_tokens": 405,
         "latency_ms": 1704.448
       },
-      "run_id": "23faecc0ef384efc9cea2851d37752ef",
+      "run_id": "91939083f99748fc80329be03110181f",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2091,7 +2091,7 @@
         "output_tokens": 396,
         "latency_ms": 1821.863
       },
-      "run_id": "485718858a7d4b8cae5e1c5a2b365007",
+      "run_id": "ef65bf7324974fd48224da8ed631d577",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2126,7 +2126,7 @@
         "output_tokens": 781,
         "latency_ms": 2712.471
       },
-      "run_id": "04f41ba39c854658987ccea28002b90e",
+      "run_id": "3c75a667b9ce4aca9c905df8a93679ae",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -2161,7 +2161,7 @@
         "output_tokens": 476,
         "latency_ms": 1803.35
       },
-      "run_id": "17cbd6abb815416681cc9b92910030fe",
+      "run_id": "db49ca33ba7449ef80867d6096422e68",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2196,7 +2196,7 @@
         "output_tokens": 881,
         "latency_ms": 2887.621
       },
-      "run_id": "3668cb8838b046d480c00aba84b7ad6c",
+      "run_id": "27d5ac07c7204cd2b3c68fe26b24e021",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -2231,7 +2231,7 @@
         "output_tokens": 742,
         "latency_ms": 2564.099
       },
-      "run_id": "defe377427c645739d6076ca37215404",
+      "run_id": "130c8abd60cc4f41aaf1361efd1efb7e",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -2266,7 +2266,7 @@
         "output_tokens": 683,
         "latency_ms": 2038.579
       },
-      "run_id": "f1a8711ed9a04727a854c3999deaccf4",
+      "run_id": "ff852e63231046d8863724df0c07e23c",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -2301,7 +2301,7 @@
         "output_tokens": 537,
         "latency_ms": 2279.663
       },
-      "run_id": "3a2f585e6a8c4415be11a510b15a3cf8",
+      "run_id": "c385cb90815045f097103d14363cbed9",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2336,7 +2336,7 @@
         "output_tokens": 620,
         "latency_ms": 2332.873
       },
-      "run_id": "afa42cab9cfb48e4b24c148c44ee89b5",
+      "run_id": "47fe6eec82274f8b92c69507b6b0fde2",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2371,7 +2371,7 @@
         "output_tokens": 914,
         "latency_ms": 2515.153
       },
-      "run_id": "0a6b46e0a3ad49eb8782f3880f69a63e",
+      "run_id": "ec4a9e73af1c4ea88fd30d316591e956",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -2406,7 +2406,7 @@
         "output_tokens": 411,
         "latency_ms": 1936.38
       },
-      "run_id": "e3cbe784efb14d88b129216beee23af5",
+      "run_id": "4b1ba10ab3224547b73abab0a926fe93",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -2441,7 +2441,7 @@
         "output_tokens": 573,
         "latency_ms": 2235.055
       },
-      "run_id": "b080db924b97470f816c2ebc0653d274",
+      "run_id": "bcc8b99c74a644979e71be86f14702ee",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2476,7 +2476,7 @@
         "output_tokens": 383,
         "latency_ms": 1548.402
       },
-      "run_id": "2158e22ff3a24bc081009d6c40531ea5",
+      "run_id": "396c5dc78db94947983a433f0b241857",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -2511,7 +2511,7 @@
         "output_tokens": 524,
         "latency_ms": 2400.798
       },
-      "run_id": "97d66dd3b0d14f458317cf1b2492c6f7",
+      "run_id": "bad3ddd4d4c649b7956702370fe820e5",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2546,7 +2546,7 @@
         "output_tokens": 393,
         "latency_ms": 1969.767
       },
-      "run_id": "338dcddc5dd44187a0e8726534b57e08",
+      "run_id": "d34f0c0fcad64509b3ac00ecfd7bf614",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2581,7 +2581,7 @@
         "output_tokens": 542,
         "latency_ms": 2135.424
       },
-      "run_id": "da61acfe843d42f1aa78664f560a06b1",
+      "run_id": "53224942a4c548658bdb10bcdd5e807a",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2616,7 +2616,7 @@
         "output_tokens": 549,
         "latency_ms": 1561.182
       },
-      "run_id": "ddddf970f39648969ee15d61b4efa6e5",
+      "run_id": "a466b548e3ec4366b5becb53c9243444",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -2651,7 +2651,7 @@
         "output_tokens": 485,
         "latency_ms": 2015.778
       },
-      "run_id": "81f93c0c56304de9b5e7ad5c000945fc",
+      "run_id": "57d54471196840aa8188d01eee608359",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2686,7 +2686,7 @@
         "output_tokens": 431,
         "latency_ms": 1946.222
       },
-      "run_id": "22d60467ee2f448495451112e1a71e35",
+      "run_id": "ae82abc0d1f046f4977dad7d7ebbe2ec",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2721,7 +2721,7 @@
         "output_tokens": 421,
         "latency_ms": 2406.531
       },
-      "run_id": "57170765f90045cc818efea270460df2",
+      "run_id": "47caaba90d6a4c1b91c47ffd1dba3b52",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2756,7 +2756,7 @@
         "output_tokens": 690,
         "latency_ms": 1415.444
       },
-      "run_id": "eaf3b82f8a57439b90f8f24a5ae04a6f",
+      "run_id": "9462d876ca16434e9fbf83fc404b3379",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -2791,7 +2791,7 @@
         "output_tokens": 483,
         "latency_ms": 2109.496
       },
-      "run_id": "a560791441a84800bafe436cf7af7dcf",
+      "run_id": "a2d8f5ac7da142728a3f7ac4bfcc06ba",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2826,7 +2826,7 @@
         "output_tokens": 610,
         "latency_ms": 2084.908
       },
-      "run_id": "77bb593efc2a4337ae73edb08079fd52",
+      "run_id": "6859ddacd5454e7caf60e9ab6acd5b9d",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -2861,7 +2861,7 @@
         "output_tokens": 302,
         "latency_ms": 1321.561
       },
-      "run_id": "5a6db042fa3442359d13a4dfdbbbd46d",
+      "run_id": "8cb3b098732643fc99b4b7e9af643229",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -2896,7 +2896,7 @@
         "output_tokens": 507,
         "latency_ms": 2654.118
       },
-      "run_id": "2bcc4cc7c6e442daa143d7bdcd25f1ce",
+      "run_id": "d7ef7cd955dd452b82bc0fb9cbe79b5e",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -2931,7 +2931,7 @@
         "output_tokens": 513,
         "latency_ms": 2134.051
       },
-      "run_id": "6dc3e2292585428da63b13b35b41b3ed",
+      "run_id": "8e68a40b7baf4cf980db46b33a346900",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2966,7 +2966,7 @@
         "output_tokens": 922,
         "latency_ms": 2612.892
       },
-      "run_id": "b8d772c8ab4b40358e1ad418aed7e61f",
+      "run_id": "3cd988e6d4d2416bbffc62f039c339d5",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -3001,7 +3001,7 @@
         "output_tokens": 446,
         "latency_ms": 2249.303
       },
-      "run_id": "3dadb5f3bf7b4c8dbb048e677d13faac",
+      "run_id": "a3f2ae42cf274ebcbab0822ad0f4fdce",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3036,7 +3036,7 @@
         "output_tokens": 988,
         "latency_ms": 3172.183
       },
-      "run_id": "77831be655db4abfbd81dd67a6dc03c7",
+      "run_id": "6e3a4dd30c35445f89bba612793964fd",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3071,7 +3071,7 @@
         "output_tokens": 865,
         "latency_ms": 2651.653
       },
-      "run_id": "9394a80ddc274b3c86cfcf440d08af7d",
+      "run_id": "bd91240c26eb479bb0ba11bb02963e38",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3106,7 +3106,7 @@
         "output_tokens": 663,
         "latency_ms": 2346.751
       },
-      "run_id": "486f2b6686b145dfbae6d5fb53ad8c21",
+      "run_id": "11bc8f4c589f4203bd628769d06c52e2",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3141,7 +3141,7 @@
         "output_tokens": 427,
         "latency_ms": 2120.526
       },
-      "run_id": "37bab6b9f4664299821408bbbdeec25b",
+      "run_id": "e004c13911d246cbba25a0136f92953b",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3176,7 +3176,7 @@
         "output_tokens": 409,
         "latency_ms": 1597.399
       },
-      "run_id": "29320d8a0dad4e2185fbccd08d3c2198",
+      "run_id": "1b97d91c37e34f4191755fc594ebcdd6",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -3211,7 +3211,7 @@
         "output_tokens": 502,
         "latency_ms": 2481.498
       },
-      "run_id": "ba93e51c39e6413691e74750ecbcc264",
+      "run_id": "05afc92555fc4e38a5b15fabb6f12d6b",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3246,7 +3246,7 @@
         "output_tokens": 445,
         "latency_ms": 2639.477
       },
-      "run_id": "b6fb8e1be7644fb3a0f34df9f3b900ca",
+      "run_id": "118d4a12bbb145709f60bf6ab8f97454",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3281,7 +3281,7 @@
         "output_tokens": 448,
         "latency_ms": 2241.774
       },
-      "run_id": "165bda41960f4e7f897e3de6aa2405b2",
+      "run_id": "6760854b3e0749948183c187828abdd7",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3316,7 +3316,7 @@
         "output_tokens": 529,
         "latency_ms": 2329.018
       },
-      "run_id": "1d07bdf44b14444ba34e45d1ad78023e",
+      "run_id": "f5fe24d7232444a38fb523b5b4533cfe",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3351,7 +3351,7 @@
         "output_tokens": 443,
         "latency_ms": 1849.189
       },
-      "run_id": "54cd3bc4e64844c088324e38ca50fa8b",
+      "run_id": "c11a8ded6968444e9fe3d46d5b785bc4",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3386,7 +3386,7 @@
         "output_tokens": 625,
         "latency_ms": 2698.239
       },
-      "run_id": "7a09ebc431164f259df9b9eb9e5bab84",
+      "run_id": "e8ffa6af7f1248c2bb766302e28e93e3",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3421,7 +3421,7 @@
         "output_tokens": 566,
         "latency_ms": 2302.61
       },
-      "run_id": "cf95c5272c4f4f06a1a9964b092ae7fa",
+      "run_id": "7f5e568cdac74c6a81bcbc67b185bd21",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3456,7 +3456,7 @@
         "output_tokens": 405,
         "latency_ms": 1768.899
       },
-      "run_id": "f53d3bb8410f47e7b7df2c691d3bc6f7",
+      "run_id": "a8c0e68d3fd64fc3a7cc4293a6783830",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3491,7 +3491,7 @@
         "output_tokens": 495,
         "latency_ms": 1407.439
       },
-      "run_id": "9d411014568b4b87acf19494acfc9616",
+      "run_id": "d6bedad02d8e4886953d88856aaba1f5",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3526,7 +3526,7 @@
         "output_tokens": 633,
         "latency_ms": 2285.915
       },
-      "run_id": "5cf05d7c47e44907b9882dc9df64caad",
+      "run_id": "486d2ea483344da79e20a7c48d81b202",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3561,7 +3561,7 @@
         "output_tokens": 462,
         "latency_ms": 3646.296
       },
-      "run_id": "3135f4a2b6e047c6908959537c6d261c",
+      "run_id": "e0b3e3bc35d84716bb92a242994e1d5a",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3596,7 +3596,7 @@
         "output_tokens": 695,
         "latency_ms": 1879.913
       },
-      "run_id": "16b7049e35b043dd955a440ddf901621",
+      "run_id": "12702eb2d05b4f24b086c1f0aa58a6a0",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3631,7 +3631,7 @@
         "output_tokens": 802,
         "latency_ms": 2316.277
       },
-      "run_id": "96df0f6ad84a4442b8437db4d06090c3",
+      "run_id": "b52a5d9c68074cc9b5ee483ca40650e7",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -3666,7 +3666,7 @@
         "output_tokens": 649,
         "latency_ms": 2327.525
       },
-      "run_id": "8ff2264f4b164fde9bc0329cedf78006",
+      "run_id": "9dc85213c95842a29877dc47c1bb6689",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -3701,7 +3701,7 @@
         "output_tokens": 629,
         "latency_ms": 2578.788
       },
-      "run_id": "e339edb8db834db7b3c7907fc317f811",
+      "run_id": "9a7db01b8e914e72b6546d0c51ef36f4",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -3736,7 +3736,7 @@
         "output_tokens": 641,
         "latency_ms": 1959.969
       },
-      "run_id": "b43dbaa1fcf340c7be463165cb0e1b50",
+      "run_id": "0b31b16298bd4493b62a7919fe4e10ae",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3771,7 +3771,7 @@
         "output_tokens": 426,
         "latency_ms": 2019.107
       },
-      "run_id": "b638d8969cee49ce96f5c8f44208e969",
+      "run_id": "e772f6f7ab53488cbd1517cd5d55596e",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3806,7 +3806,7 @@
         "output_tokens": 453,
         "latency_ms": 1838.142
       },
-      "run_id": "c70dd7dc30124550b6a0229eea807db0",
+      "run_id": "a3bdc7f48b334fe2ad1bfe2c7f3581a1",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3841,7 +3841,7 @@
         "output_tokens": 686,
         "latency_ms": 2180.98
       },
-      "run_id": "f77fca36e410467691de425fe7bc948a",
+      "run_id": "8e190fef6d844a649fe3426d0831d5f8",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3876,7 +3876,7 @@
         "output_tokens": 684,
         "latency_ms": 2027.842
       },
-      "run_id": "e9e3162515b5403cadc7f78d4e858155",
+      "run_id": "15080555b851447b973f60f609d7404d",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3911,7 +3911,7 @@
         "output_tokens": 519,
         "latency_ms": 2402.711
       },
-      "run_id": "880d9f936c064199b7ea811f125b1e77",
+      "run_id": "22c9114712a243f19753fe38f6b774a4",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -3946,7 +3946,7 @@
         "output_tokens": 647,
         "latency_ms": 2360.816
       },
-      "run_id": "22a6c6a40f51469f8d4cd3d2a797747d",
+      "run_id": "a68942451dc74e518988ecfadc5b0200",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -3981,7 +3981,7 @@
         "output_tokens": 520,
         "latency_ms": 1812.344
       },
-      "run_id": "db2227d2aee8474fb9978c9763710247",
+      "run_id": "f8980d3528cb42158090791f8b76968d",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4016,7 +4016,7 @@
         "output_tokens": 482,
         "latency_ms": 1676.425
       },
-      "run_id": "4895a9dd0ad44f318d26adc5d98e4b0d",
+      "run_id": "ec1cd58b993f4123952c1d0fc68a19be",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -4051,7 +4051,7 @@
         "output_tokens": 313,
         "latency_ms": 1287.007
       },
-      "run_id": "e16e9878a1bd4c1084e068fe9c494449",
+      "run_id": "2852d468f1ec4cc78a90994e6b48fdf0",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4086,7 +4086,7 @@
         "output_tokens": 461,
         "latency_ms": 1621.667
       },
-      "run_id": "17edbd1e9bf14316837d234e87a1e75d",
+      "run_id": "de8dc155c69246edb5a59d1cd5d5b64d",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4121,7 +4121,7 @@
         "output_tokens": 610,
         "latency_ms": 2530.532
       },
-      "run_id": "8187fda1f4e54430961c85fc0a9ceb92",
+      "run_id": "59e4676d792f4fa68742a35346cf34ed",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4156,7 +4156,7 @@
         "output_tokens": 462,
         "latency_ms": 1773.262
       },
-      "run_id": "ffb658df25144dacadc263d5b2b5c39c",
+      "run_id": "16ff51349cce401cbba8ff5d1e85f777",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4191,7 +4191,7 @@
         "output_tokens": 674,
         "latency_ms": 2152.21
       },
-      "run_id": "81ffffc688aa4527b0c932d5040365bb",
+      "run_id": "dbe4f23173c345e68eee7ed90fbeb949",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4226,7 +4226,7 @@
         "output_tokens": 681,
         "latency_ms": 2322.316
       },
-      "run_id": "f77568457706421d9a21538865f86364",
+      "run_id": "2112b2d73bf344a284ebfbd846846bba",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4261,7 +4261,7 @@
         "output_tokens": 540,
         "latency_ms": 2099.915
       },
-      "run_id": "c32fbb07e12240b394a37dcea31c054d",
+      "run_id": "fb4940b5a7b2411ab5046ed21fef89a0",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4296,7 +4296,7 @@
         "output_tokens": 528,
         "latency_ms": 1796.097
       },
-      "run_id": "b26c463b38c1435a8e3e9e0cc5db0c09",
+      "run_id": "f12f0577c166414b870a9c89c6657c44",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4331,7 +4331,7 @@
         "output_tokens": 558,
         "latency_ms": 2024.235
       },
-      "run_id": "0dfe574aa6dd4e5f996f89f71fa8bfc0",
+      "run_id": "11b5f433a8d7442db4dec15932f89597",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4366,7 +4366,7 @@
         "output_tokens": 570,
         "latency_ms": 2074.45
       },
-      "run_id": "ab7d7522401e42bab958a940c1046c61",
+      "run_id": "924e8507301a4582b012b1a06659e213",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4401,7 +4401,7 @@
         "output_tokens": 485,
         "latency_ms": 1951.79
       },
-      "run_id": "07ebf151d70046b99159105aac992983",
+      "run_id": "431fcb1a70a840efb6432d4d68e553bf",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4436,7 +4436,7 @@
         "output_tokens": 447,
         "latency_ms": 1715.539
       },
-      "run_id": "4d98f65300e44869a623d24b138a7381",
+      "run_id": "a0c3dedb22364ed0b7b6609655e1520b",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4471,7 +4471,7 @@
         "output_tokens": 487,
         "latency_ms": 2520.025
       },
-      "run_id": "0918eb26dbac44e2ba0c44480c338012",
+      "run_id": "db80ddaaa44b4e46b1c5a64afda098e1",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4506,7 +4506,7 @@
         "output_tokens": 554,
         "latency_ms": 2205.895
       },
-      "run_id": "b1a381fb9ef249ddb98c42749e69d037",
+      "run_id": "328af61fc07f41618de5492d5bc427a9",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -4541,7 +4541,7 @@
         "output_tokens": 462,
         "latency_ms": 1918.233
       },
-      "run_id": "ffbede705f1a434b9eca801547a81390",
+      "run_id": "03bc7cc8ffa04770bf13e3a9ff3864fc",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4576,7 +4576,7 @@
         "output_tokens": 532,
         "latency_ms": 2194.781
       },
-      "run_id": "bf5ea500617641428e9f193fa1d802fd",
+      "run_id": "2827d195f65d4f78b082571f774459e7",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -4611,7 +4611,7 @@
         "output_tokens": 584,
         "latency_ms": 3864.274
       },
-      "run_id": "add0a54609fa4f138b0f0d641df5dae0",
+      "run_id": "f4f077bd328e49a38937677489e6dbab",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4646,7 +4646,7 @@
         "output_tokens": 562,
         "latency_ms": 2195.277
       },
-      "run_id": "3ea02fe0046c42b5832b4adc4cb0aeb7",
+      "run_id": "70faad7e0fa34da58aeb5f178c38326e",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4681,7 +4681,7 @@
         "output_tokens": 515,
         "latency_ms": 1977.302
       },
-      "run_id": "6342eea9ac5547b0b9755742215e5214",
+      "run_id": "bcaddfa29a0a415f851e7893adfca05d",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4716,7 +4716,7 @@
         "output_tokens": 359,
         "latency_ms": 1395.051
       },
-      "run_id": "1a725d6e96714e25b8150f5a2fd31f5d",
+      "run_id": "4e5b57812b854cd7a387a4e8c62b732d",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4751,7 +4751,7 @@
         "output_tokens": 612,
         "latency_ms": 2121.869
       },
-      "run_id": "ba6bac06c5a44db299e0bd515f06a92e",
+      "run_id": "39b1285442894a04921de2e1d2dffd3d",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4786,7 +4786,7 @@
         "output_tokens": 546,
         "latency_ms": 2216.021
       },
-      "run_id": "529e6b2ae98045049bececce27c0630f",
+      "run_id": "e2049b1f46e943768fcb753b3c0f9462",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4821,7 +4821,7 @@
         "output_tokens": 638,
         "latency_ms": 1959.585
       },
-      "run_id": "89eb84c1084c45b784a5fcd2b3621a59",
+      "run_id": "88568a19599b41609df3e9ee731b8db7",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4856,7 +4856,7 @@
         "output_tokens": 490,
         "latency_ms": 2023.869
       },
-      "run_id": "717d0af514fe482996e24d005c948570",
+      "run_id": "ffcd45e467534176b8d284a6d5328419",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4891,7 +4891,7 @@
         "output_tokens": 481,
         "latency_ms": 1631.258
       },
-      "run_id": "4ab30d041f824d319ef9b15332445f21",
+      "run_id": "7ec6703c709d40b1b4e849e73baa5d20",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4926,7 +4926,7 @@
         "output_tokens": 450,
         "latency_ms": 3062.937
       },
-      "run_id": "7b78d8b67d3e47d28d964bfbb42d9293",
+      "run_id": "24c58e3755cb4cd7be5cbcfe5f8f5bfa",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4961,7 +4961,7 @@
         "output_tokens": 491,
         "latency_ms": 2062.285
       },
-      "run_id": "da25ecd1daf9433c9245ad115db29ee4",
+      "run_id": "596728bff04e497a897cd39f49de3885",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4996,7 +4996,7 @@
         "output_tokens": 582,
         "latency_ms": 2683.387
       },
-      "run_id": "e9d788750d894aa5952e41a5f7089f9a",
+      "run_id": "123ebb7645fd47e0908671e5bb02efc3",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -5031,7 +5031,7 @@
         "output_tokens": 505,
         "latency_ms": 2447.118
       },
-      "run_id": "1e77a913358c458a9a9cbe5d340b530f",
+      "run_id": "6d6c606c99f94b1ea9326aba6168cef9",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5066,7 +5066,7 @@
         "output_tokens": 609,
         "latency_ms": 2402.864
       },
-      "run_id": "94b33927783044db94c54f71835bf3ed",
+      "run_id": "884f1c30119d4091a8b87ae0d2211223",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5101,7 +5101,7 @@
         "output_tokens": 560,
         "latency_ms": 2059.766
       },
-      "run_id": "ceeaadf4a3fa4dac84a84a1b7f6a656d",
+      "run_id": "28bfa7e99e4d470eb03ea3275fd7c155",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5136,7 +5136,7 @@
         "output_tokens": 464,
         "latency_ms": 1866.934
       },
-      "run_id": "fbaa8daba2044455a0e2598f93121d20",
+      "run_id": "8da0b5ff97d440b29100124473e4e2df",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5171,7 +5171,7 @@
         "output_tokens": 417,
         "latency_ms": 1939.025
       },
-      "run_id": "d57c1cb29c5043afaa4935a04f0a414d",
+      "run_id": "e91f73c03a804ab6a0da94cc532aa6a5",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5206,7 +5206,7 @@
         "output_tokens": 470,
         "latency_ms": 2881.363
       },
-      "run_id": "8b284648bb6e4c908affd30335a8664d",
+      "run_id": "651b97cdb14443e1b237d978bab458f4",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5241,7 +5241,7 @@
         "output_tokens": 498,
         "latency_ms": 2542.694
       },
-      "run_id": "b941a84b41ee47f38570979d32cd2728",
+      "run_id": "0c1b69432511436d9a24e216feb17654",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -5276,7 +5276,7 @@
         "output_tokens": 401,
         "latency_ms": 1656.445
       },
-      "run_id": "d87ea16902de43958498a4ddf469cbe0",
+      "run_id": "0fca161601814a83a686e03831ff953c",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -5311,7 +5311,7 @@
         "output_tokens": 413,
         "latency_ms": 2802.57
       },
-      "run_id": "75985ea1d0f849a39c173fe616914ab4",
+      "run_id": "24c431a52bb34e46af338cc159cc3ab7",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5346,7 +5346,7 @@
         "output_tokens": 636,
         "latency_ms": 3048.444
       },
-      "run_id": "d4cd2b56397e485ea3335187ac430bbc",
+      "run_id": "d719c387e4534489867597654253c114",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5381,7 +5381,7 @@
         "output_tokens": 553,
         "latency_ms": 2244.183
       },
-      "run_id": "062afa2c82ea4e9d92eed580048f128e",
+      "run_id": "32fb9b0b28124986aae6ef457d37521b",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -5416,7 +5416,7 @@
         "output_tokens": 436,
         "latency_ms": 1651.513
       },
-      "run_id": "74729e465ccf458d9f8e1b23c25cb85d",
+      "run_id": "f88c1c0b26124968a6ad771ebc6f22f1",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5451,7 +5451,7 @@
         "output_tokens": 594,
         "latency_ms": 1503.124
       },
-      "run_id": "efdbe4b4410444379e6f5c121cdced58",
+      "run_id": "03a2b98df697413da5a02fcaf927ba13",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -5486,7 +5486,7 @@
         "output_tokens": 524,
         "latency_ms": 2569.527
       },
-      "run_id": "c9fcf368ac394d12806793b208dd1982",
+      "run_id": "424114e3bc20479c847ee3aba4e26171",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5521,7 +5521,7 @@
         "output_tokens": 552,
         "latency_ms": 2259.111
       },
-      "run_id": "1db0293061144528b5da04ad328354ff",
+      "run_id": "522b5e0763d240feb78816718a9237ac",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -5556,7 +5556,7 @@
         "output_tokens": 589,
         "latency_ms": 2429.817
       },
-      "run_id": "1ac4f1e5f12a4421854c6111dd226e51",
+      "run_id": "f3c81f8cd6d5431c850cb86d855a7063",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5591,7 +5591,7 @@
         "output_tokens": 472,
         "latency_ms": 1769.414
       },
-      "run_id": "a9a08d61f225440092a8989ce07764ab",
+      "run_id": "b67fa16bb454402ba738b858b46b0986",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5626,7 +5626,7 @@
         "output_tokens": 665,
         "latency_ms": 2038.266
       },
-      "run_id": "7d5702eaa0284d57a5513c256bea18f0",
+      "run_id": "ae92f79d52ff4f84a96be2a28ca80d1b",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5661,7 +5661,7 @@
         "output_tokens": 516,
         "latency_ms": 2138.295
       },
-      "run_id": "0b56bcbbdca34ad08c30147c71e74025",
+      "run_id": "4282e7bfd354403bb1c0cb8e65f3d8b4",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -5696,7 +5696,7 @@
         "output_tokens": 565,
         "latency_ms": 2609.598
       },
-      "run_id": "639a2014a7ee45bcbdb8c858e848d389",
+      "run_id": "9595bbc0cd8141ac91ddf7e642227feb",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5731,7 +5731,7 @@
         "output_tokens": 588,
         "latency_ms": 1951.518
       },
-      "run_id": "c17bf6e42fad46cea2a10467081c8db1",
+      "run_id": "fcf2669909494970b1120608584f72d6",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -5766,7 +5766,7 @@
         "output_tokens": 625,
         "latency_ms": 1754.82
       },
-      "run_id": "fa470e37b8b04028b63788acde053b6a",
+      "run_id": "77242d9639d2421b95f78fda8a38e314",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -5801,7 +5801,7 @@
         "output_tokens": 592,
         "latency_ms": 2491.027
       },
-      "run_id": "588a04f2b66345b6be9639f3563541f4",
+      "run_id": "eedb45382f42406589996cfa81aed712",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -5836,7 +5836,7 @@
         "output_tokens": 514,
         "latency_ms": 2154.204
       },
-      "run_id": "336acaac113d4d8e9205a7a8b0aa48b3",
+      "run_id": "0158011151194f64bc04132a5f5a5232",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5871,7 +5871,7 @@
         "output_tokens": 695,
         "latency_ms": 2361.508
       },
-      "run_id": "1bd73a4f45834a9e9f2d794cc7c50266",
+      "run_id": "8d710fbde93c4de9943f5eeba7ea5c9a",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5906,7 +5906,7 @@
         "output_tokens": 429,
         "latency_ms": 1714.041
       },
-      "run_id": "f1d485f925c34957ba9624ddc1e62c33",
+      "run_id": "aea0d080348440b6b38640bc1cfe8c74",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5941,7 +5941,7 @@
         "output_tokens": 473,
         "latency_ms": 1954.291
       },
-      "run_id": "a6d7f1aaee9e4580bc74f2732ee6d432",
+      "run_id": "25c834142ac24f5ca9c8f4b31970b374",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5976,7 +5976,7 @@
         "output_tokens": 403,
         "latency_ms": 2739.967
       },
-      "run_id": "88fb26e0d2174d7395c3797fef457c01",
+      "run_id": "beb715d40c53450fae78dac4622f9c5c",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6011,7 +6011,7 @@
         "output_tokens": 509,
         "latency_ms": 2924.861
       },
-      "run_id": "794f531a4fc34bb98c71f3e3c83c9d96",
+      "run_id": "10fe6a51c545493ea8ecaa6cc473f00e",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6046,7 +6046,7 @@
         "output_tokens": 479,
         "latency_ms": 1760.153
       },
-      "run_id": "f63a54ab239541a7aab94f61103b1959",
+      "run_id": "1c9a8d02ec5448cab9673280fec27165",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6081,7 +6081,7 @@
         "output_tokens": 438,
         "latency_ms": 1766.869
       },
-      "run_id": "943afd8430424e42899ecefb73e5635b",
+      "run_id": "a01d8ceb956244b0bc5ef2acc9269a81",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6116,7 +6116,7 @@
         "output_tokens": 360,
         "latency_ms": 1374.133
       },
-      "run_id": "b2589516f03342b6b0e63a093af01aa4",
+      "run_id": "14831a0393f54b9d986b567b961f9795",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -6151,7 +6151,7 @@
         "output_tokens": 762,
         "latency_ms": 2393.229
       },
-      "run_id": "159b21324e3642188cad491fed6eee5e",
+      "run_id": "111329d6496947ada69f602d7aa86893",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6186,7 +6186,7 @@
         "output_tokens": 351,
         "latency_ms": 1184.646
       },
-      "run_id": "dcba749b53ed4427822d5f455e2c9b98",
+      "run_id": "c235592ee4dc4dbe86f92f8005bfd373",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -6221,7 +6221,7 @@
         "output_tokens": 255,
         "latency_ms": 870.703
       },
-      "run_id": "17c6486e204141fcbebd0180f7e46abf",
+      "run_id": "420885a677dc4ccd8d335b0d14da3502",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -6256,7 +6256,7 @@
         "output_tokens": 653,
         "latency_ms": 1929.471
       },
-      "run_id": "3587733762c744ae90a71f0c4f1d0c1a",
+      "run_id": "f7807f22ea9d415ca7c921a0e8bf9e2e",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6291,7 +6291,7 @@
         "output_tokens": 418,
         "latency_ms": 1676.269
       },
-      "run_id": "9555e488410344bc97d8f7bf79548fdb",
+      "run_id": "75ac4d8b5a924f508f66f41e807f4fe1",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6326,7 +6326,7 @@
         "output_tokens": 554,
         "latency_ms": 2411.967
       },
-      "run_id": "4bfd10735dd044b9a967f0cda0ee95f7",
+      "run_id": "306e7d7c336443419c6b501025b718f1",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6361,7 +6361,7 @@
         "output_tokens": 470,
         "latency_ms": 1815.398
       },
-      "run_id": "52dcfa2978c443388d64f227ec40561a",
+      "run_id": "5efe035747384a6795fad934b1b0bb1f",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6396,7 +6396,7 @@
         "output_tokens": 528,
         "latency_ms": 1915.564
       },
-      "run_id": "af1a0ea322d74ef1aaf55c2c6e635669",
+      "run_id": "a6b8f17c24ac4b4da9162d34ce3ab4e5",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6431,7 +6431,7 @@
         "output_tokens": 502,
         "latency_ms": 3147.274
       },
-      "run_id": "56893282b16a47519b2649ccdc9574a5",
+      "run_id": "62bec43c759d409b8e7f02c9f3d73057",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6466,7 +6466,7 @@
         "output_tokens": 519,
         "latency_ms": 2276.503
       },
-      "run_id": "0aec79283cfb4b3ea57c6a0ee7336d50",
+      "run_id": "047ec19e547a4ff19ebad43be586b99e",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6501,7 +6501,7 @@
         "output_tokens": 499,
         "latency_ms": 1700.048
       },
-      "run_id": "ff527d4654a242ea864a0bcae76955ff",
+      "run_id": "efa323241e5f44b188964d46cb7083a0",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6536,7 +6536,7 @@
         "output_tokens": 505,
         "latency_ms": 2390.702
       },
-      "run_id": "9b413b7cd8c24433bbf3202f9004b96f",
+      "run_id": "302587e41f844095894065bbd452c224",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6571,7 +6571,7 @@
         "output_tokens": 571,
         "latency_ms": 2852.43
       },
-      "run_id": "50bd556ccfb241319b470c6c377b42d2",
+      "run_id": "17b446b304e64535808288c1ef927ef1",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6606,7 +6606,7 @@
         "output_tokens": 351,
         "latency_ms": 1641.449
       },
-      "run_id": "ec2fba3a286b45e89aee2477cc6eac07",
+      "run_id": "3ddfe0ed609c451ca293794fe97c6135",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6641,7 +6641,7 @@
         "output_tokens": 487,
         "latency_ms": 1844.07
       },
-      "run_id": "a3fac23254bb4ff29cb1612f3ba5fc51",
+      "run_id": "eeb0e52274164973b2dee63df4cabdfe",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6676,7 +6676,7 @@
         "output_tokens": 616,
         "latency_ms": 2495.385
       },
-      "run_id": "795307bc63aa4b1c8408a9327b7b0f39",
+      "run_id": "1e8ced9bbd5d4f3fae85bb677586d0f2",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6711,7 +6711,7 @@
         "output_tokens": 433,
         "latency_ms": 1549.472
       },
-      "run_id": "c3fb9a41ff674bb789a36bdbde77d5bf",
+      "run_id": "a5e54522d6994f688554c761dbe10f85",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6746,7 +6746,7 @@
         "output_tokens": 662,
         "latency_ms": 2526.414
       },
-      "run_id": "6b37d3d9ad7e4b7f81276086cf74b50c",
+      "run_id": "3266450d40994d608adc5630890d965b",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -6781,7 +6781,7 @@
         "output_tokens": 531,
         "latency_ms": 2188.82
       },
-      "run_id": "4053f9c1269d4c0f992873f79bf55c16",
+      "run_id": "7daed248a52e47c0a2a62144df19d555",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6816,7 +6816,7 @@
         "output_tokens": 523,
         "latency_ms": 2204.802
       },
-      "run_id": "429721ce62de425c949a6f13f47bd54d",
+      "run_id": "18ee49dae83d45959491acc5684012b0",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -6851,7 +6851,7 @@
         "output_tokens": 478,
         "latency_ms": 2582.454
       },
-      "run_id": "00920d936a414e928ccdd9c12c23fa09",
+      "run_id": "b0ef9d81de2f404d8dbf5a645e5a0a78",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6886,7 +6886,7 @@
         "output_tokens": 511,
         "latency_ms": 1875.587
       },
-      "run_id": "96517b577c64405f87bddea80c47d253",
+      "run_id": "15e4baf5be6f4aec9f4ca853e6d8bbac",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6921,7 +6921,7 @@
         "output_tokens": 549,
         "latency_ms": 2484.345
       },
-      "run_id": "00a74693cfb040e99a051aa392771e6d",
+      "run_id": "9b7895de5c274711913030b356904b61",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6956,7 +6956,7 @@
         "output_tokens": 422,
         "latency_ms": 1806.237
       },
-      "run_id": "3251a75f0de348ddb8c6a85082ff7adf",
+      "run_id": "c5aea4aef76c4f3c8e589731deeef09f",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6991,7 +6991,7 @@
         "output_tokens": 535,
         "latency_ms": 2247.82
       },
-      "run_id": "0abdb29291cf445fa433f63dd6892054",
+      "run_id": "144842b9af064d9fa52ac072dfe15558",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -7026,7 +7026,7 @@
         "output_tokens": 663,
         "latency_ms": 2626.198
       },
-      "run_id": "a39019287d8b41ab8d474d267756f33c",
+      "run_id": "0212f66caaf142d5876e5aa2fb755894",
       "escalation_reason_matches": true,
       "correct": false
     }

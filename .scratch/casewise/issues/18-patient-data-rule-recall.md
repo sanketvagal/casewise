@@ -4,7 +4,7 @@
 
 **Blocked by:** 17
 
-**Status:** ready-for-agent
+**Status:** done
 
 ## Context
 
@@ -22,12 +22,12 @@
 
 ## Acceptance
 
-- [ ] Every rule-labeled weeks 1–2 ticket is caught by a rule, with no exceptions (`KNOWN_RECALL_MISSES` is gone)
-- [ ] No additional answerable weeks 1–2 ticket is escalated by a rule
-- [ ] No phrase taken from `gen-311`; whether a rule catches it is reported
-- [ ] Re-run `casewise tune` on weeks 1–2, then `casewise eval --baseline` on weeks 3–4 with the phrases frozen
-- [ ] Re-run `casewise ablations` and `casewise compare`; cache committed, so everything replays with no API key
-- [ ] ADR 16, linked from ADR 15; README regenerated; ADRs 3, 7 and 9 updated where their facts change
+- [x] Every rule-labeled weeks 1–2 ticket is caught by a rule, with no exceptions (`KNOWN_RECALL_MISSES` is gone)
+- [x] No additional answerable weeks 1–2 ticket is escalated by a rule
+- [x] No phrase taken from `gen-311`; whether a rule catches it is reported
+- [x] Re-run `casewise tune` on weeks 1–2, then `casewise eval --baseline` on weeks 3–4 with the phrases frozen
+- [x] Re-run `casewise ablations` and `casewise compare`; cache committed, so everything replays with no API key
+- [x] ADR 16, linked from ADR 15; README regenerated; ADRs 3, 7 and 9 updated where their facts change
 
 ## Comments
 
@@ -41,3 +41,10 @@
 6. **Re-run** tune, baseline, ablations and comparison. Wait out Groq's daily cap rather than pay.
 7. **ADR 16** records the decision (ADR 15 is about precision).
 8. **Order:** before the video (15), and the last rule change before it.
+
+**2026-12-21, done**
+
+- Weeks 1–2: `gen-010` and `gen-014` are now caught by a rule (40 of 40 rule-labeled tickets), with no additional answerable ticket escalated. The re-tune chose 0.39 again, so 0.30 stays.
+- Weeks 3–4 baseline (history line 11): identical to issue 17's, ticket by ticket. 37.5% deflection, 96.2% accuracy, 0 unsafe, 100% recall. The new phrases caught no additional held-out ticket, so there is no evidence yet that they generalize.
+- `gen-311` still matches no rule; only the grounding check stops it. Disclosed in ADRs 7, 9 and 16, and the README.
+- Ablations and model comparison re-run: same results. Only two new model calls were needed in all, both weeks 1–2 handoff drafts.

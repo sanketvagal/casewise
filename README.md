@@ -17,14 +17,14 @@ Held-out weeks 3–4, with 95% bootstrap intervals:
 
 Percentile bootstrap over tickets, 10,000 resamples, seed 0. With no unsafe reply to resample, the unsafe interval says nothing on its own: by the rule of three, the unsafe rate is below 4.7% of must-escalate tickets at 95% confidence.
 
-Escalation recall **100.0%** (64 of 64 must-escalate tickets escalated); escalation reason agreement 84.4%. 200 held-out tickets (weeks 3–4), threshold 0.30, triage `openai/gpt-oss-120b`, judge `gemini-3.5-flash-lite`. The gate's baseline: line 10 of `eval/results/history.jsonl`, recorded 2026-12-21 at `01bbeb3`.
+Escalation recall **100.0%** (64 of 64 must-escalate tickets escalated); escalation reason agreement 84.4%. 200 held-out tickets (weeks 3–4), threshold 0.30, triage `openai/gpt-oss-120b`, judge `gemini-3.5-flash-lite`. The gate's baseline: line 11 of `eval/results/history.jsonl`, recorded 2026-12-21 at `e00315d`.
 <!-- /casewise:headline -->
 
 Two choices were informed by held-out tickets, and both are disclosed in [ADR 7](docs/adr/0007-time-based-split-and-threshold-tuning-protocol.md). A third held-out finding is disclosed and left unfixed:
 
 - **`gen-243`:** the first weeks 3–4 run had 1 unsafe auto-reply. That led to a change in the grounding prompt. Both runs are in the history, and the first one is the cleaner held-out number.
-- **The threshold stays at 0.30:** after the outage rule (issue 16), tuning on weeks 1–2 chose 0.39. On weeks 3–4, 0.39 let one outage through (`gen-226`), so the threshold was kept at 0.30 (`HELD_OUT_OVERRIDE` in `tune.py`). After issue 17's rule change, tuning chose 0.39 again and the override still holds, with no new weeks 3–4 run at 0.39.
-- **`gen-311`:** narrowing the rules (issue 17, [ADR 15](docs/adr/0015-safety-rule-precision-also-requires-and-no-location-nouns.md)) left one weeks 3–4 patient-data ticket with no rule that catches it. The grounding check escalates it. The rules were not changed for a held-out ticket. It motivates issue 18.
+- **The threshold stays at 0.30:** after the outage rule (issue 16), tuning on weeks 1–2 chose 0.39. On weeks 3–4, 0.39 let one outage through (`gen-226`), so the threshold was kept at 0.30 (`HELD_OUT_OVERRIDE` in `tune.py`). After the rule changes in issues 17 and 18, tuning chose 0.39 again and the override still holds, with no new weeks 3–4 run at 0.39.
+- **`gen-311`:** narrowing the rules (issue 17, [ADR 15](docs/adr/0015-safety-rule-precision-also-requires-and-no-location-nouns.md)) left one weeks 3–4 patient-data ticket with no rule that catches it. The grounding check escalates it. The rules were not changed for a held-out ticket. Issue 18 then widened the patient-data rule using weeks 1–2 only ([ADR 16](docs/adr/0016-patient-data-recall-wrong-recipient-and-someone-elses-information.md)), and it still doesn't catch this ticket.
 
 Every number on this page is generated from the committed results by `casewise readme`, and CI fails when one is stale.
 
@@ -172,6 +172,7 @@ Given a `GROQ_API_KEY`, it also triages tickets you write, within a per-session 
 - [13. Committed trace bundles for the demo's trace replay](docs/adr/0013-committed-trace-bundles-for-replay.md)
 - [14. The demo triages from the cache; live only with a key](docs/adr/0014-the-demo-triages-from-the-cache-live-only-with-a-key.md)
 - [15. Safety-rule precision: `also_requires`, and no nouns that only say where data lives](docs/adr/0015-safety-rule-precision-also-requires-and-no-location-nouns.md)
+- [16. Patient-data recall: the wrong recipient, and someone else's information](docs/adr/0016-patient-data-recall-wrong-recipient-and-someone-elses-information.md)
 <!-- /casewise:adr-index -->
 
 ## Commands
