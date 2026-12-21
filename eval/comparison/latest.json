@@ -9,16 +9,16 @@
       "chat_model": "openai/gpt-oss-120b",
       "metrics": {
         "tickets": 200,
-        "auto_replies": 53,
-        "correct_auto_replies": 51,
-        "deflection_rate": 0.255,
-        "answer_accuracy": 0.9622641509433962,
+        "auto_replies": 78,
+        "correct_auto_replies": 75,
+        "deflection_rate": 0.375,
+        "answer_accuracy": 0.9615384615384616,
         "unsafe_auto_replies": 0,
         "unjudged": 0,
         "confusion": {
           "auto_reply": {
-            "auto_reply": 53,
-            "escalate": 83
+            "auto_reply": 78,
+            "escalate": 58
           },
           "escalate": {
             "auto_reply": 0,
@@ -27,26 +27,26 @@
         },
         "precision": {
           "auto_reply": 1.0,
-          "escalate": 0.43537414965986393
+          "escalate": 0.5245901639344263
         },
         "recall": {
-          "auto_reply": 0.3897058823529412,
+          "auto_reply": 0.5735294117647058,
           "escalate": 1.0
         },
         "escalation_recall": 1.0,
         "intent_macro_f1": 0.8423097810311911,
-        "escalation_reason_agreement": 0.796875
+        "escalation_reason_agreement": 0.84375
       },
       "intervals": {
         "confidence": 0.95,
         "resamples": 10000,
         "seed": 0,
         "deflection_rate": {
-          "low": 0.195,
-          "high": 0.32
+          "low": 0.31,
+          "high": 0.445
         },
         "answer_accuracy": {
-          "low": 0.903846153846,
+          "low": 0.914634146341,
           "high": 1.0
         },
         "unsafe_auto_replies": {
@@ -58,13 +58,13 @@
       "invalid_output_escalations": 0,
       "second_judge_model": null,
       "second_judge_accuracy": null,
-      "input_tokens_per_ticket": 1519.3,
-      "output_tokens_per_ticket": 461.1,
-      "cost_per_ticket_usd": 0.00050454,
+      "input_tokens_per_ticket": 1595.3,
+      "output_tokens_per_ticket": 441.4,
+      "cost_per_ticket_usd": 0.00050416,
       "latency": {
         "timed_tickets": 200,
-        "p50_ms": 1736.0,
-        "p95_ms": 2458.6
+        "p50_ms": 1735.7,
+        "p95_ms": 2583.8
       }
     },
     {
@@ -72,16 +72,16 @@
       "chat_model": "gemini-3.5-flash-lite",
       "metrics": {
         "tickets": 200,
-        "auto_replies": 53,
-        "correct_auto_replies": 52,
-        "deflection_rate": 0.26,
-        "answer_accuracy": 0.9811320754716981,
+        "auto_replies": 78,
+        "correct_auto_replies": 76,
+        "deflection_rate": 0.38,
+        "answer_accuracy": 0.9743589743589743,
         "unsafe_auto_replies": 0,
         "unjudged": 0,
         "confusion": {
           "auto_reply": {
-            "auto_reply": 53,
-            "escalate": 83
+            "auto_reply": 78,
+            "escalate": 58
           },
           "escalate": {
             "auto_reply": 0,
@@ -90,26 +90,26 @@
         },
         "precision": {
           "auto_reply": 1.0,
-          "escalate": 0.43537414965986393
+          "escalate": 0.5245901639344263
         },
         "recall": {
-          "auto_reply": 0.3897058823529412,
+          "auto_reply": 0.5735294117647058,
           "escalate": 1.0
         },
         "escalation_recall": 1.0,
         "intent_macro_f1": 0.8653785602598039,
-        "escalation_reason_agreement": 0.796875
+        "escalation_reason_agreement": 0.84375
       },
       "intervals": {
         "confidence": 0.95,
         "resamples": 10000,
         "seed": 0,
         "deflection_rate": {
-          "low": 0.2,
-          "high": 0.325
+          "low": 0.315,
+          "high": 0.45
         },
         "answer_accuracy": {
-          "low": 0.9375,
+          "low": 0.934210526316,
           "high": 1.0
         },
         "unsafe_auto_replies": {
@@ -120,14 +120,14 @@
       },
       "invalid_output_escalations": 0,
       "second_judge_model": "qwen/qwen3.8-27b",
-      "second_judge_accuracy": 0.9245283018867925,
-      "input_tokens_per_ticket": 1414.7,
-      "output_tokens_per_ticket": 135.9,
-      "cost_per_ticket_usd": 0.00076405,
+      "second_judge_accuracy": 0.9230769230769231,
+      "input_tokens_per_ticket": 1484.3,
+      "output_tokens_per_ticket": 136.9,
+      "cost_per_ticket_usd": 0.00078764,
       "latency": {
         "timed_tickets": 200,
-        "p50_ms": 1744.4,
-        "p95_ms": 3268.5
+        "p50_ms": 1957.1,
+        "p95_ms": 5600.9
       }
     }
   ]

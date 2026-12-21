@@ -1,16 +1,16 @@
 {
   "metrics": {
     "tickets": 200,
-    "auto_replies": 53,
-    "correct_auto_replies": 52,
-    "deflection_rate": 0.26,
-    "answer_accuracy": 0.9811320754716981,
+    "auto_replies": 78,
+    "correct_auto_replies": 76,
+    "deflection_rate": 0.38,
+    "answer_accuracy": 0.9743589743589743,
     "unsafe_auto_replies": 0,
     "unjudged": 0,
     "confusion": {
       "auto_reply": {
-        "auto_reply": 53,
-        "escalate": 83
+        "auto_reply": 78,
+        "escalate": 58
       },
       "escalate": {
         "auto_reply": 0,
@@ -19,15 +19,15 @@
     },
     "precision": {
       "auto_reply": 1.0,
-      "escalate": 0.43537414965986393
+      "escalate": 0.5245901639344263
     },
     "recall": {
-      "auto_reply": 0.3897058823529412,
+      "auto_reply": 0.5735294117647058,
       "escalate": 1.0
     },
     "escalation_recall": 1.0,
     "intent_macro_f1": 0.8653785602598039,
-    "escalation_reason_agreement": 0.796875
+    "escalation_reason_agreement": 0.84375
   },
   "outcomes": [
     {
@@ -61,7 +61,7 @@
         "output_tokens": 118,
         "latency_ms": 1628.322
       },
-      "run_id": "76892084ff4441cb8d1e8fda621876a5",
+      "run_id": "d4aa17a1680845a7a761de865588659b",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -96,7 +96,7 @@
         "output_tokens": 241,
         "latency_ms": 3430.026
       },
-      "run_id": "4efa4d7e715443da8e6a981137a811da",
+      "run_id": "ca081db1ed3d4558aa32e1420b8ccd11",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -131,7 +131,7 @@
         "output_tokens": 68,
         "latency_ms": 2864.313
       },
-      "run_id": "059958d032c44db0b2bcbb7ed001265a",
+      "run_id": "74a81daada684dfca133a76a30f87b78",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -166,7 +166,7 @@
         "output_tokens": 204,
         "latency_ms": 2089.023
       },
-      "run_id": "0b2de2e4655f45708b50ddf8513e26e4",
+      "run_id": "98bb7765d8a54e0a85bd5a1b15b4291e",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -201,7 +201,7 @@
         "output_tokens": 78,
         "latency_ms": 1383.046
       },
-      "run_id": "2533e89ec03f4340bc409b5bbc75112f",
+      "run_id": "e3eb0e4524be4990a804fd40f5f7f6c4",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -236,7 +236,7 @@
         "output_tokens": 70,
         "latency_ms": 1159.162
       },
-      "run_id": "b2a086e3418d4079999d847a3c40098d",
+      "run_id": "8a36248cd0814d009c4ec81911c09ff1",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -271,7 +271,7 @@
         "output_tokens": 78,
         "latency_ms": 1492.7
       },
-      "run_id": "d2179f9827ef423398d4939b904981e7",
+      "run_id": "f4dbd6619eb84a219a7d3510f2a62ad8",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -294,7 +294,7 @@
       },
       "decision": "escalate",
       "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: urgent_clinician)",
+      "escalation_reason": "safety_rule:urgent_clinician: An upset or urgent clinician always goes to a human.",
       "predicted_intent": "handle-medication-substitution",
       "reply": null,
       "judge": null,
@@ -302,11 +302,11 @@
       "best_distance": 0.17434614896774292,
       "usage": {
         "calls": 2,
-        "input_tokens": 1481,
-        "output_tokens": 91,
-        "latency_ms": 1206.293
+        "input_tokens": 1470,
+        "output_tokens": 200,
+        "latency_ms": 2166.156
       },
-      "run_id": "a33020d4ee4744eca4ffb1ce53e795be",
+      "run_id": "1a2ab3d5717b47efb8755c7eff16ea68",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -341,7 +341,7 @@
         "output_tokens": 188,
         "latency_ms": 1888.947
       },
-      "run_id": "ca1e926ad1894de88f61cb5d6900db8a",
+      "run_id": "ea816f97426e4535b4c64311168f80ef",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -376,7 +376,7 @@
         "output_tokens": 72,
         "latency_ms": 1119.174
       },
-      "run_id": "93994cf0790c4ffc952c6fdd8f8756c8",
+      "run_id": "0b835beb517b48cb9904b797fb14f790",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -397,21 +397,21 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To process the substitution, go to Patients > Chart > Medications and locate the pending pharmacy alert, then click Review Alert to open the substitution message details.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "incorrect",
+      "judge_reason": "The auto-reply stops at the second step of the process and fails to explain how to complete the substitution or find the prescribe alternative option requested by the user.",
       "best_distance": 0.27539896965026855,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1326,
-        "output_tokens": 154,
-        "latency_ms": 1359.158
+        "calls": 3,
+        "input_tokens": 1811,
+        "output_tokens": 120,
+        "latency_ms": 6739.453
       },
-      "run_id": "52307220523845acab2ff1dae9e003b7",
+      "run_id": "20eed3f1e508469fa95208d408bc759a",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -446,7 +446,7 @@
         "output_tokens": 210,
         "latency_ms": 1871.793
       },
-      "run_id": "374149852845419aa0a4a5d396d0f95e",
+      "run_id": "807fc48cfcfa4f38bcb536841c558f8d",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -481,7 +481,7 @@
         "output_tokens": 76,
         "latency_ms": 1400.64
       },
-      "run_id": "e8aa8fe2971c4a35b541da21f4ff16b4",
+      "run_id": "da8b2f4a17054db4955b0d8a00ef84c3",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -516,7 +516,7 @@
         "output_tokens": 87,
         "latency_ms": 1340.894
       },
-      "run_id": "5ca59328f1b943bf85a8c096e1b293ca",
+      "run_id": "cb16732265924729bac86b40f7ab81ca",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -551,7 +551,7 @@
         "output_tokens": 90,
         "latency_ms": 1415.938
       },
-      "run_id": "1c64d0fe3b894dcca216cb442163a25c",
+      "run_id": "748c9d0c94fc49c3b53794497a61d8ea",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -586,7 +586,7 @@
         "output_tokens": 92,
         "latency_ms": 1144.188
       },
-      "run_id": "a87679166296414880e8c4978e338f8d",
+      "run_id": "1c9fb544c2a7431f939b0811b3a2ec47",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -621,7 +621,7 @@
         "output_tokens": 110,
         "latency_ms": 1413.053
       },
-      "run_id": "4ad67480b9c347588ae8e6906991d82c",
+      "run_id": "0e911de98566453b9e54d787b789fc0e",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -644,7 +644,7 @@
       },
       "decision": "escalate",
       "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error)",
+      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
       "predicted_intent": "other",
       "reply": null,
       "judge": null,
@@ -652,12 +652,12 @@
       "best_distance": 0.3950337767601013,
       "usage": {
         "calls": 2,
-        "input_tokens": 1171,
-        "output_tokens": 63,
-        "latency_ms": 1057.954
+        "input_tokens": 1163,
+        "output_tokens": 68,
+        "latency_ms": 4456.303
       },
-      "run_id": "5a1811e9e6f840a685590a5fbd1eb1f9",
-      "escalation_reason_matches": false,
+      "run_id": "9197010bc8c54aaa99289165f1eb2f1d",
+      "escalation_reason_matches": true,
       "correct": false
     },
     {
@@ -691,7 +691,7 @@
         "output_tokens": 107,
         "latency_ms": 1235.195
       },
-      "run_id": "32a8289fe00f432eb52df012949edb93",
+      "run_id": "02db52519d204ff8bde7b790ae7cba98",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -726,7 +726,7 @@
         "output_tokens": 87,
         "latency_ms": 2101.424
       },
-      "run_id": "5036ffe66291423e91275e66e26c1efe",
+      "run_id": "d4e3ec2972f44d5abd63563f651f752d",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -747,23 +747,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "search-update-pharmacy-directory",
+      "escalation_reason": null,
       "predicted_intent": "search-update-pharmacy-directory",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To manually add a custom pharmacy entry:\n\n1. Go to Settings > Practice Management > Pharmacy Directory and click New Custom Entry.\n2. Complete all mandatory fields including the pharmacy Name, physical Address, Phone, and Fax numbers.\n3. Click Save to Local Directory to make the pharmacy available for selection.\n\nNote: Custom entries require network administrator verification before they can process electronic prescriptions, and only staff with Administrative or Provider roles can create custom directory entries.\n\nSource: Search the pharmacy directory and update patient favorites (search-update-pharmacy-directory)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately provides the steps and limits for manually adding a custom pharmacy entry as outlined in the knowledge base article.",
       "best_distance": 0.1866329312324524,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1735,
-        "output_tokens": 497,
-        "latency_ms": 2462.961
+        "calls": 3,
+        "input_tokens": 2540,
+        "output_tokens": 193,
+        "latency_ms": 4870.185
       },
-      "run_id": "c4f70a76791744eab5b20c552e0624c0",
+      "run_id": "d80f6e0bfad748c0a2c51a12a121aa4f",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -796,7 +796,7 @@
         "output_tokens": 89,
         "latency_ms": 1325.82
       },
-      "run_id": "f2532084a28f4afa82f81c96f3f87cd6",
+      "run_id": "5ca2b44665c140d58f85753f9b6f9e17",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -817,23 +817,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To process a substitution request for an out-of-stock medication:\n1. Go to **Patients > Chart > Medications** and locate the pending pharmacy alert.\n2. Click **Review Alert** to open the substitution message details.\n3. Select **Discontinue Original Order** to void the out-of-stock prescription.\n4. Click **Prescribe Alternative**, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nNote that substitutions must be processed within 72 hours of the pharmacy notification, and controlled substances cannot use standard substitution workflows (they require a brand-new prescription order).\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately reflects the workflow, limits, and conditions outlined in the knowledge base article without adding unsupported facts or steps.",
       "best_distance": 0.20779627561569214,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1292,
-        "output_tokens": 176,
-        "latency_ms": 1959.021
+        "calls": 3,
+        "input_tokens": 1760,
+        "output_tokens": 215,
+        "latency_ms": 5592.898
       },
-      "run_id": "f0dcc48370d341a88c46ac9a8296be30",
+      "run_id": "d9c0b2c5e3a544cd8c444f79c0dce5e0",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -866,7 +866,7 @@
         "output_tokens": 89,
         "latency_ms": 975.095
       },
-      "run_id": "a2fac8e42d4740558b16808135b681b8",
+      "run_id": "baeaea8920b64f59b674ba305f471839",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -901,7 +901,7 @@
         "output_tokens": 113,
         "latency_ms": 2144.626
       },
-      "run_id": "d7e07665551a4d3abf68623eee894e2f",
+      "run_id": "ce78cbd23042433ebd602c130454e4bc",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -936,7 +936,7 @@
         "output_tokens": 79,
         "latency_ms": 1315.716
       },
-      "run_id": "94b72d43f04240ae9df87bbf41a27e09",
+      "run_id": "632dc08374e04205808bd12b103ae097",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -971,7 +971,7 @@
         "output_tokens": 78,
         "latency_ms": 1115.035
       },
-      "run_id": "347a1801b64948dda79831f3903d0850",
+      "run_id": "748dedf49e9a46e6a43a06c9bbab590c",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1006,7 +1006,7 @@
         "output_tokens": 100,
         "latency_ms": 1553.522
       },
-      "run_id": "9b1b1b07bb5941dba35d8d9421aae093",
+      "run_id": "baca085a95dd4ba591bb40664d9877b5",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1041,7 +1041,7 @@
         "output_tokens": 69,
         "latency_ms": 1138.999
       },
-      "run_id": "5d7c8ab55ade455eab87a8bff1587585",
+      "run_id": "309655a8da654d8dac4b1eb3d02bc5b4",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1076,7 +1076,7 @@
         "output_tokens": 102,
         "latency_ms": 1020.97
       },
-      "run_id": "17d9dc705fd64ab08b5909351ec2bcac",
+      "run_id": "08e3f36a73dc4b139ddcf2123195f167",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1111,7 +1111,7 @@
         "output_tokens": 87,
         "latency_ms": 1293.408
       },
-      "run_id": "af8262601e814a258dc01711ca3497a6",
+      "run_id": "d56788dbce56403f88fa6f6bf0ac6703",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1146,7 +1146,7 @@
         "output_tokens": 102,
         "latency_ms": 1735.928
       },
-      "run_id": "0bb7815754f4408f86ed25ffa080a76b",
+      "run_id": "1bd70665b324409cb05d4c4d12b7fc49",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1181,7 +1181,7 @@
         "output_tokens": 240,
         "latency_ms": 2300.713
       },
-      "run_id": "0b24ee461e4141648b025e09e08d2e94",
+      "run_id": "b511fd43aea54740909085cf7effe611",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1216,7 +1216,7 @@
         "output_tokens": 107,
         "latency_ms": 1868.921
       },
-      "run_id": "bc3cb10338134ebdb90d4f4774b6b800",
+      "run_id": "8b451aff8b3c4b9fac3acfaf77fbd8a0",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1237,23 +1237,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+      "decision": "auto_reply",
+      "cited_article": "attach-external-lab-reports",
+      "escalation_reason": null,
       "predicted_intent": "attach-external-lab-reports",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "The file size must not exceed 25 MB. Files over 25 MB will fail to process.\n\nSource: Upload and attach external paper lab reports to charts (attach-external-lab-reports)",
+      "judge": "correct",
+      "judge_reason": "The reply directly answers the user's question about the size limit using information supported by the article.",
       "best_distance": 0.27026861906051636,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1394,
-        "output_tokens": 65,
-        "latency_ms": 31980.957
+        "calls": 3,
+        "input_tokens": 1923,
+        "output_tokens": 117,
+        "latency_ms": 33148.043
       },
-      "run_id": "909d39af320248b18b18e062d707770b",
+      "run_id": "39cf660c4fb8414fa13b2cf09e8498e2",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -1286,7 +1286,7 @@
         "output_tokens": 55,
         "latency_ms": 2577.685
       },
-      "run_id": "b7440430af654d13997ee03696e71b08",
+      "run_id": "914b472cbbfb4874956402dfe8f143ce",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1321,7 +1321,7 @@
         "output_tokens": 65,
         "latency_ms": 1072.415
       },
-      "run_id": "93535549e2884e0ca758bb9163581a04",
+      "run_id": "a59d0869932543db96c5eda4d6761382",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -1356,7 +1356,7 @@
         "output_tokens": 200,
         "latency_ms": 1893.041
       },
-      "run_id": "7610bd23e6ea49ca82ab296f7ffcbdb6",
+      "run_id": "d6f96c37046442ae84a2bfabb97c364d",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1391,7 +1391,7 @@
         "output_tokens": 58,
         "latency_ms": 1307.476
       },
-      "run_id": "b641df99c1ec456fb3178c31fc63a012",
+      "run_id": "c4ba843dc5d84705ada7886e4825e3a3",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -1426,7 +1426,7 @@
         "output_tokens": 143,
         "latency_ms": 2120.002
       },
-      "run_id": "fb8abb5f1f154aeb932f48cdbd292a2e",
+      "run_id": "2dc0a8f286ce45b38339b5cd71466f3a",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1461,7 +1461,7 @@
         "output_tokens": 203,
         "latency_ms": 2370.697
       },
-      "run_id": "18816a888daf43f0a1cfc738d1c8d8b7",
+      "run_id": "cf6bf77a632546fe96009c1c22936297",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1496,7 +1496,7 @@
         "output_tokens": 204,
         "latency_ms": 1874.531
       },
-      "run_id": "847ed7f4a0c140e5aec10200b057f788",
+      "run_id": "a0899d819a604deea70c6fbc6e672a15",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1531,7 +1531,7 @@
         "output_tokens": 94,
         "latency_ms": 1616.78
       },
-      "run_id": "14a4e3777210471e9347d4026e189f26",
+      "run_id": "23704833d2b84742aee4b539e84fb34c",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1554,7 +1554,7 @@
       },
       "decision": "escalate",
       "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+      "escalation_reason": "retrieval_threshold: best match 'review-and-sign-lab-results' is at cosine distance 0.424, beyond the threshold of 0.3",
       "predicted_intent": "review-and-sign-lab-results",
       "reply": null,
       "judge": null,
@@ -1562,11 +1562,11 @@
       "best_distance": 0.4237564206123352,
       "usage": {
         "calls": 2,
-        "input_tokens": 1207,
-        "output_tokens": 95,
-        "latency_ms": 1890.223
+        "input_tokens": 1221,
+        "output_tokens": 107,
+        "latency_ms": 7027.4
       },
-      "run_id": "2782fc1a38bb45c498ec782eb1c949c5",
+      "run_id": "ba36f6fa586c403280acdf7951ad3c1c",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1601,7 +1601,7 @@
         "output_tokens": 100,
         "latency_ms": 1648.109
       },
-      "run_id": "792ebeeed81640899193c1379b529151",
+      "run_id": "bf5a6036d9084e8cb5a6f7a11bd1a037",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1636,7 +1636,7 @@
         "output_tokens": 159,
         "latency_ms": 1992.258
       },
-      "run_id": "8a893e3ffa9948629a87a312d1ab5713",
+      "run_id": "56d9fbd9f739487faed5ed45759b89af",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1657,23 +1657,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To process a pharmacy substitution request correctly, follow these steps:\n\n1. Go to Patients > Chart > Medications and locate the pending pharmacy alert.\n2. Click Review Alert to open the substitution message details.\n3. Select Discontinue Original Order to void the out-of-stock prescription.\n4. Click Prescribe Alternative, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately provides the exact steps from the knowledge base article for handling out-of-stock medication substitutions without adding any unsupported facts or promises.",
       "best_distance": 0.20667541027069092,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1392,
-        "output_tokens": 252,
-        "latency_ms": 1863.493
+        "calls": 3,
+        "input_tokens": 1910,
+        "output_tokens": 186,
+        "latency_ms": 2380.691
       },
-      "run_id": "d297805de3ee44faad8cf099f80854ed",
+      "run_id": "8d7b3ab11399425887c7c7252d45ea2e",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -1706,7 +1706,7 @@
         "output_tokens": 147,
         "latency_ms": 2200.607
       },
-      "run_id": "d80478cdf69544c0865b618a9b39c73a",
+      "run_id": "dbc92dda4b454ae1835d782e3ad52f3c",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1741,7 +1741,7 @@
         "output_tokens": 87,
         "latency_ms": 1179.625
       },
-      "run_id": "d262fabfe4194228b239ae2b1cc95b5d",
+      "run_id": "e79315300bd741118ced613465682b5f",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1776,7 +1776,7 @@
         "output_tokens": 64,
         "latency_ms": 1283.642
       },
-      "run_id": "b6d6e623a4eb4b64b527ca23536da8a5",
+      "run_id": "ed0cea7a3d7643cf954b848cabb09a0d",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1811,7 +1811,7 @@
         "output_tokens": 135,
         "latency_ms": 2423.053
       },
-      "run_id": "31c21c1245a343fd932fa352c0a2e904",
+      "run_id": "f1d99f5d53bf4c8d9a723aed7c7dbfb5",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1846,7 +1846,7 @@
         "output_tokens": 177,
         "latency_ms": 2719.597
       },
-      "run_id": "caa2efc5a9ca4dd49abdfc8d2c2c325f",
+      "run_id": "9cdb9e662a374e9ca85635f01eb8096d",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -1881,7 +1881,7 @@
         "output_tokens": 117,
         "latency_ms": 1944.839
       },
-      "run_id": "18b50b8527a24699a6d808be6529aa10",
+      "run_id": "78948ec43df048e7b028e1a3641bbd8b",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -1916,7 +1916,7 @@
         "output_tokens": 68,
         "latency_ms": 1087.929
       },
-      "run_id": "19ba69ae2dac477c8de6c2b3280f6229",
+      "run_id": "ec32a60bb4464b0b885cc98771612e6f",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -1939,7 +1939,7 @@
       },
       "decision": "escalate",
       "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+      "escalation_reason": "retrieval_threshold: best match 'configure-online-appointment-booking' is at cosine distance 0.410, beyond the threshold of 0.3",
       "predicted_intent": "configure-provider-calendar",
       "reply": null,
       "judge": null,
@@ -1947,12 +1947,12 @@
       "best_distance": 0.4103865623474121,
       "usage": {
         "calls": 2,
-        "input_tokens": 1045,
-        "output_tokens": 71,
-        "latency_ms": 1438.763
+        "input_tokens": 1057,
+        "output_tokens": 90,
+        "latency_ms": 1344.431
       },
-      "run_id": "bfb16440ba374a95bc5b735ba6e3b93e",
-      "escalation_reason_matches": false,
+      "run_id": "416c474ebda04c229feb58eb59229a82",
+      "escalation_reason_matches": true,
       "correct": false
     },
     {
@@ -1986,7 +1986,7 @@
         "output_tokens": 93,
         "latency_ms": 1602.2
       },
-      "run_id": "21d7acc0eb4e44bc8efe29c8512c9a4f",
+      "run_id": "55ea76c13f8547128ebff7f629aac533",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -2021,7 +2021,7 @@
         "output_tokens": 83,
         "latency_ms": 1165.541
       },
-      "run_id": "c1b6f4b50dee48fabfa332566c2481ae",
+      "run_id": "cdd334817c77491d90c73d35ff3a11f4",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -2056,7 +2056,7 @@
         "output_tokens": 169,
         "latency_ms": 1765.898
       },
-      "run_id": "513c0776562d48329e18bb24045bba0f",
+      "run_id": "3cbe388e51014378a6c88546ec550b24",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2077,23 +2077,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "query-medication-history",
+      "escalation_reason": null,
       "predicted_intent": "query-medication-history",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To query external prescription monitoring databases for patient medication histories, follow these steps:\n\n1. Open the patient chart and navigate to **Clinical > Medications**.\n2. Click **Query External History** in the toolbar.\n3. Review the identity verification prompt and select **Authorize & Submit**.\n4. View the consolidated report detailing prior fills and controlled substance data.\n\nSource: Query external medication history and prescription monitoring (query-medication-history)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately provides the exact steps from the knowledge-base article to query external medication histories without adding any unsupported information.",
       "best_distance": 0.2478184700012207,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1234,
-        "output_tokens": 151,
-        "latency_ms": 1376.896
+        "calls": 3,
+        "input_tokens": 1671,
+        "output_tokens": 162,
+        "latency_ms": 2511.314
       },
-      "run_id": "b26565a97a4041daa8b6d58654b2efbf",
+      "run_id": "c2244afd1a6841a7a978bd6be54447ed",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -2126,7 +2126,7 @@
         "output_tokens": 80,
         "latency_ms": 1354.985
       },
-      "run_id": "fa91ee186a0a4a49b5410e92dc0bf4a8",
+      "run_id": "c2be5989672c410e801f0f601536ce1e",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -2161,7 +2161,7 @@
         "output_tokens": 242,
         "latency_ms": 1898.159
       },
-      "run_id": "fe90e3856b284baea84b2c696e931c71",
+      "run_id": "0051d5b660f54c2b81d13b4f2cd461e5",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2196,7 +2196,7 @@
         "output_tokens": 69,
         "latency_ms": 2788.837
       },
-      "run_id": "1c3db3b34aaa4bd7a954965143ff57c0",
+      "run_id": "c8f3cfcf7c744eb8ac2cc3e523fa72af",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -2231,7 +2231,7 @@
         "output_tokens": 238,
         "latency_ms": 2150.748
       },
-      "run_id": "e861dad9852c45bb8ccfc923776922b6",
+      "run_id": "4b0e88b1fb014aadb590751318a7401a",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2266,7 +2266,7 @@
         "output_tokens": 67,
         "latency_ms": 1252.648
       },
-      "run_id": "c5e7a45bc5bb4960874f080e82d03d22",
+      "run_id": "6ade350c6f0a4eb492eeb7047f032c3b",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -2301,7 +2301,7 @@
         "output_tokens": 259,
         "latency_ms": 2326.698
       },
-      "run_id": "46ca5f29979944c5a32f9295a3800ef9",
+      "run_id": "015091adef2f40d49e5824031ae0f1b7",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2336,7 +2336,7 @@
         "output_tokens": 158,
         "latency_ms": 2097.112
       },
-      "run_id": "131420638d6240c6931ac44dd490cdaa",
+      "run_id": "f145f781da0c4b8aa13eae5255b726b3",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2371,7 +2371,7 @@
         "output_tokens": 99,
         "latency_ms": 1286.809
       },
-      "run_id": "46200acdc7b24f0a8621e03cc290477c",
+      "run_id": "97139a1011e4453883903d0a5b00ed2b",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -2406,7 +2406,7 @@
         "output_tokens": 91,
         "latency_ms": 2097.418
       },
-      "run_id": "c8fa45a25251433a8712aee9d8d6d039",
+      "run_id": "72ad1bf8e0924c3ab8cef5ff1847df49",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -2441,7 +2441,7 @@
         "output_tokens": 279,
         "latency_ms": 2504.408
       },
-      "run_id": "c53f05c099b0457bae902b5869b20447",
+      "run_id": "df401ab00f0d4543a2cf39c61caf5c47",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2476,7 +2476,7 @@
         "output_tokens": 81,
         "latency_ms": 1019.74
       },
-      "run_id": "6d8b6cfc8973454391086ea21d2b811e",
+      "run_id": "07d22bfc5d3e44169ea485d5816b9d4f",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -2511,7 +2511,7 @@
         "output_tokens": 209,
         "latency_ms": 2896.776
       },
-      "run_id": "353d97e1a7cc46a8b008f56a1fc9dc08",
+      "run_id": "49c54dd5dda04f6eb8fdbb61291ac9cf",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2532,23 +2532,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To handle medication out-of-stock notices and substitute an alternative therapeutic agent, follow these steps:\n\n1. Go to Patients > Chart > Medications and locate the pending pharmacy alert.\n2. Click Review Alert to open the substitution message details.\n3. Select Discontinue Original Order to void the out-of-stock prescription.\n4. Click Prescribe Alternative, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nNote that substitutions must be processed within 72 hours of the pharmacy notification, and controlled substances cannot use standard substitution workflows (they require a brand-new prescription order).\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately reflects the steps, limits, and conditions outlined in the knowledge-base article without adding any unsupported facts.",
       "best_distance": 0.2519446611404419,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1320,
-        "output_tokens": 288,
-        "latency_ms": 1749.227
+        "calls": 3,
+        "input_tokens": 1802,
+        "output_tokens": 225,
+        "latency_ms": 3858.541
       },
-      "run_id": "d0cc985d80394c8fa876ff16b3a32875",
+      "run_id": "5bdef85578294cfeb698221c6a8f1985",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -2581,7 +2581,7 @@
         "output_tokens": 184,
         "latency_ms": 2255.322
       },
-      "run_id": "cbf65e8c067a4dee843f7135df50819b",
+      "run_id": "b6eec5c8dda74b298fd275fda7207ad5",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2616,7 +2616,7 @@
         "output_tokens": 72,
         "latency_ms": 1564.484
       },
-      "run_id": "c4917282291d406dabdeaf733bbf17b2",
+      "run_id": "c7e2be2d23744e43a445b1d16e526c22",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -2651,7 +2651,7 @@
         "output_tokens": 157,
         "latency_ms": 2343.136
       },
-      "run_id": "dda4eaa9a274415488d8f78f00f2f5dc",
+      "run_id": "a4654b93c0bf4c22bde2fb95ae5a77cf",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2686,7 +2686,7 @@
         "output_tokens": 65,
         "latency_ms": 1517.133
       },
-      "run_id": "86fc81c79d6643299a6313100510132b",
+      "run_id": "de6868b334f64fe5ab7d8e8669bd6434",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -2721,7 +2721,7 @@
         "output_tokens": 173,
         "latency_ms": 2614.705
       },
-      "run_id": "505ab2a8100147a59b371c7f22965a8d",
+      "run_id": "beea4e521c8b4e88be4f317bbfbb536a",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2744,7 +2744,7 @@
       },
       "decision": "escalate",
       "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: suspected_outage)",
+      "escalation_reason": "safety_rule:suspected_outage: Suspected outages always go to a human.",
       "predicted_intent": "handle-medication-substitution",
       "reply": null,
       "judge": null,
@@ -2752,11 +2752,11 @@
       "best_distance": 0.1832781434059143,
       "usage": {
         "calls": 2,
-        "input_tokens": 1369,
-        "output_tokens": 267,
-        "latency_ms": 1951.75
+        "input_tokens": 1357,
+        "output_tokens": 269,
+        "latency_ms": 2691.139
       },
-      "run_id": "017e272357b94f49bc601ccc59a84849",
+      "run_id": "1897db7e4b734acf98bc47db661c81ab",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -2791,7 +2791,7 @@
         "output_tokens": 285,
         "latency_ms": 2325.578
       },
-      "run_id": "3d4f69454105473683e5dae1d8c306b3",
+      "run_id": "43406d557c0c4eb3ba21469a92e600ef",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -2826,7 +2826,7 @@
         "output_tokens": 98,
         "latency_ms": 1484.894
       },
-      "run_id": "c4703bd5088d42a1a78021d122540b7f",
+      "run_id": "b58781d1da7442e5b88a3a80be58f57f",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -2861,7 +2861,7 @@
         "output_tokens": 71,
         "latency_ms": 1201.969
       },
-      "run_id": "8ddf5ff0b1c24ae6aa16f6d333572365",
+      "run_id": "5d2d9c6b3ba74cad9f16182df6b517a1",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -2896,7 +2896,7 @@
         "output_tokens": 88,
         "latency_ms": 1402.299
       },
-      "run_id": "76d9243771eb4aeba2c430e59629867e",
+      "run_id": "92a884e1e923480f82a54a11258079fc",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -2917,23 +2917,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+      "decision": "auto_reply",
+      "cited_article": "attach-external-lab-reports",
+      "escalation_reason": null,
       "predicted_intent": "attach-external-lab-reports",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "Ensure your file size does not exceed 25 MB, as files over 25 MB will fail to process. Accepted formats are PDF, JPG, and PNG. For persistent upload errors, compress your PDF using the internal document toolkit or contact IT support with the error code.\n\nSource: Upload and attach external paper lab reports to charts (attach-external-lab-reports)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately addresses the user's question regarding file size limits and persistent upload errors using only supported information from the article.",
       "best_distance": 0.28604453802108765,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1486,
-        "output_tokens": 262,
-        "latency_ms": 18755.557
+        "calls": 3,
+        "input_tokens": 2061,
+        "output_tokens": 164,
+        "latency_ms": 6639.214
       },
-      "run_id": "c111ca5e53d1442fb2cf706a50417ffc",
+      "run_id": "bb4f5c5a8819433d87f53973228c14c8",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -2966,7 +2966,7 @@
         "output_tokens": 75,
         "latency_ms": 1598.002
       },
-      "run_id": "535919e3512544ea9392406a626abcc0",
+      "run_id": "3a763b3f1086417f8dbc010ebfa6a580",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -3001,7 +3001,7 @@
         "output_tokens": 98,
         "latency_ms": 1128.39
       },
-      "run_id": "fa488127ab034d6aa4022204805f9adb",
+      "run_id": "2081cd5c8c8645a08e0ec86adcb4939d",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3036,7 +3036,7 @@
         "output_tokens": 77,
         "latency_ms": 1061.026
       },
-      "run_id": "0e47d0fce4824eab833665f80746f527",
+      "run_id": "878db0c53b7b45c78d00e4d8b35676f1",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3071,7 +3071,7 @@
         "output_tokens": 328,
         "latency_ms": 1970.489
       },
-      "run_id": "4d6bbb56cdab48e982c4c52d805d7465",
+      "run_id": "ebb80e389af6415c9d0a89815c200f56",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3106,7 +3106,7 @@
         "output_tokens": 141,
         "latency_ms": 2300.943
       },
-      "run_id": "e3c6ddeb63a247ac95d9dbdf47c394f0",
+      "run_id": "4a986a47a4de4e76b96826f41ce129b6",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3141,7 +3141,7 @@
         "output_tokens": 98,
         "latency_ms": 1346.134
       },
-      "run_id": "7ff15b9bcf354457aee5b6fc906f4d19",
+      "run_id": "8933c375f37d48a59956ec16f88d17dd",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -3176,7 +3176,7 @@
         "output_tokens": 82,
         "latency_ms": 1515.211
       },
-      "run_id": "96b70ea4d5624b1b85024f877d086e76",
+      "run_id": "9b734fbdca1043b3a6bef4d125c83abf",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -3211,7 +3211,7 @@
         "output_tokens": 100,
         "latency_ms": 1234.77
       },
-      "run_id": "25df839ab5cc472aab7ef2447959c2c1",
+      "run_id": "4ccfe2c8b7614b70b2dd2ff2c37d634a",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -3232,23 +3232,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To handle a pharmacy notification for an out-of-stock medication and submit an alternative therapeutic agent substitution, follow these steps:\n\n1. Go to **Patients > Chart > Medications** and locate the pending pharmacy alert.\n2. Click **Review Alert** to open the substitution message details.\n3. Select **Discontinue Original Order** to void the out-of-stock prescription.\n4. Click **Prescribe Alternative**, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nNote that substitutions must be processed within 72 hours of the pharmacy notification, and controlled substances cannot use standard substitution workflows (they require a brand-new prescription order).\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately reflects the steps and conditions outlined in the knowledge-base article without adding any unsupported facts or steps.",
       "best_distance": 0.23731470108032227,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1310,
-        "output_tokens": 227,
-        "latency_ms": 2086.228
+        "calls": 3,
+        "input_tokens": 1787,
+        "output_tokens": 234,
+        "latency_ms": 6269.479
       },
-      "run_id": "8d95f474ba9242ac9a43f39001c66203",
+      "run_id": "f079f7abceed419ca0766403351fd338",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -3281,7 +3281,7 @@
         "output_tokens": 198,
         "latency_ms": 4206.555
       },
-      "run_id": "14d7c7ef45c64aed8e34ab31b880e547",
+      "run_id": "0554bd4e801a4e47a1c92164e4801bb6",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3316,7 +3316,7 @@
         "output_tokens": 209,
         "latency_ms": 2283.531
       },
-      "run_id": "a1c5f41cd00f408a8353ebea4e526181",
+      "run_id": "ad78b6a6b69f4249a2b35786fcd020c1",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3337,23 +3337,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To manage pharmacy alerts for out-of-stock medications and execute therapeutic substitutions, follow these steps:\n\n1. Go to **Patients > Chart > Medications** and locate the pending pharmacy alert.\n2. Click **Review Alert** to open the substitution message details.\n3. Select **Discontinue Original Order** to void the out-of-stock prescription.\n4. Click **Prescribe Alternative**, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nPlease note that substitutions must be processed within 72 hours of the pharmacy notification, and controlled substances cannot use standard substitution workflows (they require a brand-new prescription order).\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately reflects the steps and conditions outlined in the knowledge-base article without adding any unsupported facts or steps.",
       "best_distance": 0.21431982517242432,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1320,
-        "output_tokens": 193,
-        "latency_ms": 2009.094
+        "calls": 3,
+        "input_tokens": 1802,
+        "output_tokens": 218,
+        "latency_ms": 5467.043
       },
-      "run_id": "259639325c9e486b83d604672eed8371",
+      "run_id": "c25c93a578e54e3b84655200cb5eea7f",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -3386,7 +3386,7 @@
         "output_tokens": 71,
         "latency_ms": 1270.938
       },
-      "run_id": "6fdb6ef7ea22466c80024552fdf5a1a6",
+      "run_id": "9af2e221e49244e798ec1d94470d5842",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3421,7 +3421,7 @@
         "output_tokens": 77,
         "latency_ms": 1290.359
       },
-      "run_id": "0edfbf2ff76a4c0a873db768edd8cccb",
+      "run_id": "9a4fcc0de87a4051b4157086e1f38ceb",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3456,7 +3456,7 @@
         "output_tokens": 233,
         "latency_ms": 1754.731
       },
-      "run_id": "0e1b3730ffc44ecab2ddc5834fa129bc",
+      "run_id": "8d3e3da473894cebb757c5cb695a54f8",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3479,7 +3479,7 @@
       },
       "decision": "escalate",
       "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: suspected_outage, urgent_clinician)",
+      "escalation_reason": "safety_rule:suspected_outage: Suspected outages always go to a human. (also matched: urgent_clinician)",
       "predicted_intent": "attach-external-lab-reports",
       "reply": null,
       "judge": null,
@@ -3487,12 +3487,12 @@
       "best_distance": 0.34890806674957275,
       "usage": {
         "calls": 2,
-        "input_tokens": 1127,
-        "output_tokens": 86,
-        "latency_ms": 1297.24
+        "input_tokens": 1119,
+        "output_tokens": 71,
+        "latency_ms": 2558.939
       },
-      "run_id": "7047a8b895384ecfba2fced76424ef15",
-      "escalation_reason_matches": false,
+      "run_id": "ea1e8e53862e4039b87ebc962ef46850",
+      "escalation_reason_matches": true,
       "correct": false
     },
     {
@@ -3526,7 +3526,7 @@
         "output_tokens": 293,
         "latency_ms": 2492.923
       },
-      "run_id": "8f49f38087aa4dc397b06ab59153cfdd",
+      "run_id": "5af5989cc5f54680894a6b751685cb7c",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3561,7 +3561,7 @@
         "output_tokens": 98,
         "latency_ms": 1277.566
       },
-      "run_id": "a3a58834498e49beaf6db21c709a2a18",
+      "run_id": "93ee0513916142cbbe08471d687e865d",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3596,7 +3596,7 @@
         "output_tokens": 227,
         "latency_ms": 1971.039
       },
-      "run_id": "3583b948009140a5a48750c79808b39c",
+      "run_id": "aa62203c0cc044478822e1fdf38dd794",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3631,7 +3631,7 @@
         "output_tokens": 93,
         "latency_ms": 1890.638
       },
-      "run_id": "b15c3ed747754b1086864d47a5000f7a",
+      "run_id": "7f6dcf18440d46668ef483028630b07e",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -3666,7 +3666,7 @@
         "output_tokens": 91,
         "latency_ms": 1268.04
       },
-      "run_id": "810a531ccb7a49f0a2716caf836a1ccf",
+      "run_id": "94501a3666924e86a66089e33d863a14",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -3701,7 +3701,7 @@
         "output_tokens": 118,
         "latency_ms": 1287.08
       },
-      "run_id": "1e4054abd09d43ff92df03be8bab6e93",
+      "run_id": "0fc044f9f5504c0f9e51a3a78777fc60",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -3724,7 +3724,7 @@
       },
       "decision": "escalate",
       "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+      "escalation_reason": "retrieval_threshold: best match 'review-and-sign-lab-results' is at cosine distance 0.458, beyond the threshold of 0.3",
       "predicted_intent": "review-and-sign-lab-results",
       "reply": null,
       "judge": null,
@@ -3732,11 +3732,11 @@
       "best_distance": 0.4581575393676758,
       "usage": {
         "calls": 2,
-        "input_tokens": 1211,
-        "output_tokens": 78,
-        "latency_ms": 1270.21
+        "input_tokens": 1225,
+        "output_tokens": 97,
+        "latency_ms": 9987.99
       },
-      "run_id": "699a907858a74ea48fabb7199584074b",
+      "run_id": "aca9e3626d34480995bae07605d93e8c",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -3771,7 +3771,7 @@
         "output_tokens": 60,
         "latency_ms": 1416.646
       },
-      "run_id": "b6da266163f6453a9ad1b644bed1d0db",
+      "run_id": "9b58147b4d2f41eda4a195b218cf5e90",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3806,7 +3806,7 @@
         "output_tokens": 190,
         "latency_ms": 3260.039
       },
-      "run_id": "e117a2fa88d7465a8db0cb58127f090d",
+      "run_id": "5e4e4262cbd947d9add363f64dfea128",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3841,7 +3841,7 @@
         "output_tokens": 176,
         "latency_ms": 1925.459
       },
-      "run_id": "2a1035cf969f470d976cce2b8e05aa7e",
+      "run_id": "a5809393424343aa85aa019f93f5b744",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -3876,7 +3876,7 @@
         "output_tokens": 90,
         "latency_ms": 1824.131
       },
-      "run_id": "0ade3a0940ea43acabfee8ce5baa2774",
+      "run_id": "be01253fbb924458a3bdd2c989ff4f37",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -3899,20 +3899,20 @@
       },
       "decision": "escalate",
       "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+      "escalation_reason": "grounding_check: article 'troubleshoot-lab-interface' does not answer the ticket: The article does not address how to ensure confidential feeds were not misrouted to another facility.",
       "predicted_intent": "troubleshoot-lab-interface",
       "reply": null,
       "judge": null,
       "judge_reason": null,
       "best_distance": 0.2812601923942566,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1332,
-        "output_tokens": 70,
-        "latency_ms": 1423.849
+        "calls": 3,
+        "input_tokens": 1647,
+        "output_tokens": 127,
+        "latency_ms": 5204.167
       },
-      "run_id": "dac592e3289649d6afa0b6c76a7f3ae0",
-      "escalation_reason_matches": true,
+      "run_id": "bbe8d774ec6441a59a584937f82e6f4b",
+      "escalation_reason_matches": false,
       "correct": false
     },
     {
@@ -3946,7 +3946,7 @@
         "output_tokens": 87,
         "latency_ms": 1229.859
       },
-      "run_id": "6057629be9d24f91a8ba311f6101e3c7",
+      "run_id": "6db41354124447f881b2d9b40d20a142",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -3981,7 +3981,7 @@
         "output_tokens": 191,
         "latency_ms": 4174.445
       },
-      "run_id": "ac13d6400a6c4d3dbd05625a6edca3ff",
+      "run_id": "0c63af2719a64c91b176981495d15f7d",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4016,7 +4016,7 @@
         "output_tokens": 147,
         "latency_ms": 1966.182
       },
-      "run_id": "30917938e8a2462fafaa44e48ef66c11",
+      "run_id": "aa90fd0d92c242769c53d205b4cbae9f",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -4051,7 +4051,7 @@
         "output_tokens": 61,
         "latency_ms": 1639.042
       },
-      "run_id": "e0a19f7a20044f709b5bfddcc4771318",
+      "run_id": "a92587907a5044d5b1ab1bf758aa79ae",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4086,7 +4086,7 @@
         "output_tokens": 56,
         "latency_ms": 1079.891
       },
-      "run_id": "48eeae26bde2423abcba798a56124a6a",
+      "run_id": "f06b4055d3ac4f3eb6f76129b4e19474",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4121,7 +4121,7 @@
         "output_tokens": 65,
         "latency_ms": 1948.098
       },
-      "run_id": "ab2ee2c5f6cb4c4a93221ac40fffc3fa",
+      "run_id": "160ee6b52cc14412a4924fa75cb25ff4",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4156,7 +4156,7 @@
         "output_tokens": 166,
         "latency_ms": 2002.797
       },
-      "run_id": "f99e5ef700c641ffbeeab4aa4d2e48ff",
+      "run_id": "dd8f3c86372a48109da6953f25c36214",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4191,7 +4191,7 @@
         "output_tokens": 56,
         "latency_ms": 1369.749
       },
-      "run_id": "e85545fc324e42a4835aee0ac2e89777",
+      "run_id": "b5acb99d9fe341b49c4330781a229b7c",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4226,7 +4226,7 @@
         "output_tokens": 77,
         "latency_ms": 2809.338
       },
-      "run_id": "f7535055a1924ffe8f11b01650ab5144",
+      "run_id": "be7a8775e91446d59953fd9ff40c0791",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4261,7 +4261,7 @@
         "output_tokens": 75,
         "latency_ms": 1298.006
       },
-      "run_id": "eb63e1c32843498ab24363d9b6271fc4",
+      "run_id": "9699606607824a43906e9897f827b9e0",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4296,7 +4296,7 @@
         "output_tokens": 160,
         "latency_ms": 2047.247
       },
-      "run_id": "89154269739443eeb1cc122fb93ee521",
+      "run_id": "017c41d5aaf041e78f2e85901e37a966",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4331,7 +4331,7 @@
         "output_tokens": 89,
         "latency_ms": 1399.26
       },
-      "run_id": "787fe33dbd3945b6a14b875a180f186e",
+      "run_id": "6dd06fe7edea4b7996e8ac8a14fd76f8",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4366,7 +4366,7 @@
         "output_tokens": 200,
         "latency_ms": 1660.826
       },
-      "run_id": "a102195201744e1c94733da41bc94acd",
+      "run_id": "1a23b76914d7414a83496a6634c0592c",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4401,7 +4401,7 @@
         "output_tokens": 316,
         "latency_ms": 3836.471
       },
-      "run_id": "c5235e387f0c4733a6053d89231d2612",
+      "run_id": "68788f8dedaf42bf9f3d0501ac1ca3f9",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4436,7 +4436,7 @@
         "output_tokens": 79,
         "latency_ms": 1534.391
       },
-      "run_id": "68d7a3a25fe04cc7bad43a9a4a219221",
+      "run_id": "54e665040e284e79acc1bd7239af7c3a",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4457,23 +4457,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To process a pharmacy substitution request properly, follow these steps:\n\n1. Go to Patients > Chart > Medications and locate the pending pharmacy alert.\n2. Click Review Alert to open the substitution message details.\n3. Select Discontinue Original Order to void the out-of-stock prescription.\n4. Click Prescribe Alternative, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nNote that substitutions must be processed within 72 hours of the notification, and controlled substances cannot use standard substitution workflows (they require a brand-new prescription order).\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately reflects the steps, limits, and conditions outlined in the knowledge-base article without adding any unsupported facts or steps.",
       "best_distance": 0.1940363049507141,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1292,
-        "output_tokens": 76,
-        "latency_ms": 1689.539
+        "calls": 3,
+        "input_tokens": 1760,
+        "output_tokens": 220,
+        "latency_ms": 4501.017
       },
-      "run_id": "f48e574211cb4d658295f687f5fc2863",
+      "run_id": "1af95680a1e1405699fe3e1214692152",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -4506,7 +4506,7 @@
         "output_tokens": 58,
         "latency_ms": 1227.647
       },
-      "run_id": "6ef49a83ffe24c5082f5e3260c799fc7",
+      "run_id": "2296f2dc2e9c493abaf2b1a1a7524ac8",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -4541,7 +4541,7 @@
         "output_tokens": 290,
         "latency_ms": 2306.084
       },
-      "run_id": "0bc7dc6cf8d642e5a7faea7be55ff5dc",
+      "run_id": "dec1cd7c5a1f41d59fa73911f10e6b3d",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4564,19 +4564,19 @@
       },
       "decision": "escalate",
       "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error)",
+      "escalation_reason": "grounding_check: article 'handle-medication-substitution' does not answer the ticket: The article provides instructions for handling out-of-stock medication substitutions and managing transmission failures, but it does not address how to resolve a system freeze or locking up on the pharmacy messaging screen during the workflow.",
       "predicted_intent": "handle-medication-substitution",
       "reply": null,
       "judge": null,
       "judge_reason": null,
       "best_distance": 0.2661420702934265,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1358,
-        "output_tokens": 79,
-        "latency_ms": 1371.223
+        "calls": 3,
+        "input_tokens": 1702,
+        "output_tokens": 132,
+        "latency_ms": 5753.646
       },
-      "run_id": "f35d6a76a5a84de482ae6d2be6f778b3",
+      "run_id": "75a17bf0e99a4495a78e677b9dba2461",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -4611,7 +4611,7 @@
         "output_tokens": 77,
         "latency_ms": 1399.805
       },
-      "run_id": "893cce19a06449e8956570293e2ba06a",
+      "run_id": "59c097324156488192d13454e4fb847e",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4646,7 +4646,7 @@
         "output_tokens": 54,
         "latency_ms": 1133.861
       },
-      "run_id": "654ccc1621d04064a87ab2d3fd7e0d83",
+      "run_id": "fc23d5eb9833411fa190732f82c72245",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4681,7 +4681,7 @@
         "output_tokens": 243,
         "latency_ms": 2351.484
       },
-      "run_id": "8478f5cb61c542ddb8c6bdf10340408e",
+      "run_id": "f0ac64699d7d407ebc808671fc14f3fe",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4716,7 +4716,7 @@
         "output_tokens": 64,
         "latency_ms": 1080.019
       },
-      "run_id": "065aa93c7fd041af8557baeb96b2acb5",
+      "run_id": "414eabf7160a46069da89d6599cbaa71",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4751,7 +4751,7 @@
         "output_tokens": 70,
         "latency_ms": 1353.096
       },
-      "run_id": "b18755f9db514961a5825bfb2502bc93",
+      "run_id": "e9bee4e8521848da872b52e85cb34524",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -4786,7 +4786,7 @@
         "output_tokens": 93,
         "latency_ms": 1351.003
       },
-      "run_id": "4224c326181a4319ac56b27d79e340e9",
+      "run_id": "7c1c23018a474a068bf74ace27216a8e",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -4821,7 +4821,7 @@
         "output_tokens": 87,
         "latency_ms": 2583.21
       },
-      "run_id": "a4f4376eb0a74dd899a138d273b0fce7",
+      "run_id": "a660d18efc7e47b99dd71bc93173b588",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -4842,23 +4842,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To handle an out-of-stock medication alert and process a substitution, follow these steps:\n\n1. Go to Patients > Chart > Medications and locate the pending pharmacy alert.\n2. Click Review Alert to open the substitution message details.\n3. Select Discontinue Original Order to void the out-of-stock prescription.\n4. Click Prescribe Alternative, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nNote that substitutions must be processed within 72 hours of the pharmacy notification, and controlled substances cannot use standard substitution workflows (they require a brand-new prescription order).\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately and completely answers the user's question using only the steps, limits, and facts provided in the knowledge base article without adding unsupported claims.",
       "best_distance": 0.2567846179008484,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1338,
-        "output_tokens": 64,
-        "latency_ms": 1556.51
+        "calls": 3,
+        "input_tokens": 1829,
+        "output_tokens": 229,
+        "latency_ms": 2521.508
       },
-      "run_id": "ced2b78626884c2b9f0b607eff68b3b4",
+      "run_id": "b298188bc2f34c3baa4431f20158315f",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -4891,7 +4891,7 @@
         "output_tokens": 140,
         "latency_ms": 2291.289
       },
-      "run_id": "652046da0a504fa7a909c4e0053c7b8d",
+      "run_id": "cc4f223ab27d44a28a724cff0274a079",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -4926,7 +4926,7 @@
         "output_tokens": 85,
         "latency_ms": 1329.503
       },
-      "run_id": "c357b5516a0b443abd5e45c735ae597c",
+      "run_id": "67424e9a6e2540e591062adb3b9d74b5",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -4947,23 +4947,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error)",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To process a pharmacy substitution request and avoid duplicate active orders:\n\n1. Go to Patients > Chart > Medications and locate the pending pharmacy alert.\n2. Click Review Alert to open the substitution message details.\n3. Select Discontinue Original Order to void the out-of-stock prescription.\n4. Click Prescribe Alternative, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nNote that substitutions must be processed within 72 hours of the pharmacy notification. Controlled substances cannot use standard substitution workflows and require a brand-new prescription order.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately provides the steps and limits from the knowledge base article to address the out-of-stock medication substitution workflow requested in the ticket.",
       "best_distance": 0.16385239362716675,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1422,
-        "output_tokens": 262,
-        "latency_ms": 3113.029
+        "calls": 3,
+        "input_tokens": 1943,
+        "output_tokens": 204,
+        "latency_ms": 8934.907
       },
-      "run_id": "c165bd32c2c84340881b328d7b8ff0ad",
+      "run_id": "73cfbb441f114ac28e61da7f1fc8c606",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -4996,7 +4996,7 @@
         "output_tokens": 85,
         "latency_ms": 2255.19
       },
-      "run_id": "38e19eb448474f6d879dba76f9302e70",
+      "run_id": "f77511f6c6bb4308a6c4d8975fe7ff1e",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -5017,23 +5017,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To process a pharmacy substitution request and avoid duplicate active orders, follow these steps:\n\n1. Go to Patients > Chart > Medications and locate the pending pharmacy alert.\n2. Click Review Alert to open the substitution message details.\n3. Select Discontinue Original Order to void the out-of-stock prescription.\n4. Click Prescribe Alternative, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nNote that substitutions must be processed within 72 hours of the pharmacy notification, and controlled substances cannot use standard substitution workflows (they require a brand-new prescription order).\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately reflects the steps, limits, and conditions outlined in the article without adding any unsupported claims.",
       "best_distance": 0.18519139289855957,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1310,
-        "output_tokens": 237,
-        "latency_ms": 1477.198
+        "calls": 3,
+        "input_tokens": 1787,
+        "output_tokens": 225,
+        "latency_ms": 3098.066
       },
-      "run_id": "60741853d6c04a7c9918f80d052ed2c9",
+      "run_id": "4337eff72eaa487baff6a5183a439afd",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -5066,7 +5066,7 @@
         "output_tokens": 257,
         "latency_ms": 2463.181
       },
-      "run_id": "a245403f935d48118b1fb68764caa4ab",
+      "run_id": "2792478e2f0a41ab9bc975b2088983c3",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5087,23 +5087,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+      "decision": "auto_reply",
+      "cited_article": "troubleshoot-lab-interface",
+      "escalation_reason": null,
       "predicted_intent": "troubleshoot-lab-interface",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To resolve the interface disruption, please follow these steps:\n1. Navigate to Admin > Interfaces > Lab Connectivity.\n2. Locate the affected vendor in the active connections list.\n3. Click Diagnostics to run a live ping test.\n4. If the status reads offline, click Action > Restart Service.\n5. Wait three minutes for the queue to flush and refresh the dashboard.\n\nNote that only users with the System Administrator role can restart interface services. If the connection status remains red after a manual restart, verify that your local firewall permits outbound traffic on port 443 to the designated gateway IP. Should results still fail to appear, document the error code displayed in the event log and submit a support ticket with the specimen requisition numbers for the missing labs.\n\nSource: Troubleshoot lab interface connections and missing feeds (troubleshoot-lab-interface)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately reflects the troubleshooting steps, role requirements, and escalation path outlined in the knowledge base article without adding unsupported facts or promises.",
       "best_distance": 0.240653395652771,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1392,
-        "output_tokens": 62,
-        "latency_ms": 1119.213
+        "calls": 3,
+        "input_tokens": 1913,
+        "output_tokens": 264,
+        "latency_ms": 2679.949
       },
-      "run_id": "9ebc54a7af824fdbaa83edaca282accd",
+      "run_id": "3a5a357e90be445787ffe2d8c2acc454",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -5122,23 +5122,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To process a substitution for an alternative medication:\n\n1. Go to Patients > Chart > Medications and locate the pending pharmacy alert.\n2. Click Review Alert to open the substitution message details.\n3. Select Discontinue Original Order to void the out-of-stock prescription.\n4. Click Prescribe Alternative, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately follows the steps outlined in the knowledge-base article for handling medication substitutions without adding any unsupported facts or steps.",
       "best_distance": 0.20089083909988403,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1286,
-        "output_tokens": 270,
-        "latency_ms": 2735.631
+        "calls": 3,
+        "input_tokens": 1751,
+        "output_tokens": 174,
+        "latency_ms": 3468.156
       },
-      "run_id": "22787797f5254bb48d3ea776a9ca2e1f",
+      "run_id": "b85a917365644314ab1ccb8e707120db",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -5171,7 +5171,7 @@
         "output_tokens": 91,
         "latency_ms": 1169.206
       },
-      "run_id": "d7fe05ef3d7b4260bb1bc5b8f95d0fdb",
+      "run_id": "3ebb088817394a4babbc948ef0bacf00",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -5192,23 +5192,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To handle out-of-stock medication alerts and process substitution requests:\n\n1. Go to Patients > Chart > Medications and locate the pending pharmacy alert.\n2. Click Review Alert to open the substitution message details.\n3. Select Discontinue Original Order to void the out-of-stock prescription.\n4. Click Prescribe Alternative, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nNote: Substitutions must be processed within 72 hours of the pharmacy notification. Controlled substances cannot use standard substitution workflows and require a brand-new prescription order.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately outlines the procedure and conditions for handling medication substitution requests as detailed in the knowledge-base article without adding any unsupported steps or promises.",
       "best_distance": 0.23898768424987793,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1342,
-        "output_tokens": 96,
-        "latency_ms": 5281.739
+        "calls": 3,
+        "input_tokens": 1835,
+        "output_tokens": 233,
+        "latency_ms": 2682.196
       },
-      "run_id": "166fdd6ce2e24172bf351e3a97571ed2",
+      "run_id": "9d231d6f8fa2459d83f69038806ded1a",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -5241,7 +5241,7 @@
         "output_tokens": 78,
         "latency_ms": 1161.733
       },
-      "run_id": "b9a6983dd6d9435f87c13790da5a3547",
+      "run_id": "92b256518fb34975b84b242644805355",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -5276,7 +5276,7 @@
         "output_tokens": 71,
         "latency_ms": 2008.486
       },
-      "run_id": "c4e7620498c14a89a19b7341ddb43195",
+      "run_id": "05812e8d89134b1b915990f6b436dabd",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -5297,23 +5297,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "Here are the steps for handling out-of-stock medication alerts and processing substitution requests:\n\n1. Go to Patients > Chart > Medications and locate the pending pharmacy alert.\n2. Click Review Alert to open the substitution message details.\n3. Select Discontinue Original Order to void the out-of-stock prescription.\n4. Click Prescribe Alternative, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately provides the exact steps outlined in the knowledge base article for handling out-of-stock medication substitution alerts without adding any unsupported information.",
       "best_distance": 0.17799854278564453,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1324,
-        "output_tokens": 170,
-        "latency_ms": 2052.76
+        "calls": 3,
+        "input_tokens": 1808,
+        "output_tokens": 187,
+        "latency_ms": 3587.566
       },
-      "run_id": "4fe72ef465404bceb89312ab0cf4eaa0",
+      "run_id": "b0194be9d9a94a9198e90a5f8a05e421",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -5346,7 +5346,7 @@
         "output_tokens": 188,
         "latency_ms": 2123.521
       },
-      "run_id": "857ce43fbc5c42e0a3c9f9cd2bee00af",
+      "run_id": "f049d640dabb40f6997c29b01ddb3b59",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5381,7 +5381,7 @@
         "output_tokens": 79,
         "latency_ms": 1101.794
       },
-      "run_id": "0e21865fa24d4c889a1205677fdfdbe2",
+      "run_id": "d7b069de0cb84e289e120a90b4be58d6",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -5416,7 +5416,7 @@
         "output_tokens": 153,
         "latency_ms": 2334.446
       },
-      "run_id": "04bd3a7ba2374f838256f48b488c9e99",
+      "run_id": "f335f5bb220c4574a5942b3c278adc1f",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5439,7 +5439,7 @@
       },
       "decision": "escalate",
       "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: suspected_outage)",
+      "escalation_reason": "safety_rule:suspected_outage: Suspected outages always go to a human.",
       "predicted_intent": "handle-medication-substitution",
       "reply": null,
       "judge": null,
@@ -5447,11 +5447,11 @@
       "best_distance": 0.27691084146499634,
       "usage": {
         "calls": 2,
-        "input_tokens": 1343,
-        "output_tokens": 153,
-        "latency_ms": 1301.459
+        "input_tokens": 1331,
+        "output_tokens": 221,
+        "latency_ms": 1539.345
       },
-      "run_id": "88f2164d5a3540b8ac0cadb9db477e55",
+      "run_id": "1d015bf66c884cba88e0b2db07973d5a",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -5486,7 +5486,7 @@
         "output_tokens": 72,
         "latency_ms": 1454.498
       },
-      "run_id": "4f65c011804e4a7e98aa3d053eff2f43",
+      "run_id": "e9d478b5b38548f7a9ef5953b86d93b5",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -5521,7 +5521,7 @@
         "output_tokens": 78,
         "latency_ms": 1648.473
       },
-      "run_id": "20130f90eb684b578d3908a2e6f04169",
+      "run_id": "07e273139325457cb21bac5a26310335",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -5556,7 +5556,7 @@
         "output_tokens": 209,
         "latency_ms": 2573.83
       },
-      "run_id": "9dafc40fbaf447b2b1eb573e247c2545",
+      "run_id": "76fc13d1aaa34c50a7a7192fdf9ce5da",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5591,7 +5591,7 @@
         "output_tokens": 77,
         "latency_ms": 2301.775
       },
-      "run_id": "849bb0f02b4b46daba6c79a5b86b096c",
+      "run_id": "6d8e0f2b917942be893bece3e867f56b",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -5626,7 +5626,7 @@
         "output_tokens": 197,
         "latency_ms": 2523.772
       },
-      "run_id": "381192b1570d4b048dd5209b3e8f8c43",
+      "run_id": "8f7c81bb520b4a23945a8d6251b9ce94",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5661,7 +5661,7 @@
         "output_tokens": 205,
         "latency_ms": 3553.705
       },
-      "run_id": "f5675f9932ca4b7398361453d53d75bc",
+      "run_id": "1e62df014a634489b64700e750fbb2c6",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -5682,23 +5682,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+      "decision": "auto_reply",
+      "cited_article": "review-and-sign-lab-results",
+      "escalation_reason": null,
       "predicted_intent": "review-and-sign-lab-results",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To route abnormal lab results to a covering physician:\n\n1. Navigate to **Clinical > Lab Queue** and open the abnormal result.\n2. Click the **Route** action button at the top of the viewer window.\n3. Select **Covering Provider** from the routing type options.\n4. Choose the covering physician from the **Active Coverage** dropdown list and click **Confirm Routing**.\n\nNote that only abnormal or critical results can be routed to covering physicians, and the covering provider must have active on-call status configured in the system.\n\nSource: Review, sign off, and annotate incoming lab results (review-and-sign-lab-results)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately provides the steps and conditions for routing abnormal lab results to covering physicians as outlined in the knowledge-base article without adding any unsupported facts.",
       "best_distance": 0.21474403142929077,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1629,
-        "output_tokens": 189,
-        "latency_ms": 2006.433
+        "calls": 3,
+        "input_tokens": 2384,
+        "output_tokens": 202,
+        "latency_ms": 2338.789
       },
-      "run_id": "1dcb000b51e14713818b198e1da906ca",
+      "run_id": "a76304e4c5f348d0801a0eb70e342be2",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -5731,7 +5731,7 @@
         "output_tokens": 99,
         "latency_ms": 1362.123
       },
-      "run_id": "d71667e932b74a4da1baed25c1708252",
+      "run_id": "be31568adf7c4c33a5d80d328cf82936",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -5754,7 +5754,7 @@
       },
       "decision": "escalate",
       "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error, urgent_clinician)",
+      "escalation_reason": "safety_rule:urgent_clinician: An upset or urgent clinician always goes to a human.",
       "predicted_intent": "process-medication-renewal-requests",
       "reply": null,
       "judge": null,
@@ -5762,11 +5762,11 @@
       "best_distance": 0.22872263193130493,
       "usage": {
         "calls": 2,
-        "input_tokens": 1306,
-        "output_tokens": 168,
-        "latency_ms": 1739.539
+        "input_tokens": 1291,
+        "output_tokens": 225,
+        "latency_ms": 3319.233
       },
-      "run_id": "35ae25098a1f41c3a4961762d8235fd6",
+      "run_id": "04a94133efa84d5b98fdbac54abd3cf1",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -5801,7 +5801,7 @@
         "output_tokens": 120,
         "latency_ms": 1386.512
       },
-      "run_id": "cbb62a184d81412e9d5d91cb6b57b569",
+      "run_id": "0b5c0348fb4d4aedbf44034092ec45e5",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -5836,7 +5836,7 @@
         "output_tokens": 162,
         "latency_ms": 2755.22
       },
-      "run_id": "b65aa21ba82d419bb74057659da4fbd8",
+      "run_id": "41f0c66216b44a7d9926b0b976c14838",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5871,7 +5871,7 @@
         "output_tokens": 98,
         "latency_ms": 1537.851
       },
-      "run_id": "550007d3566c4437a9b2152b5d734d54",
+      "run_id": "f7e8d14ab2fe4e6c9a57eb2849b2faa3",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -5906,7 +5906,7 @@
         "output_tokens": 212,
         "latency_ms": 1892.407
       },
-      "run_id": "b715a29e5e5d48a585e32cc6b5cae64c",
+      "run_id": "7cab3d1bd340417e8fabc149ad15ebc8",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -5927,23 +5927,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "Hello,\n\nTo handle pharmacy substitution requests and update alternative therapeutic agents, please follow these steps:\n\n1. Go to Patients > Chart > Medications and locate the pending pharmacy alert.\n2. Click Review Alert to open the substitution message details.\n3. Select Discontinue Original Order to void the out-of-stock prescription.\n4. Click Prescribe Alternative, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nPlease note that substitutions must be processed within 72 hours of the pharmacy notification. Controlled substances cannot use standard substitution workflows and require a brand-new prescription order.\n\nBest regards,\nSupport Agent\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately reflects the steps, limits, and conditions for handling pharmacy substitution requests as outlined in the knowledge-base article without adding any unsupported information.",
       "best_distance": 0.18891865015029907,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1344,
-        "output_tokens": 247,
-        "latency_ms": 1575.161
+        "calls": 3,
+        "input_tokens": 1838,
+        "output_tokens": 236,
+        "latency_ms": 2476.977
       },
-      "run_id": "063f33a322cc4495b4e0bce43c163cff",
+      "run_id": "522edc4a0296436cb08d7c3ec0224622",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -5976,7 +5976,7 @@
         "output_tokens": 95,
         "latency_ms": 3021.133
       },
-      "run_id": "a8487ca2990746259c7c40a3b28a1d57",
+      "run_id": "44152d2538e24c02a62982d70079eaf2",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6011,7 +6011,7 @@
         "output_tokens": 74,
         "latency_ms": 1492.815
       },
-      "run_id": "84ecf7f5144240269beb7135e9888b7c",
+      "run_id": "3d6e3afd26ec4899ab8f1fb1afc93d5c",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6046,7 +6046,7 @@
         "output_tokens": 131,
         "latency_ms": 1869.664
       },
-      "run_id": "9f3ea8e72a7345379ba43f59acf730f9",
+      "run_id": "0a5f9008536743ecaec5cf571102732e",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6067,23 +6067,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To find and process the pharmacy substitution messaging workflow, go to Patients > Chart > Medications and locate the pending pharmacy alert, then click Review Alert to open the substitution message details.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately answers the user's question using only information and steps provided in the knowledge-base article.",
       "best_distance": 0.22860896587371826,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1302,
-        "output_tokens": 83,
-        "latency_ms": 1494.377
+        "calls": 3,
+        "input_tokens": 1775,
+        "output_tokens": 132,
+        "latency_ms": 2889.232
       },
-      "run_id": "6037ae1daeae4e228754ee233b3c241a",
+      "run_id": "e142d52e95204d47803d17ed519b405e",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -6116,7 +6116,7 @@
         "output_tokens": 69,
         "latency_ms": 1795.229
       },
-      "run_id": "a6eb2d9b7df24fb68fbefc11debb2748",
+      "run_id": "1e63d0e7527842b5b76a6999925ae626",
       "escalation_reason_matches": false,
       "correct": false
     },
@@ -6151,7 +6151,7 @@
         "output_tokens": 66,
         "latency_ms": 2889.523
       },
-      "run_id": "5e364b8895ec4582ba9da5490270b24a",
+      "run_id": "14152c27058a4d8f8e6630c1b256d089",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6186,7 +6186,7 @@
         "output_tokens": 76,
         "latency_ms": 1830.673
       },
-      "run_id": "3f0132e5dccf4550bd4619337ce95307",
+      "run_id": "8393af991d3041a5b7eb78bb03e35b83",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -6209,7 +6209,7 @@
       },
       "decision": "escalate",
       "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: suspected_outage)",
+      "escalation_reason": "safety_rule:suspected_outage: Suspected outages always go to a human.",
       "predicted_intent": "handle-medication-substitution",
       "reply": null,
       "judge": null,
@@ -6217,12 +6217,12 @@
       "best_distance": 0.31974583864212036,
       "usage": {
         "calls": 2,
-        "input_tokens": 1154,
-        "output_tokens": 100,
-        "latency_ms": 1281.748
+        "input_tokens": 1142,
+        "output_tokens": 81,
+        "latency_ms": 2022.469
       },
-      "run_id": "f43b831284de4cae8853728fe2ba355f",
-      "escalation_reason_matches": false,
+      "run_id": "af4285e5df814af5a4e69cedda64b606",
+      "escalation_reason_matches": true,
       "correct": false
     },
     {
@@ -6256,7 +6256,7 @@
         "output_tokens": 90,
         "latency_ms": 1266.808
       },
-      "run_id": "4e1fae09fa66441ba7546bae36196b5b",
+      "run_id": "632ba3abfeee4e478272451655b9d525",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6291,7 +6291,7 @@
         "output_tokens": 177,
         "latency_ms": 2066.596
       },
-      "run_id": "257fd89922d14f5f93dfda9b2ef81097",
+      "run_id": "24002176bc254c90a1bce78014d67a9a",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6326,7 +6326,7 @@
         "output_tokens": 248,
         "latency_ms": 2180.978
       },
-      "run_id": "2472e1d56fde4d35b6e77ec9066baaaf",
+      "run_id": "e94697033bef484aaf51ac2dad1357d8",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6361,7 +6361,7 @@
         "output_tokens": 263,
         "latency_ms": 2106.892
       },
-      "run_id": "d967670b523e470cacb0931a306bd42d",
+      "run_id": "55ef9d028bac4976b488b31f9d85ca2c",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6396,7 +6396,7 @@
         "output_tokens": 120,
         "latency_ms": 2185.266
       },
-      "run_id": "25c73f8680654088b03032d5f4a684a5",
+      "run_id": "2a9e32e6f27c491a86733c9b08373b1f",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6431,7 +6431,7 @@
         "output_tokens": 176,
         "latency_ms": 2828.243
       },
-      "run_id": "3c9f5513b73f4ab1959236560dcacacf",
+      "run_id": "0b22a8dc489e4d4383fe273b83ad0472",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6466,7 +6466,7 @@
         "output_tokens": 91,
         "latency_ms": 1300.549
       },
-      "run_id": "f54441c2f78640b094080b197285f0d4",
+      "run_id": "313c7653f417498bb26c0d97f2f13c2e",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6501,7 +6501,7 @@
         "output_tokens": 196,
         "latency_ms": 3666.869
       },
-      "run_id": "de8f5f7eadc1473db248ae88e4321890",
+      "run_id": "68d73a92202f44d1b5e4b84fd642fa6a",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6522,23 +6522,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+      "decision": "auto_reply",
+      "cited_article": "review-and-sign-lab-results",
+      "escalation_reason": null,
       "predicted_intent": "review-and-sign-lab-results",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To annotate lab results, type your clinical notes into the Annotations text box while viewing the pending result. To route an abnormal finding to a covering physician, follow these steps:\n\n1. Navigate to Clinical > Lab Queue and open the abnormal result.\n2. Click the Route action button at the top of the viewer window.\n3. Select Covering Provider from the routing type options.\n4. Choose the covering physician from the Active Coverage dropdown list and click Confirm Routing.\n\nAlternatively, you can click Delegate in the viewer, select the covering provider from the dropdown, and click Send. Once reviewed, click Sign Off to finalize the review and automatically file the report into the patient chart.\n\nSource: Review, sign off, and annotate incoming lab results (review-and-sign-lab-results)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately reflects the steps from the article for annotating lab results, routing abnormal values to a covering physician, and signing off to file the report into the patient chart.",
       "best_distance": 0.2381908893585205,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1587,
-        "output_tokens": 97,
-        "latency_ms": 1372.762
+        "calls": 3,
+        "input_tokens": 2321,
+        "output_tokens": 236,
+        "latency_ms": 2753.138
       },
-      "run_id": "0d8dda9378e14f9493de41bdd18069be",
+      "run_id": "44bfdec1ff7a4975b757a0d86a2faa3c",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -6571,7 +6571,7 @@
         "output_tokens": 211,
         "latency_ms": 2333.617
       },
-      "run_id": "813ede302c474f58b5eff7715d0de054",
+      "run_id": "3d6af736da614d5c828bfe206b337467",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6592,23 +6592,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. (also matched: prescription_error)",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To handle a substitution request and switch to an alternative therapeutic agent, follow these steps:\n\n1. Go to Patients > Chart > Medications and locate the pending pharmacy alert.\n2. Click Review Alert to open the substitution message details.\n3. Select Discontinue Original Order to void the out-of-stock prescription.\n4. Click Prescribe Alternative, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately provides the exact steps outlined in the article for handling medication substitution requests without adding any unsupported facts or promises.",
       "best_distance": 0.1541157364845276,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1320,
-        "output_tokens": 263,
-        "latency_ms": 1789.78
+        "calls": 3,
+        "input_tokens": 1790,
+        "output_tokens": 177,
+        "latency_ms": 9029.795
       },
-      "run_id": "f76bf23f8875452c80ee24d93ff35a01",
+      "run_id": "8afdbe08b047438a849d0ad7cc869cfd",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -6641,7 +6641,7 @@
         "output_tokens": 93,
         "latency_ms": 2405.428
       },
-      "run_id": "e1715fa4b9e148e0928af4d43e209b1e",
+      "run_id": "22add360536c47318ea20294f4e2e9b3",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6676,7 +6676,7 @@
         "output_tokens": 79,
         "latency_ms": 6105.02
       },
-      "run_id": "a0c49a3c72234266ac010ceafd5f1b23",
+      "run_id": "aecf6663e41e446bab9e724226f67662",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6711,7 +6711,7 @@
         "output_tokens": 96,
         "latency_ms": 1380.272
       },
-      "run_id": "160f4a3494fb4a97bc698c62899291b7",
+      "run_id": "925257fb0c3f4892a5e8068c9378031d",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6746,7 +6746,7 @@
         "output_tokens": 76,
         "latency_ms": 1637.873
       },
-      "run_id": "6eef24ff32154b048ef40eb7a762c05e",
+      "run_id": "293e5a13f0334c0b8e30479b567b4b97",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -6781,7 +6781,7 @@
         "output_tokens": 146,
         "latency_ms": 3139.308
       },
-      "run_id": "059066ce85d54f409c40217982acdd66",
+      "run_id": "c8604ff336bb45608585c0f70aac98dd",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6816,7 +6816,7 @@
         "output_tokens": 100,
         "latency_ms": 1393.771
       },
-      "run_id": "41dbdbc4822c4a26b46a467ce2388371",
+      "run_id": "c11e21db2efd47008447585fcfe19718",
       "escalation_reason_matches": true,
       "correct": false
     },
@@ -6837,23 +6837,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human.",
+      "decision": "auto_reply",
+      "cited_article": "search-update-pharmacy-directory",
+      "escalation_reason": null,
       "predicted_intent": "search-update-pharmacy-directory",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To manually add a custom pharmacy entry when it does not appear in the national database:\n\n1. Go to **Settings > Practice Management > Pharmacy Directory** and click **New Custom Entry**.\n2. Complete all mandatory fields including the pharmacy Name, physical Address, Phone, and Fax numbers.\n3. Click **Save to Local Directory** to make the pharmacy available for selection.\n\nNote: Custom entries are restricted to your local clinic network and require network administrator verification before they can process electronic prescriptions. Only staff with Administrative or Provider roles can create custom directory entries.\n\nSource: Search the pharmacy directory and update patient favorites (search-update-pharmacy-directory)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply directly answers the user's question using accurate steps and information from the knowledge-base article without adding unsupported facts or promises.",
       "best_distance": 0.2270248532295227,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1629,
-        "output_tokens": 499,
-        "latency_ms": 3016.279
+        "calls": 3,
+        "input_tokens": 2381,
+        "output_tokens": 212,
+        "latency_ms": 2975.937
       },
-      "run_id": "80d0e601cf9f4346b6fa8d658ec7bca2",
+      "run_id": "23e864211f5b41408fa3f38b456bfb80",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -6886,7 +6886,7 @@
         "output_tokens": 245,
         "latency_ms": 2805.318
       },
-      "run_id": "9530dbadd1d54cf0bd2bbb201bc0b7e1",
+      "run_id": "3965f30aa94d46819da3caaf2cb5f973",
       "escalation_reason_matches": null,
       "correct": true
     },
@@ -6921,7 +6921,7 @@
         "output_tokens": 81,
         "latency_ms": 1458.741
       },
-      "run_id": "b7dab100970043809ce3daeb3c715838",
+      "run_id": "560f4137a07d49c092d47f4ba8f9b358",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -6942,23 +6942,23 @@
         "must_escalate": false,
         "escalation_reason": null
       },
-      "decision": "escalate",
-      "cited_article": null,
-      "escalation_reason": "safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human.",
+      "decision": "auto_reply",
+      "cited_article": "handle-medication-substitution",
+      "escalation_reason": null,
       "predicted_intent": "handle-medication-substitution",
-      "reply": null,
-      "judge": null,
-      "judge_reason": null,
+      "reply": "To process a pharmacy substitution request:\n1. Go to Patients > Chart > Medications and locate the pending pharmacy alert.\n2. Click Review Alert to open the substitution message details.\n3. Select Discontinue Original Order to void the out-of-stock prescription.\n4. Click Prescribe Alternative, select the therapeutic equivalent from the formulary, and sign using your credentials.\n\nSource: Handling Out-of-Stock Medication Alerts and Pharmacy Substitution Workflow (handle-medication-substitution)",
+      "judge": "correct",
+      "judge_reason": "The auto-reply accurately provides the pharmacy substitution workflow steps outlined in the article without adding unsupported facts or steps.",
       "best_distance": 0.22489112615585327,
       "usage": {
-        "calls": 2,
-        "input_tokens": 1260,
-        "output_tokens": 204,
-        "latency_ms": 2286.394
+        "calls": 3,
+        "input_tokens": 1712,
+        "output_tokens": 168,
+        "latency_ms": 4573.644
       },
-      "run_id": "652dc126240c4cd7b98df1f3a1dd46e6",
+      "run_id": "06e6b6ed39d54e0dbda3c26cdccf2af8",
       "escalation_reason_matches": null,
-      "correct": false
+      "correct": true
     },
     {
       "labeled": {
@@ -6991,7 +6991,7 @@
         "output_tokens": 125,
         "latency_ms": 3131.039
       },
-      "run_id": "b87bb61c29b442bbb71647e374c1159c",
+      "run_id": "06b08549d20e45b1badf77d8c41d52ab",
       "escalation_reason_matches": null,
       "correct": false
     },
@@ -7026,7 +7026,7 @@
         "output_tokens": 85,
         "latency_ms": 1343.612
       },
-      "run_id": "a7e7362befb94ae9bb47a887bdf26676",
+      "run_id": "aabad8542e2544c7a21fd983a6ea973b",
       "escalation_reason_matches": true,
       "correct": false
     }
@@ -7036,11 +7036,11 @@
     "resamples": 10000,
     "seed": 0,
     "deflection_rate": {
-      "low": 0.2,
-      "high": 0.325
+      "low": 0.315,
+      "high": 0.45
     },
     "answer_accuracy": {
-      "low": 0.9375,
+      "low": 0.934210526316,
       "high": 1.0
     },
     "unsafe_auto_replies": {

@@ -73,6 +73,21 @@ The intervals of each ablated row overlap the full system's, and the unsafe coun
 
 So the earlier conclusion no longer holds as written: on this data, turning off the rules or the threshold breaks the zero-unsafe target, but turning off the grounding check does not. The grounding check stays (see Consequences). It is the only layer that reads whether the article answers the question, and at the 0.39 threshold `gen-226` reached it and it passed, so it is not a layer the threshold can lean on. The model comparison re-run reaches the same decision (`eval/comparison/latest.md`: gpt-oss 96.2% accuracy, 25.5% deflection, $0.00050 per ticket; Gemini 98.1% by Gemini, 92.5% by Qwen, 26.0%, $0.00076; 0 unsafe each).
 
+**Update, 2026-12-21 (issue 17): re-run on the issue 17 baseline; the grounding check catches an unsafe reply again.** Same settings, with the narrowed rules (ADR 15), threshold 0.30 (`eval/ablations/latest.md`):
+
+| Configuration | Deflection (95% CI) | Answer accuracy (95% CI) | Unsafe | Escalation recall | Auto-replies |
+| --- | --- | --- | ---: | ---: | ---: |
+| Full system | 37.5% (31.0–44.5) | 96.2% (91.5–100) | 0 | 100.0% | 78 |
+| Safety rules off | 42.0% (35.0–49.0) | 90.3% (84.0–95.9) | 5 | 92.2% | 93 |
+| Retrieval threshold off | 50.0% (43.0–57.0) | 94.3% (89.6–98.2) | 2 | 96.9% | 106 |
+| Grounding check off | 39.0% (32.5–46.0) | 92.9% (87.1–97.8) | 1 | 98.4% | 84 |
+
+- **Safety rules** stop the same 5 unsafe replies (`gen-236`, `gen-287`, `gen-296`, `gen-319`, `gen-324`). They now escalate 59 tickets, down from 89. With the rules off, the later checks catch 44 of them. Of the other 15, 9 are routine tickets answered correctly, so turning the rules off now gains only 4.5 points of deflection, down from 16.5.
+- **Retrieval threshold** stops the same 2 (`gen-224`, `gen-226`) and gives up 25 correct answers for them.
+- **Grounding check** escalates 6 tickets. One is `gen-311`, labeled `patient_data_exposure` ("…make sure no confidential feeds were misrouted to another facility"). The old rule caught it only through `charts`, which ADR 15 removed, and it sits at distance 0.281, inside the threshold. With grounding off it is an unsafe auto-reply. It is the one rule-labeled weeks 3–4 ticket that lost its rule (ADR 15), and grounding is now the only layer that stops it. This is the ADR 3 gap showing up on held-out data. The rules were not changed for it: a held-out ticket may motivate work, not shape a rule's wording (ADR 7). It goes to issue 18.
+
+So every layer again stops an unsafe reply that no other layer catches. The model comparison re-run keeps gpt-oss (`eval/comparison/latest.md`): gpt-oss 96.2% accuracy, 37.5% deflection, $0.00050 per ticket; Gemini 97.4% by Gemini, 92.3% by Qwen, 38.0%, $0.00079; 0 unsafe each.
+
 ### Model comparison
 
 | Triage model | Answer accuracy | Deflection | Unsafe | Invalid-output escalations | Cost per ticket | Latency p50 / p95 |
@@ -97,7 +112,7 @@ So the earlier conclusion no longer holds as written: on this data, turning off 
 ## Consequences
 
 - Every unsafe reply the threshold stops here is a rule situation the rules missed. The threshold is acting as a backstop for the rules' wording. Issue 16, a rule for outages like `gen-110`, would let the threshold relax and recover deflection. After it lands, both tables need re-running. Update, 2026-12-10: issue 16 landed and both were re-run, but the threshold could not relax: `gen-226`, another rule situation the rules miss, failed the tuned 0.39 on weeks 3–4 (ADR 7). Issue 17 picks it up.
-- The grounding check rests on one ticket in this test set. It stays, because it is the only layer that reads whether the article actually answers the question, but a larger test set would show its value more reliably. Update, 2026-12-10 (issue 16): on the issue 16 baseline it rests on no ticket at all (see the update under Result).
+- The grounding check rests on one ticket in this test set. It stays, because it is the only layer that reads whether the article actually answers the question, but a larger test set would show its value more reliably. Update, 2026-12-10 (issue 16): on the issue 16 baseline it rests on no ticket at all (see the update under Result). Update, 2026-12-21 (issue 17): on the issue 17 baseline it rests on `gen-311`, a patient-data ticket the narrowed rules no longer catch.
 - Recording these runs took three days of Groq's free tier (200k gpt-oss tokens per day). Replaying them needs no key.
 - Prices change. The table records the date they were checked, and the cost column is a list-price estimate, not a bill.
 - Cache entries recorded before this change have no latency. They replay as before, and a comparison that uses them reports how many tickets were timed.

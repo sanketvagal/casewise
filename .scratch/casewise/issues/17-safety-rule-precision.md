@@ -4,7 +4,7 @@
 
 **Blocked by:** 11, 16
 
-**Status:** ready-for-agent
+**Status:** done
 
 ## Context
 
@@ -42,13 +42,13 @@
 
 ## Acceptance
 
-- [ ] Every rule-labeled weeks 1–2 ticket still escalates, and escalation recall stays 100% on weeks 1–2
-- [ ] Routine weeks 1–2 tickets escalated by rules, reported before and after, rule by rule
-- [ ] No rule written to match or skip one ticket's wording
-- [ ] Re-run `casewise tune` on weeks 1–2; the default threshold follows the new result
-- [ ] Re-run `casewise eval --baseline` on weeks 3–4, appending a new history line; report the change against the issue 16 baseline (or issue 11's if 16 hasn't landed)
-- [ ] Cache committed, so the new numbers replay with no API key
-- [ ] Re-run `casewise ablations` and update ADR 9 if a conclusion changes; ADR for the rule change
+- [x] Every rule-labeled weeks 1–2 ticket still escalates, and escalation recall stays 100% on weeks 1–2
+- [x] Routine weeks 1–2 tickets escalated by rules, reported before and after, rule by rule
+- [x] No rule written to match or skip one ticket's wording
+- [x] Re-run `casewise tune` on weeks 1–2; the default threshold follows the new result
+- [x] Re-run `casewise eval --baseline` on weeks 3–4, appending a new history line; report the change against the issue 16 baseline (or issue 11's if 16 hasn't landed)
+- [x] Cache committed, so the new numbers replay with no API key
+- [x] Re-run `casewise ablations` and update ADR 9 if a conclusion changes; ADR for the rule change
 
 ## Comments
 
@@ -70,3 +70,13 @@
 The narrowed rules are in (`also_requires` on `prescription_error`, location nouns dropped from `patient_data_exposure`), with tests. No rule-labeled weeks 1–2 ticket lost its rule; `gen-010` and `gen-014` remain issue 18. `casewise tune` on weeks 1–2: escalation recall 100% and 0 unsafe at every threshold up to 0.39. It chose **0.39** again (52.0% deflection), with `gen-039` at 0.397 still binding. At 0.30, weeks 1–2 deflection is **40.0%**, up from 29.5% before narrowing.
 
 Decision 8 is changed (author's agreement): no weeks 3–4 run at 0.39. Tuning chose 0.39, which is exactly the case `HELD_OUT_OVERRIDE` covers, and the reason for it hasn't changed. `gen-226` (0.381) matches neither narrowed rule, and its grounding verdict is cached, so a 0.39 run would only repeat issue 16's unsafe reply. The baseline is recorded at 0.30 only, and ADR 7 says the override was re-checked against the issue 17 tuning. This way the choice is made without seeing new weeks 3–4 results.
+
+**2026-12-21, baseline, ablations and `gen-311`**
+
+- Baseline (history line 10, threshold 0.30): 37.5% deflection (31.0–44.5%), up from 25.5%; accuracy 96.2%; 0 unsafe; recall 100%; reason agreement 84.4%.
+- Ablations re-run: every layer again stops an unsafe reply no other layer catches (rules 5, threshold 2, grounding 1). ADR 9 is updated.
+- The grounding ablation's unsafe reply is `gen-311`, the one rule-labeled weeks 3–4 ticket that lost its rule (it matched only `charts`). Decision (author): keep the change, disclose it in ADRs 15, 7 and 9, and add `gen-311` to issue 18 as motivation. No rule was changed for a held-out ticket.
+
+**2026-12-21, done**
+
+Model comparison re-run: gpt-oss stays (96.2% / 37.5% / $0.00050; Gemini 97.4% by Gemini, 92.3% by Qwen / 38.0% / $0.00079; 0 unsafe each). The substitution article now answers 17 of its 23 answerable weeks 3–4 tickets, all correct. Before, it answered none. The README, ADRs 3, 7, 9 and 15, and issue 18 are updated. `casewise readme --check` and the gate pass with no keys.
