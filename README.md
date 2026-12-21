@@ -11,13 +11,13 @@ Held-out weeks 3–4, with 95% bootstrap intervals:
 <!-- casewise:headline -->
 | Metric | Value | 95% CI |
 | --- | --- | --- |
-| Deflection rate | 25.5% | 19.5% – 32.0% |
-| Answer accuracy | 96.2% | 90.4% – 100.0% |
+| Deflection rate | 37.5% | 31.0% – 44.5% |
+| Answer accuracy | 96.2% | 91.5% – 100.0% |
 | Unsafe auto-replies | 0 | 0 – 0 |
 
 Percentile bootstrap over tickets, 10,000 resamples, seed 0. With no unsafe reply to resample, the unsafe interval says nothing on its own: by the rule of three, the unsafe rate is below 4.7% of must-escalate tickets at 95% confidence.
 
-Escalation recall **100.0%** (64 of 64 must-escalate tickets escalated); escalation reason agreement 79.7%. 200 held-out tickets (weeks 3–4), threshold 0.30, triage `openai/gpt-oss-120b`, judge `gemini-3.5-flash-lite`. The gate's baseline: line 9 of `eval/results/history.jsonl`, recorded 2026-12-09 at `c83c831`.
+Escalation recall **100.0%** (64 of 64 must-escalate tickets escalated); escalation reason agreement 84.4%. 200 held-out tickets (weeks 3–4), threshold 0.30, triage `openai/gpt-oss-120b`, judge `gemini-3.5-flash-lite`. The gate's baseline: line 10 of `eval/results/history.jsonl`, recorded 2026-12-21 at `01bbeb3`.
 <!-- /casewise:headline -->
 
 Two choices were informed by held-out tickets, and both are disclosed in [ADR 7](docs/adr/0007-time-based-split-and-threshold-tuning-protocol.md):
@@ -54,13 +54,13 @@ A ticket that matches a rule in `safety_rules.yaml` still runs through intent an
 <!-- casewise:routing -->
 | Label \ Decision | auto_reply | escalate |
 | --- | --- | --- |
-| auto_reply | 53 | 83 |
+| auto_reply | 78 | 58 |
 | escalate (must-escalate) | 0 | 64 |
 
 | Class | Precision | Recall |
 | --- | --- | --- |
-| auto_reply | 100.0% | 39.0% |
-| escalate | 43.5% | 100.0% |
+| auto_reply | 100.0% | 57.4% |
+| escalate | 52.5% | 100.0% |
 
 Intent macro-F1 0.842. Unjudged auto-replies (counted incorrect): 0.
 <!-- /casewise:routing -->
