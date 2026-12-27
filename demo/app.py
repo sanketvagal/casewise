@@ -8,24 +8,13 @@ import streamlit as st
 
 st.set_page_config(page_title="casewise", layout="wide")
 
-# The default page is served at the root, and visiting its own url_path shows "Page not
-# found". So it gets a name nobody visits, and a hidden page at /evaluation sends
-# visitors to it.
-evaluation = st.Page(
-    "views/evaluation.py", title="Evaluation", url_path="evaluation-home", default=True
-)
-
-
-def to_evaluation() -> None:
-    st.switch_page(evaluation)
-
-
+# url_path stays the same when a title changes, so links to a page keep working.
 st.navigation(
     [
-        evaluation,
-        st.Page("views/insights.py", title="Insights report", url_path="insights"),
-        st.Page("views/replay.py", title="Trace replay", url_path="replay"),
-        st.Page("views/live.py", title="Triage a ticket", url_path="triage"),
-        st.Page(to_evaluation, title="Evaluation", url_path="evaluation", visibility="hidden"),
+        st.Page("views/home.py", title="Home", default=True),
+        st.Page("views/live.py", title="Try it", url_path="triage"),
+        st.Page("views/evaluation.py", title="How well it works", url_path="evaluation"),
+        st.Page("views/insights.py", title="What it learned", url_path="insights"),
+        st.Page("views/replay.py", title="Look inside", url_path="replay"),
     ]
 ).run()

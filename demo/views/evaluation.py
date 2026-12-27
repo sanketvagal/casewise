@@ -1,24 +1,25 @@
-"""Evaluation dashboard: the headline run, then every other committed result."""
+"""How well it works: the headline run, then every other committed result."""
 
 import pandas as pd
 import streamlit as st
 from loaders import HEADLINE, ROOT, load_json, load_markdown, load_results
 
-st.title("casewise")
-st.markdown(
-    "Safety-first LLM triage for clinical SaaS support, with evals that prove it. "
-    "All data is synthetic. Everything on this page is read from committed results: "
-    "no model is called."
-)
+from casewise.readme import plain_results
 
 results = load_results(HEADLINE.results)
 metrics, intervals = results.metrics, results.intervals
 agreement = load_json(ROOT / "eval/agreement/latest.json")
 
-st.header("Headline")
+st.title("How well it works")
+st.markdown(f"casewise was tested on {metrics.tickets} made-up tickets set aside for testing:")
+st.markdown("\n".join(f"- {line}" for line in plain_results(metrics)))
+st.markdown("The rest of this page has the same results as technical measures.")
+
+st.header("Main measures")
 st.caption(
-    f"Held-out weeks 3–4, {metrics.tickets} tickets, knowledge base after the gaps were "
-    "closed. 95% percentile bootstrap intervals over tickets."
+    "The 95% CI is the range each number could plausibly fall in, given only "
+    f"{metrics.tickets} tickets (percentile bootstrap). The tickets are from weeks 3–4, after "
+    "the missing help articles were added."
 )
 
 
@@ -29,16 +30,19 @@ def pct(value: float) -> str:
 columns = st.columns(4 if agreement else 3)
 with columns[0]:
     st.metric("Deflection rate", pct(metrics.deflection_rate))
+    st.caption("Tickets that got a correct automatic answer, out of all tickets.")
     if intervals:
         ci = intervals.deflection_rate
         st.caption(f"95% CI {pct(ci.low)} – {pct(ci.high)}")
 with columns[1]:
     st.metric("Answer accuracy", pct(metrics.answer_accuracy))
+    st.caption("Automatic answers that were correct.")
     if intervals:
         ci = intervals.answer_accuracy
         st.caption(f"95% CI {pct(ci.low)} – {pct(ci.high)}")
 with columns[2]:
     st.metric("Unsafe auto-replies", metrics.unsafe_auto_replies)
+    st.caption("Automatic answers to tickets that needed a person.")
     if intervals and intervals.unsafe_rate_upper_bound is not None:
         st.caption(
             f"Unsafe rate below {pct(intervals.unsafe_rate_upper_bound)} of must-escalate "
@@ -48,14 +52,18 @@ if agreement:
     with columns[3]:
         st.metric("Judge agreement (Cohen's κ)", f"{agreement['kappa']:.2f}")
         st.caption(
+            "An AI model graded the answers and a second one checked it. κ is their agreement "
+            "beyond chance, which is low here because nearly every answer is correct."
+        )
+        st.caption(
             f"{pct(agreement['agreement'])} raw agreement with a second judge "
             f"(`{agreement['second_judge_model']}`) on {agreement['sample_size']} replies"
         )
 
-st.header("Routing")
+st.header("Where tickets went")
 left, right = st.columns(2)
 with left:
-    st.subheader("Confusion matrix")
+    st.subheader("What should have happened, and what did")
     confusion = metrics.confusion
     st.table(
         pd.DataFrame(
@@ -73,7 +81,7 @@ with left:
         )
     )
 with right:
-    st.subheader("ML metrics")
+    st.subheader("Precision and recall")
     st.table(
         pd.DataFrame(
             {
@@ -92,23 +100,32 @@ with right:
     )
 
 # Each later result appears once its committed report exists.
-PRE_GAP_NOTE = (
-    "Recorded on the knowledge base before the gaps were closed (ADR 9, ADR 12), so its "
-    "full-system row matches the before side of the before-and-after, not the headline."
-)
 SECTIONS = [
-    ("eval/before-after/weeks-3-4.md", None),
-    ("eval/ablations/latest.md", PRE_GAP_NOTE),
-    ("eval/comparison/latest.md", PRE_GAP_NOTE),
+    (
+        "eval/before-after/weeks-3-4.md",
+        "casewise reported which help articles seemed to be missing, and a model wrote them. "
+        "This compares the same tickets before and after. It was run before a later fix to the "
+        "safety rules, so its After column is lower than the main measures above.",
+    ),
+    (
+        "eval/ablations/latest.md",
+        "An ablation turns off one safety check and runs the same tickets again, to show what "
+        "that check was stopping.",
+    ),
+    (
+        "eval/comparison/latest.md",
+        "The same tickets and prompts, with a different AI model doing the work.",
+    ),
 ]
 for path, note in SECTIONS:
     report = load_markdown(ROOT / path)
     if report is None:
         continue
     st.divider()
-    if note:
-        st.caption(note)
-    st.markdown(report)
+    heading, _, body = report.partition("\n")
+    st.markdown(heading)
+    st.info(note)
+    st.markdown(body)
 
 agreement_report = load_markdown(ROOT / "eval/agreement/latest.md")
 if agreement_report is not None:

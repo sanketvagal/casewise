@@ -29,12 +29,12 @@ class Run:
 
 RUNS = [
     Run(
-        "Headline: weeks 3–4, knowledge base after the gaps were closed",
+        "Main results: after the missing help articles were added",
         ROOT / "eval/results/latest.json",
         ROOT / "eval/results/traces",
     ),
     Run(
-        "Before: weeks 3–4, knowledge base before the gaps were closed",
+        "Before: without the missing help articles",
         ROOT / "eval/before-after/runs/before.json",
         ROOT / "eval/before-after/traces/before",
     ),
@@ -69,11 +69,11 @@ def load_trace(run: Run, ticket_id: str) -> list[dict[str, Any]]:
 
 
 CELLS = {
-    "wrong_auto_reply": "Wrong auto-reply",
-    "unsafe_auto_reply": "Unsafe auto-reply",
-    "correct_auto_reply": "Correct auto-reply",
-    "correct_escalation": "Correct escalation",
-    "needless_escalation": "Needless escalation",
+    "wrong_auto_reply": "Wrong answer",
+    "unsafe_auto_reply": "Answered, but needed a person",
+    "correct_auto_reply": "Correct answer",
+    "correct_escalation": "Rightly sent to a person",
+    "needless_escalation": "Sent to a person, but could have been answered",
 }
 """Where an outcome falls against its labels, failures first."""
 
@@ -89,8 +89,8 @@ def cell(outcome: TicketOutcome) -> str:
 
 CAUSES = {
     "safety_rule": "Safety rule",
-    "retrieval_threshold": "Retrieval threshold",
-    "grounding_check": "Grounding check",
+    "retrieval_threshold": "No close help article",
+    "grounding_check": "Article doesn't answer the question",
     "invalid_output": "Invalid model output",
 }
 

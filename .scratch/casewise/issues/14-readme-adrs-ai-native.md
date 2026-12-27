@@ -39,3 +39,5 @@ Order: finish issue 16 first (remaining ablations, ADR 9, PR), then 14, then tri
 - **Built AI-native approved line by line** against its sources. Two claims were narrowed: grilling sessions are recorded from issue 08 on (05–07 say "settled with the author before coding"), and "every issue" became "each issue from 05 on".
 - **No-company check:** the README grep found no company or brand names other than the tools used.
 - **Next:** triage 17. Record 15 before 17 lands if the video should match the README's numbers.
+
+**2026-12-27:** decision 1 (nothing moves out of the README) is reversed by issue 19.

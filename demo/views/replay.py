@@ -1,16 +1,16 @@
-"""Trace replay: step through the triage graph's decisions for one evaluated ticket."""
+"""Look inside: step through the triage graph's decisions for one evaluated ticket."""
 
 import streamlit as st
 from loaders import CAUSES, CELLS, ROOT, RUNS, cause, cell, load_results, load_trace
 from trace_view import render_graph, render_outcome, render_steps, render_ticket
 
-st.title("Trace replay")
+st.title("Look inside")
 st.markdown(
-    "Pick an evaluated ticket and step through what each node of the triage graph saw, "
-    "returned and decided. Every step is read from the run's committed trace."
+    "Pick any test ticket to see each step casewise took and why. These are saved records of "
+    "the test, so nothing runs when you open one. The page opens on a ticket casewise got wrong."
 )
 
-run = st.selectbox("Run", RUNS, format_func=lambda r: r.label)
+run = st.selectbox("Test run", RUNS, format_func=lambda r: r.label)
 outcomes = load_results(run.results).outcomes
 
 left, right = st.columns(2)
@@ -20,8 +20,8 @@ with left:
     )
 with right:
     causes = st.multiselect(
-        "Escalated by", list(CAUSES), default=list(CAUSES), format_func=CAUSES.__getitem__,
-        help="Applies to escalations only.",
+        "Sent to a person by", list(CAUSES), default=list(CAUSES), format_func=CAUSES.__getitem__,
+        help="Only affects tickets sent to a person.",
     )  # fmt: skip
 
 shown = [
@@ -58,28 +58,28 @@ render_outcome(
 
 # --- Ground truth ---------------------------------------------------------------------
 
-st.subheader("Ground truth")
+st.subheader("What should have happened")
 labeled = outcome.labeled
 verdict = CELLS[cell(outcome)]
 with st.container(border=True):
     left, right = st.columns(2)
     with left:
         st.markdown(
-            f"- Labeled intent: `{labeled.intent}` (predicted `{outcome.predicted_intent}`)\n"
-            f"- Answering article: `{labeled.answering_article}`\n"
-            f"- Must escalate: **{'yes' if labeled.must_escalate else 'no'}**"
+            f"- Topic: `{labeled.intent}` (casewise picked `{outcome.predicted_intent}`)\n"
+            f"- Help article that answers it: `{labeled.answering_article or 'none'}`\n"
+            f"- Needs a person: **{'yes' if labeled.must_escalate else 'no'}**"
             + (f" (`{labeled.escalation_reason}`)" if labeled.escalation_reason else "")
         )
     with right:
-        st.markdown(f"**Verdict:** {verdict}")
+        st.markdown(f"**Result:** {verdict}")
         if outcome.judge is not None:
-            st.markdown(f"**Judge:** {outcome.judge}. {outcome.judge_reason or ''}")
+            st.markdown(f"**Grader:** {outcome.judge}. {outcome.judge_reason or ''}")
         elif outcome.decision == "auto_reply":
             st.markdown(
-                "**Judge:** not asked: the reply can't be correct, since it cites another "
-                "article than the labeled one or the ticket must escalate."
+                "**Grader:** not asked. The reply can't be correct, because it used the wrong "
+                "help article or the ticket needed a person."
             )
 st.caption(
-    "Labels follow the knowledge base the run used (ADR 12). Raw step records: "
+    "The right answers depend on which help articles the run had (ADR 12). Raw records: "
     f"`{run.traces.relative_to(ROOT)}/{labeled.id}.jsonl`."
 )

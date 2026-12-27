@@ -1,7 +1,7 @@
 [project]
 name = "casewise"
 version = "0.1.0"
-description = "Safety-first LLM triage for clinical SaaS support, with evals that prove it."
+description = "Answers routine support tickets for a fictional medical-office product and passes risky or unclear ones to a person."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [

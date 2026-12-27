@@ -1,20 +1,22 @@
-"""The weekly insights report, as Product and Engineering would read it."""
+"""What it learned: the insights report, as Product and Engineering would read it."""
 
 import streamlit as st
 from loaders import ROOT, load_json, load_markdown
 
-st.title("Insights report")
+st.title("What it learned")
+st.markdown(
+    "casewise groups the tickets it passed to a person and reports what keeps coming up. Each "
+    "group gets a likely cause, such as a missing help article, and a suggested action. The "
+    "report below covers the first two weeks of tickets."
+)
 
 score = load_json(ROOT / "data/scoring/insights-score.json")
 if score:
     st.info(
-        "**Scoring, not part of the report.** The data simulates "
-        f"{score['gaps']} knowledge-base gaps. The report labeled {score['gap_clusters']} "
-        f"clusters as gaps; {score['gap_clusters_on_a_gap']} of them sit on a simulated gap "
-        f"(precision {score['precision'] * 100:.0f}%), and they found {len(score['found'])} "
-        f"of the {score['gaps']} gaps (recall {score['recall'] * 100:.0f}%). "
-        "The report itself never sees the gap list (ADR 11).",
-        icon="📏",
+        f"**How good is the report?** {score['gaps']} topics were left out of the help articles "
+        f"on purpose, and the report was never told which. It found {len(score['found'])} of "
+        f"them. It named {score['gap_clusters']} groups as missing articles, and "
+        f"{score['gap_clusters_on_a_gap']} of those were topics left out on purpose."
     )
 
 report = load_markdown(ROOT / "data/insights/weeks-1-2.md")

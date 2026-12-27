@@ -238,9 +238,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     generate_cmd.add_argument("--seed", type=int, default=DEFAULT_SEED)
 
     readme_cmd = commands.add_parser(
-        "readme", help="Rewrite the README's generated blocks from the committed results."
+        "readme", help="Rewrite the generated blocks in the README and docs from the results."
     )
-    readme_cmd.add_argument("--readme", type=Path, default=Path("README.md"))
+    readme_cmd.add_argument("--root", type=Path, default=Path("."), help="The repo root")
     readme_cmd.add_argument(
         "--check", action="store_true",
         help="Change nothing; fail if a block is stale or a result is off the baseline",
@@ -355,19 +355,18 @@ def _gate_report(report: str) -> None:
 
 
 def _readme(args: argparse.Namespace) -> int:
-    root = args.readme.resolve().parent
-    text = args.readme.read_text(encoding="utf-8")
+    root = args.root.resolve()
     try:
         problems = readme.out_of_step(root)
         if args.check:
             problems += [
-                f"block `{name}` is stale: run `casewise readme`"
-                for name in readme.stale_blocks(text, root)
+                f"{document}: block `{name}` is stale: run `casewise readme`"
+                for document, name in readme.stale_blocks(root)
             ]
         else:
-            args.readme.write_text(readme.render(text, root), encoding="utf-8")
+            readme.write(root)
     except readme.ReadmeError as problem:
-        print(f"casewise: {args.readme}: {problem}", file=sys.stderr)
+        print(f"casewise: {problem}", file=sys.stderr)
         return 1
     for problem in problems:
         print(f"casewise: {problem}", file=sys.stderr)
