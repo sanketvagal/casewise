@@ -130,5 +130,5 @@ for path, note in SECTIONS:
 agreement_report = load_markdown(ROOT / "eval/agreement/latest.md")
 if agreement_report is not None:
     st.divider()
-    with st.expander("Judge agreement: the second judge's verdicts and every disagreement"):
+    with st.expander("Judge agreement: how two more AI judges graded the same replies"):
         st.markdown(agreement_report)

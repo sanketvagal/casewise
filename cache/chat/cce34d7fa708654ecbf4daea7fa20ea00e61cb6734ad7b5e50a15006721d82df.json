@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "claude-opus-5-6",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: Query external medication history and prescription monitoring\nClinicians can retrieve a patient's multi-pharmacy fill history and state prescription monitoring program (PMP) data directly from the clinical workspace. Users must have active prescribing credentials and completed identity proofing.\n\n1. Open the patient chart and navigate to **Clinical > Medications**.\n2. Click **Query External History** in the toolbar.\n3. Review the identity verification prompt and select **Authorize & Submit**.\n4. View the consolidated report detailing prior fills and controlled substance data.\n\n### Limits and Conditions\nQueries depend on state database availability and patient consent where required by local regulations. Historical data is restricted to the preceding twelve months.\n\n### Troubleshooting\nIf the query fails or returns an access error, verify that the clinician's National Provider Identifier (NPI) and Drug Enforcement Administration (DEA) numbers are correctly entered under **Settings > Provider Profile**. If the state PMP gateway is offline, a notification banner will appear; wait fifteen minutes before retrying.\n\nTicket:\nPrescription monitoring query access\n\nCan you check why our state prescription monitoring program queries are failing today?"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"draft\": \"Hi,\\n\\nThanks for reporting this. I'm sorry your state prescription monitoring program (PMP) queries are failing today. I understand that this affects your clinicians' access to controlled substance data. A member of our support team is handling your ticket.\\n\\nIn the meantime, here are some things you can check:\\n\\n1. **Gateway status:** If the state PMP gateway is offline, a notification banner will appear. If you see it, wait fifteen minutes before retrying.\\n2. **Provider details:** Under **Settings > Provider Profile**, verify that the clinician's National Provider Identifier (NPI) and Drug Enforcement Administration (DEA) numbers are entered correctly.\\n3. **Credentials:** Confirm that the clinician running the query has active prescribing credentials and has completed identity proofing.\\n\\nTo retry a query, open the patient chart, go to **Clinical > Medications**, click **Query External History**, then review the identity verification prompt and select **Authorize & Submit**.\\n\\nQueries also depend on state database availability and on patient consent where local regulations require it.\\n\\nIf the queries are still failing, please reply with:\\n\\n- The state PMP you are querying\\n- The exact error message or banner text, if any\\n- Roughly when the failures started\\n- Whether all clinicians are affected or only some\\n\\nPlease leave out any patient-identifying information, including in screenshots.\\n\\nKind regards,\\nSupport Team\"}",
+  "input_tokens": 716,
+  "output_tokens": 576,
+  "latency_ms": 4728.879
+ }
+}

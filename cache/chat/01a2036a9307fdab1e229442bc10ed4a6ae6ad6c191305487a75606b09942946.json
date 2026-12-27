@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "claude-opus-5-6",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: none\n\nTicket:\nUrgent Concern Regarding Lab Result Routing and Privacy\n\nDear Support Team, we are writing to report a serious workflow issue regarding how incoming diagnostic results are signed off and routed. Earlier today, abnormal lab findings for a patient were inadvertently routed to a covering physician's queue while also appearing on an incorrect viewable list accessible by administrative staff members who should not be seeing such clinical details. We are deeply concerned about this breach of information and need immediate clarification on how to properly isolate abnormal result notifications and restrict sign-off permissions exclusively to licensed medical providers. Please contact us urgently to review our routing configuration and ensure patient data privacy is maintained."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"draft\": \"Hello,\\n\\nThank you for reporting this. I understand that abnormal lab findings for a patient were routed to a covering physician's queue today and also appeared on a list that administrative staff could view, even though they should not have access to those clinical details. We recognize how serious this is, both for the patient's privacy and for your results workflow.\\n\\nA member of our support team is handling your case. We have noted your request for a review of your routing configuration, along with your questions about isolating abnormal result notifications and restricting sign-off permissions to licensed medical providers.\\n\\nTo help with the review, please reply with the following, if available:\\n\\n- The approximate time the result arrived and when you noticed it on the incorrect list\\n- The name of the list or queue where it appeared\\n- The staff roles that were able to view it\\n- Whether the result is still visible to those staff members\\n- Any recent changes to your routing, coverage, or permission settings\\n- The best contact name and phone number for your practice\\n\\nPlease do not include patient names, lab values, or screenshots showing patient information in your reply. If you have an internal reference that does not identify the patient, you can use that instead.\\n\\nIf you have not already done so, we also suggest informing your practice's privacy or compliance lead so they can assess the incident under your own policies.\\n\\nSincerely,\\nSupport Team\"}",
+  "input_tokens": 563,
+  "output_tokens": 440,
+  "latency_ms": 4051.3079999999995
+ }
+}

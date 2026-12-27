@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "gemini-3.5-flash-lite",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You grade a support auto-reply for a clinical practice-management product against the knowledge-base article that answers the ticket. Mark it correct only if all of these hold: it answers what the ticket actually asks; it agrees with the article; and it adds no steps, facts or promises that the article does not support. Otherwise mark it incorrect. Give the reason in one sentence.\n\nReply with only a JSON object and no other text.\nOutput: judge.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"The judge's grade for one auto-reply.\", \"properties\": {\"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"verdict\": {\"enum\": [\"correct\", \"incorrect\"], \"title\": \"Verdict\", \"type\": \"string\"}}, \"required\": [\"verdict\", \"reason\"], \"title\": \"judge\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: generate-and-submit-claims\nArticle: Generate, review, and submit insurance claims\nFollow these steps to process and submit electronic claims to your clearinghouse:\n\n1. Navigate to **Billing > Claim Center** and select the **Ready to Batch** tab.\n2. Filter by payer or date range, then click **Generate Claims** to compile all finalized encounters.\n3. Review the generated list on the **Validation Queue** tab. Claims with missing modifiers, invalid subscriber IDs, or unmapped diagnosis codes will display a red error icon.\n4. Click any flagged claim to open the editor, correct the highlighted errors, and click **Save & Re-validate**.\n5. Select the validated claims and click **Batch & Submit** to transmit them to the clearinghouse.\n\n### Limits and Conditions\n- Claims must be generated within 90 days of the service date.\n- Batch sizes cannot exceed 500 claims per transmission.\n\n### Troubleshooting\nIf a claim repeatedly fails validation despite correct data entry, go to **Billing > Payer Rules** to verify that the specific payer's current electronic format requirements are up to date. If transmission errors persist after a successful batch, check the **Clearinghouse Log** under **Reports** for specific rejection codes.\n\nTicket:\nConfused about batch claim validation errors\n\nHello, I am trying to push out the weekly insurance claims for our providers, but the system keeps flagging a bunch of them with error code V-402 right before batch submission. I am not really sure what this error means or how I am supposed to fix the validation issues on these specific forms. Could someone please walk me through how to correct them so we can get our claims sent off to the clearinghouse? Thank you.\n\nAuto-reply:\nHello,\n\nOur article doesn't list code V-402 specifically, so I can't confirm its exact meaning. However, claims are flagged with a red error icon during validation when they have missing modifiers, invalid subscriber IDs, or unmapped diagnosis codes.\n\nTo correct and submit them:\n\n1. Go to **Billing > Claim Center** and open the **Validation Queue** tab.\n2. Click a flagged claim to open the editor.\n3. Correct the highlighted errors, then click **Save & Re-validate**.\n4. Repeat for each flagged claim.\n5. Select the validated claims and click **Batch & Submit** to send them to the clearinghouse (maximum 500 claims per batch).\n\nIf a claim keeps failing even though the data is correct, go to **Billing > Payer Rules** and verify that the payer's electronic format requirements are up to date.\n\nIf claims still won't validate after that, please reply with the fields highlighted in the editor and the payer involved.\n\nSource: Generate, review, and submit insurance claims (generate-and-submit-claims)"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"verdict\": \"incorrect\", \"reason\": \"The auto-reply asks the user to reply with specific details, which is not supported by the knowledge-base article.\"}",
+  "input_tokens": 804,
+  "output_tokens": 36,
+  "latency_ms": 1484.840749995783
+ }
+}

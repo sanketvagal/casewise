@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "claude-opus-5-6",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: none\n\nTicket:\nWrong medication sent on prescription\n\nHi, I am not sure what happened here, but a prescription was sent out with the wrong medication or amount, and now we need help fixing it. Can you advise?"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"draft\": \"Hi,\\n\\nThank you for letting us know. I understand that a prescription went out with the wrong medication or amount, and that you need help fixing it. A member of our support team is handling your ticket.\\n\\nIf you haven't already done so, please have the prescriber or another appropriate clinician at your practice contact the pharmacy directly by phone to tell them about the error, and contact the patient in case the medication has already been picked up or taken. Please don't wait for our reply before doing this.\\n\\nTo help us look into what happened, please reply with whatever you can of the following:\\n\\n- The prescription's reference or ID number, if you have one\\n- The date and approximate time it was sent\\n- Whether the medication, the amount, or both were wrong\\n- What was entered in the system compared with what the pharmacy received, if you know\\n- Whether the pharmacy has been contacted, and whether the prescription has been filled\\n- Any error messages or anything unusual you noticed when it was sent\\n\\nPlease leave out the patient's name and other identifying details from your reply.\\n\\nKind regards,\\nSupport Team\"}",
+  "input_tokens": 393,
+  "output_tokens": 469,
+  "latency_ms": 4263.508
+ }
+}

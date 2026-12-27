@@ -6,7 +6,13 @@ import json
 import pytest
 
 from casewise import ScriptedGateway, Settings, Ticket
-from casewise.agreement import agreement_markdown, cohens_kappa, judge_agreement, load_run
+from casewise.agreement import (
+    add_third_judge,
+    agreement_markdown,
+    cohens_kappa,
+    judge_agreement,
+    load_run,
+)
 from casewise.cli import main
 from casewise.evaluate import EvalResults, LabeledTicket, TicketOutcome, score
 from paths import FIXTURE_KB
@@ -194,11 +200,10 @@ def test_the_agreement_command_reads_saved_runs_and_writes_its_report(
 
     cache = tmp_path / "cache"
     provider = ScriptedGateway(chat_replies={"judge": verdict("correct")})
-    judge_agreement(
-        {"r": load_run(results)},
-        gateway=CachedGateway(cache, provider=provider),
-        settings=Settings(kb_dir=FIXTURE_KB),
-    )
+    runs = {"r": load_run(results)}
+    recording = CachedGateway(cache, provider=provider)
+    recorded = judge_agreement(runs, gateway=recording, settings=Settings(kb_dir=FIXTURE_KB))
+    add_third_judge(recorded, runs, gateway=recording, settings=Settings(kb_dir=FIXTURE_KB))
     monkeypatch.setenv("CASEWISE_GATEWAY_MODE", "replay")
     monkeypatch.setenv("CASEWISE_CACHE_DIR", str(cache))
     monkeypatch.setenv("CASEWISE_KB_DIR", str(FIXTURE_KB))
@@ -212,3 +217,37 @@ def test_the_agreement_command_reads_saved_runs_and_writes_its_report(
     report = (out / "latest.md").read_text()
     assert "kappa" in report.lower() and "`b`" in report
     assert report.strip() in capsys.readouterr().out
+
+
+def test_a_third_judge_is_compared_with_each_of_the_other_two(settings):
+    runs = {
+        "one": run(judged("a", "correct"), judged("b", "incorrect")),
+        "two": run(judged("c", "correct"), judged("d", "correct")),
+    }
+    second = ScriptedGateway(
+        chat_replies={"judge": [verdict(v) for v in ("correct", "correct", "correct", "nope")]
+                      + [verdict("nope")] * settings.structured_output_retries}
+    )  # fmt: skip
+    result = judge_agreement(runs, gateway=second, settings=settings)
+    assert result.second_unjudged == ["d"]
+
+    # d has no second verdict, so the third judge is asked about a, b and c only.
+    third = Recording(
+        ScriptedGateway(
+            chat_replies={
+                "judge": [verdict("correct"), verdict("incorrect"), verdict("incorrect", "Adds.")]
+            }
+        )
+    )
+    result = add_third_judge(result, runs, gateway=third, settings=settings, model="third-model")
+
+    assert [model for model, _ in third.calls] == ["third-model"] * 3
+    assert result.third.with_primary.judge_model == settings.judge_model
+    assert result.third.with_primary.sample_size == 3
+    assert result.third.with_primary.agreement == pytest.approx(2 / 3)
+    assert result.third.with_second.agreement == pytest.approx(1 / 3)
+    assert result.third.with_primary.table["correct"] == {"correct": 1, "incorrect": 1}
+    report = agreement_markdown(result)
+    assert "Marked incorrect: 1 by `gemini-3.5-flash-lite`, 0 by `second-model`, 2 by" in report
+    assert "sides with `gemini-3.5-flash-lite` on 1 and with `second-model` on 0" in report
+    assert "- `c` (two): both others **correct**. Third **incorrect**: Adds." in report

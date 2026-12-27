@@ -41,6 +41,7 @@ class Contender:
 CONTENDERS = (
     Contender("groq", "openai/gpt-oss-120b"),
     Contender("gemini", "gemini-3.5-flash-lite"),
+    Contender("anthropic", "claude-opus-5-6"),
 )
 
 
@@ -49,18 +50,24 @@ class Price:
     input_per_million: float
     output_per_million: float
     source: str
+    checked: str
+    """The date the price was read from ``source``."""
 
 
-PRICES_CHECKED = "2026-11-30"
 PRICES: dict[str, Price] = {
     "openai/gpt-oss-120b": Price(
-        0.15, 0.60, "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        0.15, 0.60, "https://console.groq.com/docs/model/openai/gpt-oss-120b", "2026-11-30"
     ),
-    "gemini-3.5-flash-lite": Price(0.30, 2.50, "https://aistudio.google.com/docs/pricing"),
+    "gemini-3.5-flash-lite": Price(
+        0.30, 2.50, "https://aistudio.google.com/docs/pricing", "2026-11-30"
+    ),
+    "claude-opus-5-6": Price(
+        4.00, 20.00, "https://platform.claude.com/docs/en/about-claude/pricing", "2026-12-27"
+    ),
 }
-"""Standard paid-tier list prices in USD per million tokens, read on
-:data:`PRICES_CHECKED`. The recorded runs used free tiers, so these price what the
-calls would cost on a paid plan, not what was paid."""
+"""Standard paid-tier list prices in USD per million tokens. The gpt-oss and Gemini runs
+used free tiers, so theirs price what the calls would cost on a paid plan. Claude has no
+free tier: its run was paid for at this price."""
 
 
 class Latency(BaseModel):
@@ -93,7 +100,6 @@ class ComparisonResult(BaseModel):
     tickets: str
     judge_model: str
     distance_threshold: float
-    prices_checked: str
     rows: list[ComparisonRow]
 
 
@@ -134,7 +140,6 @@ def run_comparison(
         tickets=str(tickets),
         judge_model=settings.judge_model,
         distance_threshold=settings.distance_threshold,
-        prices_checked=PRICES_CHECKED,
         rows=rows,
     )
     return result, runs
@@ -251,11 +256,18 @@ def comparison_markdown(result: ComparisonResult) -> str:
         for row in result.rows
         if row.second_judge_accuracy is not None
     ]
+    notes += [
+        f"`{row.chat_model}` ran once, with thinking on at medium effort. It doesn't accept "
+        "a temperature, while the other models ran at temperature 0, so a repeat of its run "
+        "could differ slightly. Nothing in the prompts, rules or threshold was tuned for it."
+        for row in result.rows
+        if row.provider == "anthropic"
+    ]
     lines += [
         "",
         "| Triage model | Input tokens per ticket | Output tokens per ticket | Price per M "
-        "tokens (in / out) |",
-        "| --- | ---: | ---: | --- |",
+        "tokens (in / out) | Price checked |",
+        "| --- | ---: | ---: | --- | --- |",
     ]
     for row in result.rows:
         price = PRICES.get(row.chat_model)
@@ -265,17 +277,18 @@ def comparison_markdown(result: ComparisonResult) -> str:
         )  # fmt: skip
         lines.append(
             f"| `{row.chat_model}` | {row.input_tokens_per_ticket:,.0f} "
-            f"| {row.output_tokens_per_ticket:,.0f} | {price_text} |"
+            f"| {row.output_tokens_per_ticket:,.0f} | {price_text} "
+            f"| {price.checked if price else 'n/a'} |"
         )
     lines += [
         "",
-        f"Cost is standard paid-tier list price (checked {result.prices_checked}) times the "
-        "recorded token counts of the triage calls only, not the judge's. The runs used free "
-        "tiers, so nothing was paid. Latency is the summed provider time of a ticket's triage "
-        "calls, recorded when each call was made live: each request's final attempt only, "
-        "without retries or rate-limit backoff, measured from one machine on free tiers.",
+        "Cost is standard paid-tier list price times the recorded token counts of the triage "
+        "calls only, not the judge's. The gpt-oss and Gemini runs used free tiers, so nothing "
+        "was paid for them. Latency is the summed provider time of a ticket's triage calls, "
+        "recorded when each call was made live: each request's final attempt only, without "
+        "retries or rate-limit backoff, measured from one machine.",
         "",
-        *notes,
+        "\n\n".join(notes),
         "",
     ]
     return "\n".join(lines)

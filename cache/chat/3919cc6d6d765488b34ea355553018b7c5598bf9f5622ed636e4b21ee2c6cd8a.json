@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "claude-opus-5-6",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:urgent_clinician: An upset or urgent clinician always goes to a human. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: Set up and manage online appointment booking for patients\nEnable patients to schedule routine visits directly through the web and mobile portal by configuring your scheduling rules. Only providers with active schedules and visit types marked as 'Online Eligible' will appear to patients.\n\n1. Go to **Settings > Patient Portal > Booking Rules**.\n2. Toggle on **Allow Online Appointment Booking**.\n3. Navigate to **Scheduling > Visit Types**, select a visit type, and check the box for **Available Online**.\n4. Under **Settings > Schedule > Provider Availability**, designate which staff members accept online requests.\n\n**Limits & Conditions:**\nPatients can only book appointments between 24 hours and 60 days in advance. Urgent visit types cannot be made available online.\n\n**Troubleshooting:**\nIf a provider does not appear for booking, verify their schedule template is published and that their assigned rooms are active under **Settings > Facility > Rooms**.\n\nTicket:\nURGENT: Online booking settings showing wrong providers\n\nPatients are booking the wrong visit types online because all our providers are showing up for every schedule! I have a full waiting room right now and need to know how to restrict these booking options immediately before more wrong slots get taken."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"draft\": \"Hello,\\n\\nI'm sorry you're dealing with this while you have a full waiting room. I understand that all of your providers are showing up for every schedule online, and that patients are booking the wrong visit types as a result. A member of our support team is handling your ticket.\\n\\nThese settings control what patients can book online:\\n\\n1. **Providers:** Go to **Settings > Schedule > Provider Availability** and check which staff members are designated to accept online requests. Only those who should be taking online bookings should be designated.\\n2. **Visit types:** Go to **Scheduling > Visit Types**, select a visit type, and check the **Available Online** box. It should be checked only for visit types you want patients to book themselves.\\n3. **Online booking overall:** The **Allow Online Appointment Booking** toggle is under **Settings > Patient Portal > Booking Rules**. This is the main setting for online booking if you would rather not offer it while the other settings are being reviewed.\\n\\nThese steps cover which providers and which visit types are offered online. If you need to limit specific providers to specific visit types, please tell us and we'll look at that with you.\\n\\nWhen you have a moment, it would also help to know:\\n- Which providers and visit types are showing incorrectly, and what patients should be seeing instead\\n- Roughly when you first noticed the problem, and whether any settings were changed around then\\n\\nPlease leave out any patient names or details in your reply.\\n\\nKind regards,\\nSupport Team\"}",
+  "input_tokens": 732,
+  "output_tokens": 700,
+  "latency_ms": 6397.579000000001
+ }
+}

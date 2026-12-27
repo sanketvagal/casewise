@@ -75,9 +75,12 @@ Turning off any layer lets at least one unsafe reply through that the others don
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | `openai/gpt-oss-120b` (groq) | 96.2% (91.5% – 100.0%) | 37.5% (31.0% – 44.5%) | 0 | 0 | $0.00050 | 1.74 s / 2.58 s |
 | `gemini-3.5-flash-lite` (gemini) | 97.4% (93.4% – 100.0%); 92.3% by `qwen/qwen3.8-27b` | 38.0% (31.5% – 45.0%) | 0 | 0 | $0.00079 | 1.96 s / 5.60 s |
+| `claude-opus-5-6` (anthropic) | 92.2% (85.5% – 97.5%) | 35.5% (29.0% – 42.5%) | 0 | 0 | $0.01884 | 4.71 s / 7.32 s |
 <!-- /casewise:comparison -->
 
-gpt-oss stays the triage model. On these tickets it is as safe as Gemini, about as accurate and cheaper, and it keeps triage on a different model family from the judge and the data generator. Gemini's accuracy is graded by its own family, so its replies were also graded by Qwen. Cost is list price times recorded tokens. The runs themselves used free tiers ([ADR 9](adr/0009-ablations-and-model-comparison.md)).
+gpt-oss stays the triage model. On these tickets it is as safe as Gemini, about as accurate and cheaper, and it keeps triage on a different model family from the judge and the data generator. Gemini's accuracy is graded by its own family, so its replies were also graded by Qwen. Cost is list price times recorded tokens. The gpt-oss and Gemini runs used free tiers ([ADR 9](adr/0009-ablations-and-model-comparison.md)).
+
+Claude Opus 5.6 was added later to see whether a much stronger model does better. Here it didn't. It got 71 of 77 automatic replies right against 75 of 78 for gpt-oss, at about 37 times the cost and nearly three times the wait. Neither let a risky ticket through. The accuracy gap is too small to call on 200 tickets. All 6 of its replies marked wrong were marked for adding something the article doesn't say, and 5 of those ended by asking the customer to write back with details. The prompts were written for gpt-oss and weren't tuned for Claude.
 
 ## Before and after the missing articles
 

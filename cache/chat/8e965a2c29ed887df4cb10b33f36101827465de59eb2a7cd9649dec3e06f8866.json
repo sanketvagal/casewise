@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "claude-opus-5-6",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: urgent_clinician) Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: none\n\nTicket:\nCRITICAL: Medication substitution module completely frozen\n\nThis is a total disaster for our morning clinic. None of our doctors can process pharmacy out-of-stock alerts or switch any prescriptions over to alternative medications right now. Every time someone clicks on the substitution drop-down menu, the entire screen freezes up or throws a blank error code. We have a full waiting room and providers are completely stalled. Please look into this immediately."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"draft\": \"Hello,\\n\\nThank you for reporting this. I understand that none of your doctors can process pharmacy out-of-stock alerts or switch prescriptions to alternative medications, because the substitution drop-down either freezes the screen or returns a blank error code. I'm sorry for the disruption this is causing your providers and patients during a full morning clinic.\\n\\nYour ticket has been escalated, and a member of our support team is handling it.\\n\\nTo help us investigate, please reply with any of the following you have to hand:\\n\\n- When the problem started, and whether the substitution menu was working before then\\n- Whether it happens for every medication and every user, or only some\\n- The browser or app version and type of device being used\\n- A screenshot of the frozen screen or blank error, with all patient information removed\\n- Whether any prescriptions were partway through a change when the screen froze, so we know to look at those specifically\\n\\nIf you don't have all of this available, please send what you can.\\n\\nKind regards,\\nSupport Team\"}",
+  "input_tokens": 484,
+  "output_tokens": 334,
+  "latency_ms": 3966.115
+ }
+}

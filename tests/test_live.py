@@ -159,3 +159,75 @@ def test_the_live_gateway_can_fail_fast(monkeypatch):
         gateway.chat("m", [{"role": "user", "content": "hi"}])
 
     assert made == {"max_retries": 1, "timeout": 30}
+
+
+class FakeAnthropic:
+    """Records what the client is built with and sent, and answers with ``content``."""
+
+    made: dict
+    sent: list
+    content: list
+
+    def __init__(self, **kwargs):
+        type(self).made = kwargs
+        self.messages = pytypes.SimpleNamespace(
+            with_raw_response=pytypes.SimpleNamespace(create=self._create)
+        )
+
+    def _create(self, **kwargs):
+        type(self).sent.append(kwargs)
+        usage = pytypes.SimpleNamespace(input_tokens=12, output_tokens=34)
+        parsed = pytypes.SimpleNamespace(content=self.content, usage=usage)
+        return pytypes.SimpleNamespace(
+            parse=lambda: parsed, elapsed=datetime.timedelta(milliseconds=250)
+        )
+
+
+@pytest.fixture
+def claude(monkeypatch):
+    anthropic = pytest.importorskip("anthropic")
+    FakeAnthropic.sent = []
+    FakeAnthropic.content = [
+        pytypes.SimpleNamespace(type="thinking", thinking=""),
+        pytypes.SimpleNamespace(type="text", text='{"ok": true}'),
+    ]
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+    monkeypatch.setattr(anthropic, "Anthropic", FakeAnthropic)
+    return FakeAnthropic
+
+
+def test_claude_gets_system_text_apart_at_the_pinned_effort_and_no_temperature(claude):
+    messages = [{"role": "system", "content": "Be brief."}, {"role": "user", "content": "hi"}]
+
+    result = live._anthropic_chat()("claude-opus-5-6", messages)
+
+    [request] = claude.sent
+    assert request["system"] == "Be brief."
+    assert request["messages"] == [{"role": "user", "content": "hi"}]
+    assert request["output_config"] == {"effort": live.ANTHROPIC_EFFORT}
+    assert "temperature" not in request  # Opus 5.6 rejects it
+    assert claude.made["timeout"] == live.ANTHROPIC_TIMEOUT_S
+    # The thinking block is left out of the text, and its tokens are in the output count.
+    assert result.text == '{"ok": true}'
+    assert (result.input_tokens, result.output_tokens) == (12, 34)
+    assert result.latency_ms == pytest.approx(250)
+
+
+def test_a_claude_reply_with_no_text_can_still_be_re_asked(claude):
+    claude.content = []  # a refusal before any output
+    chat = live._anthropic_chat()
+
+    assert chat("m", [{"role": "user", "content": "hi"}]).text == ""
+
+    # structured.ask sends the rejected reply back, and the API refuses an empty message.
+    chat("m", [{"role": "user", "content": "hi"}, {"role": "assistant", "content": ""},
+               {"role": "user", "content": "again"}])  # fmt: skip
+    assert claude.sent[1]["messages"][1] == {"role": "assistant", "content": live.EMPTY_REPLY}
+
+
+def test_claude_without_a_key_is_unavailable(monkeypatch):
+    pytest.importorskip("anthropic")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
+
+    with pytest.raises(live.LiveUnavailable, match="ANTHROPIC_API_KEY"):
+        live._anthropic_chat()

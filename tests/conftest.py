@@ -14,6 +14,7 @@ def isolated_environment():
     saved = dict(os.environ)
     os.environ["GROQ_API_KEY"] = ""
     os.environ["GEMINI_API_KEY"] = ""
+    os.environ["ANTHROPIC_API_KEY"] = ""
     yield
     os.environ.clear()
     os.environ.update(saved)

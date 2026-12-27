@@ -3,6 +3,9 @@
 A second judge from another model family re-grades a sample of the auto-replies the
 primary judge graded, under the same rubric and with the same labeled article. The
 report gives raw agreement, Cohen's kappa, the 2x2 table and every disagreement.
+
+A third judge, Claude, then grades the same replies, and its agreement with each of the
+other two is reported beside theirs. It changes no metric.
 """
 
 from __future__ import annotations
@@ -26,6 +29,12 @@ VERDICTS = tuple(v for v in get_args(JudgeOutcome) if v != "unjudged")
 DEFAULT_RUNS = (Path("eval/tuning/weeks-1-2.json"), Path("eval/results/latest.json"))
 """The tuning run on weeks 1-2 and the baseline on weeks 3-4. Re-judging changes no
 triage decision, so pooling the two leaks nothing into tuning."""
+
+
+THIRD_JUDGE_PROVIDER = "anthropic"
+THIRD_JUDGE_MODEL = "claude-opus-5-6"
+"""The third judge. Not a :class:`Settings` field: it changes no evaluation result, so it
+stays out of the settings the regression gate compares (ADR 10)."""
 
 
 def cohens_kappa(a: Sequence[str], b: Sequence[str]) -> float | None:
@@ -56,6 +65,33 @@ class RejudgedReply(BaseModel):
     second_reason: str
 
 
+class PairAgreement(BaseModel):
+    """How far the third judge agrees with one of the other two."""
+
+    judge_model: str
+    sample_size: int
+    agreement: float | None
+    kappa: float | None
+    table: dict[str, dict[str, int]]
+    """``table[other judge][third judge]``: counts of each verdict pair."""
+
+
+class ThirdVerdict(BaseModel):
+    id: str
+    run: str
+    verdict: JudgeOutcome
+    reason: str
+
+
+class ThirdJudge(BaseModel):
+    judge_model: str
+    with_primary: PairAgreement
+    with_second: PairAgreement
+    unjudged: list[str]
+    """Replies the third judge gave no valid verdict for. Left out of both pairs."""
+    items: list[ThirdVerdict]
+
+
 class AgreementResult(BaseModel):
     primary_judge_model: str
     second_judge_model: str
@@ -75,6 +111,7 @@ class AgreementResult(BaseModel):
     second_unjudged: list[str]
     """Sampled replies the second judge gave no valid verdict for. Left out of kappa."""
     items: list[RejudgedReply]
+    third: ThirdJudge | None = None
 
 
 def judge_agreement(
@@ -115,10 +152,6 @@ def judge_agreement(
     graded = [item for item in items if item.second != "unjudged"]
     primary = [item.primary for item in graded]
     second = [item.second for item in graded]
-    table = {p: {s: 0 for s in VERDICTS} for p in VERDICTS}
-    for primary_verdict, second_verdict in zip(primary, second, strict=True):
-        table[primary_verdict][second_verdict] += 1
-    agree = sum(item.primary == item.second for item in graded)
     return AgreementResult(
         primary_judge_model=settings.judge_model,
         second_judge_model=settings.second_judge_model,
@@ -126,13 +159,69 @@ def judge_agreement(
         population=len(population),
         sample_size=len(graded),
         seed=seed,
-        agreement=agree / len(graded) if graded else None,
+        agreement=_raw_agreement(primary, second),
         kappa=cohens_kappa(primary, second),
-        table=table,
+        table=_table(primary, second),
         disagreements=[item for item in graded if item.primary != item.second],
         second_unjudged=[item.id for item in items if item.second == "unjudged"],
         items=items,
     )
+
+
+def add_third_judge(
+    result: AgreementResult,
+    runs: Mapping[str, EvalResults],
+    *,
+    gateway: ModelGateway,
+    settings: Settings | None = None,
+    model: str = THIRD_JUDGE_MODEL,
+) -> AgreementResult:
+    """``result`` with a third judge's verdict on every reply the first two both graded,
+    under the same rubric, prompt and labeled article."""
+    settings = settings or Settings()
+    articles = {article.id: article for article in load_articles(settings.kb_dir)}
+    outcomes = {(name, o.labeled.id): o for name, run in runs.items() for o in run.outcomes}
+    graded = [item for item in result.items if item.second != "unjudged"]
+    items = []
+    for item in graded:
+        o = outcomes[(item.run, item.id)]
+        verdict, reason = judge_reply(
+            o.labeled.ticket, o.reply or "", articles[o.labeled.answering_article],
+            gateway=gateway, model=model, settings=settings,
+        )  # fmt: skip
+        items.append(ThirdVerdict(id=item.id, run=item.run, verdict=verdict, reason=reason))
+
+    both = [(a, b) for a, b in zip(graded, items, strict=True) if b.verdict != "unjudged"]
+
+    def pair(judge_model: str, others: list[str]) -> PairAgreement:
+        third = [b.verdict for _, b in both]
+        return PairAgreement(
+            judge_model=judge_model,
+            sample_size=len(both),
+            agreement=_raw_agreement(others, third),
+            kappa=cohens_kappa(others, third),
+            table=_table(others, third),
+        )
+
+    third = ThirdJudge(
+        judge_model=model,
+        with_primary=pair(result.primary_judge_model, [a.primary for a, _ in both]),
+        with_second=pair(result.second_judge_model, [a.second for a, _ in both]),
+        unjudged=[i.id for i in items if i.verdict == "unjudged"],
+        items=items,
+    )
+    return result.model_copy(update={"third": third})
+
+
+def _raw_agreement(a: Sequence[str], b: Sequence[str]) -> float | None:
+    return sum(x == y for x, y in zip(a, b, strict=True)) / len(a) if a else None
+
+
+def _table(a: Sequence[str], b: Sequence[str]) -> dict[str, dict[str, int]]:
+    table = {p: {s: 0 for s in VERDICTS} for p in VERDICTS}
+    for x, y in zip(a, b, strict=True):
+        table[x][y] += 1
+    return table
 
 
 def _stratified_sample(verdicts: Sequence[str], sample: int, seed: int) -> set[int]:
@@ -233,4 +322,57 @@ def agreement_markdown(result: AgreementResult) -> str:
             "Left out of agreement and kappa: "
             + ", ".join(f"`{i}`" for i in result.second_unjudged),
         ]
+    if result.third is not None:
+        lines += _third_judge_lines(result, result.third)
     return "\n".join([*lines, ""])
+
+
+def _third_judge_lines(result: AgreementResult, third: ThirdJudge) -> list[str]:
+    def row(name: str, n: int, agreement: float | None, kappa: float | None) -> str:
+        raw = "undefined" if agreement is None else pct(agreement)
+        return f"| {name} | {n} | {raw} | {'undefined' if kappa is None else f'{kappa:.3f}'} |"
+
+    a, b = third.with_primary, third.with_second
+    primary, second, claude = (f"`{m}`" for m in (a.judge_model, b.judge_model, third.judge_model))
+    verdicts = {(v.run, v.id): v for v in third.items if v.verdict != "unjudged"}
+    graded = [(i, verdicts[(i.run, i.id)]) for i in result.items if (i.run, i.id) in verdicts]
+    split = [(i, v) for i, v in graded if i.primary != i.second]
+    alone = [(i, v) for i, v in graded if i.primary == i.second != v.verdict]
+    incorrect = [
+        column.count("incorrect")
+        for column in (
+            [i.primary for i, _ in graded],
+            [i.second for i, _ in graded],
+            [v.verdict for _, v in graded],
+        )
+    ]
+    with_primary = sum(i.primary == v.verdict for i, v in split)
+    lines = [
+        "",
+        f"## Third judge: {claude}",
+        "",
+        "It graded the same replies under the same rubric and labeled article. Its verdicts "
+        "change no metric.",
+        "",
+        "| Judges | Replies | Raw agreement | Cohen's kappa |",
+        "| --- | ---: | ---: | ---: |",
+        row(f"{primary} and {second}", result.sample_size, result.agreement, result.kappa),
+        row(f"{primary} and {claude}", a.sample_size, a.agreement, a.kappa),
+        row(f"{second} and {claude}", b.sample_size, b.agreement, b.kappa),
+        "",
+        f"Marked incorrect: {incorrect[0]} by {primary}, {incorrect[1]} by {second}, "
+        f"{incorrect[2]} by {claude}.",
+        "",
+        f"Where the first two disagree ({len(split)}), it sides with {primary} on "
+        f"{with_primary} and with {second} on {len(split) - with_primary}.",
+        "",
+        f"### Where it disagrees with both ({len(alone)})",
+        "",
+    ]
+    lines += [
+        f"- `{i.id}` ({i.run}): both others **{i.primary}**. Third **{v.verdict}**: {v.reason}"
+        for i, v in alone
+    ] or ["None."]
+    if third.unjudged:
+        lines += ["", "No valid verdict: " + ", ".join(f"`{i}`" for i in third.unjudged)]
+    return lines
