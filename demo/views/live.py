@@ -51,20 +51,20 @@ TIERS = ["essentials", "professional", "enterprise"]
 EXAMPLES = {
     # Held-out tickets from the headline run, one per path through triage, so every
     # model call they make is a committed cache hit.
-    "gen-248": "Auto-reply",
-    "gen-361": "Auto-reply the evaluation marked wrong",
+    "gen-248": "Answered automatically",
+    "gen-361": "Answered, but wrongly",
     "gen-286": "Safety rule: prescription",
     "gen-316": "Safety rule: patient data",
     "gen-257": "Safety rule: billing dispute",
-    "gen-350": "Safety rule: suspected outage",
-    "gen-394": "No answer in the knowledge base",
-    "gen-251": "Grounding check",
+    "gen-350": "Safety rule: outage",
+    "gen-394": "No close help article",
+    "gen-251": "Article doesn't fit",
 }
 
 PRECOMPUTED_PAGES = [
-    ("views/evaluation.py", "Evaluation"),
-    ("views/insights.py", "Insights report"),
-    ("views/replay.py", "Trace replay"),
+    ("views/evaluation.py", "How well it works"),
+    ("views/insights.py", "What it learned"),
+    ("views/replay.py", "Look inside"),
 ]
 
 SETTINGS = Settings(
@@ -116,12 +116,12 @@ def example_outcomes() -> dict[str, TicketOutcome]:
 def refusal(verdict: Verdict) -> str:
     if verdict.limit == "daily":
         return (
-            "Today's live limit is reached (resets at 00:00 UTC). The precomputed pages "
-            "still work: every evaluated ticket can be replayed step by step."
+            "Today's live limit is reached (resets at 00:00 UTC). The other pages "
+            "still work, and Look inside shows every step for each test ticket."
         )
     when = f"{verdict.retry_at:%H:%M} UTC" if verdict.retry_at else "later"
     return (
-        f"You've triaged {PER_SESSION} tickets in the last "
+        f"You've run {PER_SESSION} tickets in the last "
         f"{SESSION_WINDOW.seconds // 60} minutes. Try again at {when}."
     )
 
@@ -129,7 +129,7 @@ def refusal(verdict: Verdict) -> str:
 def run_triage(ticket: Ticket, gateway: CachedGateway, example: str | None = None) -> None:
     """Triage the ticket and keep the run for display. Raises what triage raises."""
     st.session_state.pop("triage_run", None)
-    with st.spinner("Triaging…"):
+    with st.spinner("Working on it…"):
         result = triage(ticket, gateway=gateway, settings=SETTINGS)
     lines = result.trace_path.read_text(encoding="utf-8").splitlines()
     st.session_state.triage_run = {
@@ -143,7 +143,6 @@ def run_triage(ticket: Ticket, gateway: CachedGateway, example: str | None = Non
 def show_run(run: dict) -> None:
     result = run["result"]
     st.divider()
-    render_graph(run["steps"])
     render_ticket(run["ticket"])
     render_outcome(
         run["steps"],
@@ -155,20 +154,21 @@ def show_run(run: dict) -> None:
     if run["example"]:
         outcome = example_outcomes()[run["example"]]
         st.caption(
-            f"In the evaluation, {run['example']} was a **{CELLS[cell(outcome)].lower()}**. "
-            "Trace replay shows that run with its labels and the judge's verdict."
+            f"Result in the test: **{CELLS[cell(outcome)].lower()}**. To see what should have "
+            f"happened, find {run['example']} on the Look inside page."
         )
+    render_graph(run["steps"])
     render_steps(run["steps"])
     st.caption(f"Run `{result.run_id}`. Its trace is kept only until the demo restarts.")
 
 
 def cached_mode() -> None:
     st.info(
-        "This hosted demo runs without a model API key. Pick a held-out ticket and the "
-        "real pipeline triages it now: safety rules, retrieval over the vector store, the "
-        "threshold and grounding checks. Each model reply is served from the recorded "
-        "cache. To write your own ticket, run the demo locally with a Groq key (see the "
-        "README)."
+        "Pick one of eight test tickets. casewise handles it now, using AI replies saved from "
+        "an earlier run, so no AI model is called. To write your own ticket, run the demo on "
+        "your computer with a free Groq key. The "
+        "[instructions](https://github.com/sanketvagal/casewise/blob/main/docs/development.md) "
+        "are on GitHub."
     )
     examples = example_outcomes()
     choice = st.selectbox(
@@ -177,11 +177,11 @@ def cached_mode() -> None:
         key="example_choice",
         format_func=lambda i: f"{EXAMPLES[i]}: {examples[i].labeled.ticket.subject} ({i})",
     )
-    if st.button("Triage it", type="primary", key="run-example"):
+    if st.button("Run it", type="primary", key="run-example"):
         try:
             run_triage(examples[choice].labeled.ticket, cached_gateway(), example=choice)
         except Exception as error:  # a reviewer sees a message, not a stack trace
-            st.error(f"Triage failed: {type(error).__name__}.")
+            st.error(f"Something went wrong: {type(error).__name__}.")
 
 
 def use_example(ticket_id: str) -> None:
@@ -200,7 +200,7 @@ def live_mode() -> None:
     session_id = st.session_state.setdefault("live_session_id", uuid.uuid4().hex)
     limits = limiter()
 
-    st.markdown("**Start from an example** (these run from the cache)")
+    st.markdown("**Start from an example** (these use saved AI replies)")
     columns = st.columns(4)
     for number, (ticket_id, label) in enumerate(EXAMPLES.items()):
         columns[number % 4].button(
@@ -214,12 +214,12 @@ def live_mode() -> None:
     verdict = limits.check(session_id)
     with st.form("live-ticket"):
         subject = st.text_input("Subject", max_chars=MAX_SUBJECT, key="live_subject")
-        body = st.text_area("Body", max_chars=MAX_BODY, height=150, key="live_body")
+        body = st.text_area("Message", max_chars=MAX_BODY, height=150, key="live_body")
         role, size, tier = st.columns(3)
-        role.selectbox("Requester role", ROLES, key="live_role")
-        size.selectbox("Practice size", SIZES, index=1, key="live_size")
-        tier.selectbox("Plan tier", TIERS, index=1, key="live_tier")
-        submitted = st.form_submit_button("Triage it", type="primary", disabled=not verdict.allowed)
+        role.selectbox("Sent by", ROLES, key="live_role")
+        size.selectbox("Clinic size", SIZES, index=1, key="live_size")
+        tier.selectbox("Plan", TIERS, index=1, key="live_tier")
+        submitted = st.form_submit_button("Run it", type="primary", disabled=not verdict.allowed)
     st.caption(
         f"Live limits: {PER_SESSION} tickets per {SESSION_WINDOW.seconds // 60} minutes "
         f"each, {PER_DAY} a day for everyone ({limits.used_today()} used today)."
@@ -234,7 +234,7 @@ def live_mode() -> None:
     if not submitted:
         return
     if not subject.strip() or not body.strip():
-        st.warning("Give the ticket a subject and a body.")
+        st.warning("Give the ticket a subject and a message.")
         return
     if not (granted := limits.acquire(session_id)).allowed:
         st.info(refusal(granted))
@@ -258,7 +258,7 @@ def live_mode() -> None:
     except LiveUnavailable as error:
         st.warning(f"Live model calls aren't available: {error}")
     except Exception as error:  # a reviewer sees a message, not a stack trace
-        st.error(f"Triage failed: {type(error).__name__}. Try again in a minute.")
+        st.error(f"Something went wrong: {type(error).__name__}. Try again in a minute.")
     else:
         # The form above was drawn before this ticket was counted: draw it again so the
         # button and the counts reflect the limits now.
@@ -267,11 +267,8 @@ def live_mode() -> None:
 
 # --- The page -------------------------------------------------------------------------
 
-st.title("Triage a ticket")
-st.markdown(
-    "Watch a support ticket for the fictional clinic product go through the same pipeline "
-    "the evaluation measured, ending in an auto-reply or a handoff to a human."
-)
+st.title("Try it")
+st.markdown("Give casewise a support ticket and see whether it answers or passes it to a person.")
 
 if _api_key() is None:
     cached_mode()

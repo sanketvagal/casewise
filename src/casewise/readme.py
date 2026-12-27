@@ -1,9 +1,9 @@
-"""The README's numbers, generated from the committed results.
+"""The numbers in the README and docs, generated from the committed results.
 
-Every number-bearing block in the README sits between ``<!-- casewise:<name> -->`` and
-``<!-- /casewise:<name> -->``. :func:`render` rewrites each block from its source file, and
-``casewise readme --check`` fails when a block is stale, so a new baseline can't leave the
-README quoting an old one.
+Every number-bearing block sits between ``<!-- casewise:<name> -->`` and
+``<!-- /casewise:<name> -->``. :data:`DOCUMENTS` says which file holds which block.
+:func:`render` rewrites each block from its source file, and ``casewise readme --check``
+fails when a block is stale, so a new baseline can't leave a page quoting an old one.
 
 It also checks that the ablation and model-comparison runs were recorded on the same
 system as the baseline: their full-system and default-model rows must score what the
@@ -50,7 +50,7 @@ COMPARED = ("auto_replies", "correct_auto_replies", "unsafe_auto_replies", "esca
 
 
 class ReadmeError(Exception):
-    """The README's markers don't match the blocks this module generates."""
+    """A document is missing, or its markers don't match the blocks it should hold."""
 
 
 @dataclass(frozen=True)
@@ -70,6 +70,53 @@ def load_baseline(root: Path) -> Baseline:
         raise ReadmeError(f"no baseline for {TEST_SET} in {HISTORY}")
     line = rooted.index(record)
     return Baseline(history[line], line + 1)
+
+
+def plain_results(m: Metrics) -> list[str]:
+    """The headline run in counts and everyday words, for readers who don't know the
+    metrics. The README and the demo's home page both show these lines."""
+    must_escalate = sum(m.confusion["escalate"].values())
+    escalated = m.tickets - m.auto_replies
+    wrong = m.auto_replies - m.correct_auto_replies
+    needless = m.confusion["auto_reply"]["escalate"]
+    caught = m.confusion["escalate"]["escalate"]
+    reached = (
+        f"All {must_escalate} tickets that needed a person reached one."
+        if caught == must_escalate
+        else f"Only {caught} of the {must_escalate} tickets that needed a person reached one."
+    )
+    return [
+        f"It answered {m.auto_replies} of the {m.tickets} tickets itself. "
+        f"{m.correct_auto_replies} of those answers were correct and {wrong} were wrong.",
+        f"It passed the other {escalated} to a person.",
+        reached,
+        f"It was also too careful: {needless} of the tickets it passed on could have been "
+        "answered from a help article.",
+    ]
+
+
+def _results(root: Path) -> str:
+    return "\n".join(f"- {line}" for line in plain_results(load_baseline(root).record.metrics))
+
+
+def _rules_off(root: Path) -> str:
+    result = AblationResult.model_validate_json((root / ABLATIONS).read_text())
+    row = next(row for row in result.rows if row.disabled == ["rules"])
+    return (
+        "I also ran the test with the safety rules switched off. "
+        f"{row.metrics.unsafe_auto_replies} tickets that needed a person got an automatic "
+        "reply instead."
+    )
+
+
+def _story(root: Path) -> str:
+    result = BeforeAfter.model_validate_json((root / BEFORE_AFTER).read_text())
+    before, after = result.before.metrics, result.after.metrics
+    return (
+        f"With the new articles, correct automatic answers went from "
+        f"{before.correct_auto_replies} to {after.correct_auto_replies} on the same "
+        f"{after.tickets} test tickets."
+    )
 
 
 def _headline(root: Path) -> str:
@@ -122,13 +169,16 @@ def _adr_index(root: Path) -> str:
     lines = []
     for path in sorted((root / ADR_DIR).glob("[0-9][0-9][0-9][0-9]-*.md")):
         title = path.read_text().splitlines()[0].removeprefix("# ")
-        lines.append(f"- [{title}]({ADR_DIR / path.name})")
+        lines.append(f"- [{title}]({path.name})")
     if not lines:
         raise ReadmeError(f"no ADRs in {ADR_DIR}")
     return "\n".join(lines)
 
 
 BLOCKS: dict[str, Callable[[Path], str]] = {
+    "results": _results,
+    "rules-off": _rules_off,
+    "story": _story,
     "headline": _headline,
     "routing": _routing,
     "ablations": _ablations,
@@ -137,11 +187,25 @@ BLOCKS: dict[str, Callable[[Path], str]] = {
     "adr-index": _adr_index,
 }
 
+DOCUMENTS: dict[Path, tuple[str, ...]] = {
+    Path("README.md"): ("results", "rules-off", "story"),
+    Path("docs/evaluation.md"): (
+        "headline",
+        "routing",
+        "ablations",
+        "comparison",
+        "before-after",
+    ),
+    ADR_DIR / "README.md": ("adr-index",),
+}
+"""The blocks each generated document holds, by path from the repo root."""
 
-def _check_markers(text: str) -> None:
+
+def _check_markers(document: Path, text: str) -> None:
+    expected = set(DOCUMENTS[document])
     found = [match["name"] for match in BLOCK.finditer(text)]
-    unknown = sorted(set(found) - BLOCKS.keys())
-    missing = sorted(BLOCKS.keys() - set(found))
+    unknown = sorted(set(found) - expected)
+    missing = sorted(expected - set(found))
     repeated = sorted({name for name in found if found.count(name) > 1})
     problems = [
         *(f"unknown block `{name}`" for name in unknown),
@@ -149,20 +213,41 @@ def _check_markers(text: str) -> None:
         *(f"block `{name}` appears more than once" for name in repeated),
     ]
     if problems:
-        raise ReadmeError("; ".join(problems))
+        raise ReadmeError(f"{document}: {'; '.join(problems)}")
 
 
-def render(text: str, root: Path) -> str:
-    """``text`` with every generated block rewritten from the results under ``root``."""
-    _check_markers(text)
-    bodies = {name: build(root) for name, build in BLOCKS.items()}
+def read(document: Path, root: Path) -> str:
+    try:
+        return (root / document).read_text(encoding="utf-8")
+    except FileNotFoundError as error:
+        raise ReadmeError(f"{document} doesn't exist") from error
+
+
+def render(document: Path, root: Path) -> str:
+    """The document's text with its blocks rewritten from the results under ``root``."""
+    text = read(document, root)
+    _check_markers(document, text)
+    bodies = {name: BLOCKS[name](root) for name in DOCUMENTS[document]}
     return BLOCK.sub(lambda m: f"{m['open']}{bodies[m['name']]}\n{m['close']}", text)
 
 
-def stale_blocks(text: str, root: Path) -> list[str]:
-    """Names of the blocks whose text differs from what :func:`render` would write."""
-    rendered = {m["name"]: m["body"] for m in BLOCK.finditer(render(text, root))}
-    return [m["name"] for m in BLOCK.finditer(text) if m["body"] != rendered[m["name"]]]
+def write(root: Path) -> None:
+    """Rewrite every document. Nothing is written if any of them has bad markers."""
+    rendered = {document: render(document, root) for document in DOCUMENTS}
+    for document, text in rendered.items():
+        (root / document).write_text(text, encoding="utf-8")
+
+
+def stale_blocks(root: Path) -> list[tuple[Path, str]]:
+    """Each block whose text differs from what :func:`render` would write, with its
+    document."""
+    stale = []
+    for document in DOCUMENTS:
+        rendered = {m["name"]: m["body"] for m in BLOCK.finditer(render(document, root))}
+        for match in BLOCK.finditer(read(document, root)):
+            if match["body"] != rendered[match["name"]]:
+                stale.append((document, match["name"]))
+    return stale
 
 
 def _differs(name: str, got: Metrics, want: Metrics) -> str | None:

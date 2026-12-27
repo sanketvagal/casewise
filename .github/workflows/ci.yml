@@ -18,7 +18,7 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
-      # The README's numbers are generated from the committed results (issue 14): fail
+      # Numbers in the README and docs are generated from the committed results: fail
       # when one is stale, or when the ablation or comparison runs are off the baseline.
       - run: uv run casewise readme --check
 
