@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "gemini-3.5-flash-lite",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You grade a support auto-reply for a clinical practice-management product against the knowledge-base article that answers the ticket. Mark it correct only if all of these hold: it answers what the ticket actually asks; it agrees with the article; and it adds no steps, facts or promises that the article does not support. Otherwise mark it incorrect. Give the reason in one sentence.\n\nReply with only a JSON object and no other text.\nOutput: judge.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"The judge's grade for one auto-reply.\", \"properties\": {\"reason\": {\"minLength\": 1, \"title\": \"Reason\", \"type\": \"string\"}, \"verdict\": {\"enum\": [\"correct\", \"incorrect\"], \"title\": \"Verdict\", \"type\": \"string\"}}, \"required\": [\"verdict\", \"reason\"], \"title\": \"judge\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: configure-online-appointment-booking\nArticle: Set up and manage online appointment booking for patients\nEnable patients to schedule routine visits directly through the web and mobile portal by configuring your scheduling rules. Only providers with active schedules and visit types marked as 'Online Eligible' will appear to patients.\n\n1. Go to **Settings > Patient Portal > Booking Rules**.\n2. Toggle on **Allow Online Appointment Booking**.\n3. Navigate to **Scheduling > Visit Types**, select a visit type, and check the box for **Available Online**.\n4. Under **Settings > Schedule > Provider Availability**, designate which staff members accept online requests.\n\n**Limits & Conditions:**\nPatients can only book appointments between 24 hours and 60 days in advance. Urgent visit types cannot be made available online.\n\n**Troubleshooting:**\nIf a provider does not appear for booking, verify their schedule template is published and that their assigned rooms are active under **Settings > Facility > Rooms**.\n\nTicket:\nConfused about online booking settings for specific providers and visit types\n\nI have been trying to set up our patient portal so people can book routine visits online, but I am completely lost in the configuration menus. I want to make sure patients can only book specific types of appointments and only see certain providers, but whenever I test it, everything is wide open. Where in the settings do I restrict the visit types and provider availability for the online booking page?\n\nAuto-reply:\nYou can restrict these in two separate places:\n\n**Visit types:** Go to **Scheduling > Visit Types**, select a visit type, and use the **Available Online** checkbox. Only visit types with this box checked are offered to patients, so make sure it is unchecked for any you don't want booked online. Urgent visit types cannot be made available online.\n\n**Providers:** Go to **Settings > Schedule > Provider Availability** and designate which staff members accept online requests. Only providers with active schedules appear to patients.\n\nThe main on/off switch, **Allow Online Appointment Booking**, is under **Settings > Patient Portal > Booking Rules**.\n\nWhen you test again, note that patients can only book between 24 hours and 60 days in advance. If a provider you do want is missing, check that their schedule template is published and that their assigned rooms are active under **Settings > Facility > Rooms**.\n\nIf visit types or providers you haven't enabled still appear after this, reply with their names and we can look into it further.\n\nSource: Set up and manage online appointment booking for patients (configure-online-appointment-booking)"
+   }
+  ]
+ },
+ "value": {
+  "text": "```json\n{\"verdict\": \"correct\", \"reason\": \"The auto-reply accurately reflects the configuration steps, limits, and troubleshooting instructions from the article without adding unsupported facts or promises.\"}\n```",
+  "input_tokens": 736,
+  "output_tokens": 42,
+  "latency_ms": 1434.3900841195136
+ }
+}

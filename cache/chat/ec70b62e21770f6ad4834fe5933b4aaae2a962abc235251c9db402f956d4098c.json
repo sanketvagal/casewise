@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "claude-opus-5-6",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: urgent_clinician) Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: none\n\nTicket:\nPrescription sent to closed pharmacy because directory overrode my selection\n\nThis is extremely frustrating. Today I tried to send a refill for patient J.D., but your system pulled an old, closed pharmacy location from the directory instead of the updated one I selected. Now the prescription has gone to the wrong place and we have to cancel and rewrite the whole thing while the patient waits. Why is the directory overriding my selection? Please fix this immediately."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"draft\": \"Hello,\\n\\nThank you for reporting this, and I'm sorry for the disruption it has caused you and your patient. I understand that when you sent today's refill for J.D., the prescription went to an old, closed pharmacy location from the directory instead of the updated location you selected, and that you now have to cancel and rewrite it while the patient waits.\\n\\nA member of our support team is handling your ticket and will be looking at why the pharmacy you selected was not the one used. We don't have a confirmed cause to share at this point.\\n\\nTo help us look into this, please reply with whatever you have of the following:\\n\\n- The approximate time the refill was sent\\n- The name and address of the pharmacy you selected\\n- The name and address of the closed pharmacy the prescription went to\\n- Whether the cancellation has gone through, and whether you have been able to send the replacement prescription\\n- Whether you have seen this with any other patients or prescriptions\\n\\nPlease continue to leave out full patient details in your reply, as you did here by using initials only.\\n\\nIf the patient's need for this medication is urgent, please don't wait on our reply before arranging the refill through whatever alternative method your practice normally uses, such as contacting the correct pharmacy directly.\\n\\nThank you,\\nCustomer Support\"}",
+  "input_tokens": 487,
+  "output_tokens": 426,
+  "latency_ms": 3965.44
+ }
+}

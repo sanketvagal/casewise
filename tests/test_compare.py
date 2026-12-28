@@ -180,3 +180,20 @@ def test_a_backfilled_cache_reports_latency_on_replay(settings):
 
     assert replayed.outcomes[0].usage.latency_ms == pytest.approx(150)
     assert replayed.outcomes[0].decision == untimed.outcomes[0].decision
+
+
+def test_a_claude_row_is_priced_and_its_differences_are_disclosed(settings):
+    result, _ = run_comparison(
+        LABELED,
+        triage_gateway_for=lambda provider: Timed(triage_model(), latency_ms=700),
+        judge_gateway=verdicts("correct"),
+        second_judge_gateway=verdicts("incorrect"),
+        settings=settings,
+        tickets=Path("tickets.jsonl"),
+        contenders=(Contender("anthropic", "claude-opus-5-6"),),
+    )
+
+    [row] = result.rows
+    assert row.cost_per_ticket_usd == pytest.approx(3 * (1000 * 4 + 100 * 20) / 1e6)
+    assert row.second_judge_accuracy is None  # graded by Gemini, never by Claude itself
+    assert "doesn't accept a temperature" in comparison_markdown(result)

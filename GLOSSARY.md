@@ -58,8 +58,11 @@ A model from a different family from triage. It decides whether an auto-reply an
 **Second judge**:
 A judge from a third model family (neither triage's nor the primary judge's) that re-grades a sample of the replies the judge graded, under the same rubric, to measure how far the judge can be trusted.
 
+**Third judge**:
+Claude, a judge from a fourth model family. It grades the replies the first two judges both graded, and its agreement with each is reported. Its verdicts change no metric.
+
 **Judge agreement**:
-How often the judge and the second judge give the same verdict on the same replies, reported as raw agreement and Cohen's kappa, with every disagreement listed.
+How often two judges give the same verdict on the same replies, reported as raw agreement and Cohen's kappa. Every disagreement between the judge and the second judge is listed.
 
 **Unjudged**:
 An auto-reply the judge could not produce a valid verdict for. It counts as incorrect.

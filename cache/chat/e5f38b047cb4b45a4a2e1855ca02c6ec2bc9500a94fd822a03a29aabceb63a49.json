@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "claude-opus-5-6",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:patient_data_exposure: Patient-data access or exposure always goes to a human. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: none\n\nTicket:\nURGENT: Billing portal privacy breach / wrong data shown\n\nThis is ridiculous! I tried updating our credit card on the billing portal for our subscription invoice, and suddenly an error flashed on the screen showing another practice's payment profile and account details. This is a massive privacy breach and I am furious that financial and patient data is getting crossed. Fix this immediately and explain how this happened."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"draft\": \"Hello,\\n\\nThank you for reporting this. I'm sorry this happened. You went to update your credit card and were shown another practice's payment profile and account details, and I understand why you are angry and concerned about your own information as well.\\n\\nA member of our support team is handling your report. I can't yet tell you how this happened, and I don't want to guess at a cause before it has been looked into.\\n\\nTo help us look into it, please reply with whatever you can of the following:\\n\\n- The approximate date and time this happened, including your time zone\\n- The email address or username you were signed in with\\n- The wording of the error message, as best you remember it\\n- What kinds of information were displayed (for example, practice name, billing address, or partial card number), without including the actual details\\n- Whether you saw any patient information, or only billing and account information\\n- Whether your card update appeared to go through\\n\\nPlease don't send the other practice's details, any full card numbers, or any patient information in your reply. If you took a screenshot, please don't forward or share it for now. Just let us know that you have one.\\n\\nThank you again for bringing this to us.\\n\\nKind regards,\\nSupport Team\"}",
+  "input_tokens": 456,
+  "output_tokens": 376,
+  "latency_ms": 3537.473
+ }
+}

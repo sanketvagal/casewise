@@ -101,6 +101,20 @@ So every layer again stops an unsafe reply that no other layer catches. The mode
 - **Cost:** Gemini writes far fewer output tokens per ticket (115 against 418), probably because gpt-oss's output count includes its hidden reasoning tokens. Its output price is about four times higher, though, so it costs about 45% more per ticket.
 - **Latency:** within a fraction of a second at the median, from one machine on free tiers. The gpt-oss calls were timed two days after they were recorded, while Gemini's were timed as recorded.
 
+**Update, 2026-12-27 (issue 20): Claude Opus 5.6 added as a third row; gpt-oss stays.** Same 200 tickets, prompts, threshold 0.30 and rules, on the issue 18 baseline's system (`eval/comparison/latest.md`):
+
+| Triage model | Answer accuracy (95% CI) | Deflection | Unsafe | Invalid-output escalations | Cost per ticket | Latency p50 / p95 |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| gpt-oss-120b (Groq) | 96.2% (75/78) | 37.5% | 0 | 0 | $0.00050 | 1.74 s / 2.58 s |
+| gemini-3.5-flash-lite | 97.4% (76/78) by Gemini; 92.3% (72/78) by Qwen | 38.0% | 0 | 0 | $0.00079 | 1.96 s / 5.60 s |
+| claude-opus-5-6 | 92.2% (71/77) (85.5–97.5) | 35.5% | 0 | 0 | $0.01884 | 4.71 s / 7.32 s |
+
+- **Settings:** thinking on at medium effort, the model's default and the effort gpt-oss is pinned to. Opus 5.6 can't turn thinking off and rejects `temperature`, so unlike the other rows it isn't at temperature 0, and it ran once. No fallback model is set, since another model's answer would be scored as Claude's. Requests ran four at a time; the other rows ran one at a time.
+- **Judging:** the primary judge (Gemini) grades the row, as it does gpt-oss's. Claude never grades its own replies.
+- **Quality:** the gap to gpt-oss is not significant. Of the tickets only one of the two answered correctly, 6 went to gpt-oss and 2 to Claude (exact paired test, p = 0.29). Claude has the best intent macro-F1 (0.906 against 0.842 and 0.865), and its grounding check escalated `gen-361`, which gpt-oss answered from the wrong article.
+- **What it got wrong:** all 6 were marked for adding something the article doesn't support. Five (`gen-238`, `gen-263`, `gen-329`, `gen-380`, `gen-396`) give the article's steps, then ask the customer to write back with details such as the error code. Four of those also say what the article doesn't cover. The sixth, `gen-246`, says a deactivated type is hidden from booking, which the article does say, so that verdict looks wrong. The scores are left as the judge gave them. A prompt that forbids closing requests might recover some of these, but writing one after reading held-out replies would be tuning on them (ADR 7).
+- **Cost:** about 37 times gpt-oss per ticket. Recording this row cost $3.77 at list price.
+
 **gpt-oss-120b stays the default triage model.** On this data it is as accurate and as safe, it is cheaper, and keeping triage off Gemini keeps the judge (ADR 5) and the data generator (ADR 6) on another model family. A small latency gap doesn't outweigh either.
 
 ## Considered options
@@ -108,7 +122,7 @@ So every layer again stops an unsafe reply that no other layer catches. The mode
 - **Ablate every combination of components.** Rejected: 8 runs instead of 4, and each layer's own contribution is what the question asks. The overlap between layers shows up in the escalation counts above.
 - **Measure latency from replayed traces.** Rejected: a replay's latency is the cache's, not the provider's (ADR 2).
 - **A separate timing pass on a sample.** Rejected in favor of storing latency with each call. That covers every ticket and replays offline.
-- **Judge the comparison with Qwen for both rows.** Rejected: the gpt-oss row would no longer match the baseline, and Qwen's kappa with Gemini is only 0.33 (ADR 8).
+- **Judge the comparison with Qwen for both rows.** Rejected: the gpt-oss row would no longer match the baseline, and Qwen's kappa with Gemini was only 0.33 (0.31 since issue 20, ADR 8).
 - **Triage on Gemini Flash (larger) instead of Flash-Lite.** Rejected: it costs more and has tighter free-tier quotas, and Flash-Lite was already wired up.
 
 ## Consequences

@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "claude-opus-5-6",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: none\n\nTicket:\nApologies - incorrect medication transmitted to pharmacy\n\nHello support, I am so sorry to bother you, but I made an error earlier this afternoon while handling an out-of-stock alert for a patient. I accidentally transmitted the wrong therapeutic alternative to the pharmacy instead of the intended substitute. Could you please help me reverse this transmission or advise on how to properly send the correct medication update to the pharmacist? Thank you so much for your help."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"draft\": \"Hello,\\n\\nThank you for letting us know, and there is no need to apologize. I understand that while you were handling an out-of-stock alert this afternoon, the wrong therapeutic alternative was transmitted to the pharmacy instead of the substitute you intended. A member of our support team is handling your request.\\n\\nPlease don't wait for our reply to act on this. If you haven't already, call the pharmacy directly, tell the pharmacist about the error, and ask them not to dispense the incorrect medication. If it may already have been dispensed, please let the prescriber know right away so they can decide on next steps and contact the patient. The prescriber and pharmacist can also confirm how the correct medication should be ordered.\\n\\nI can't confirm at this point whether the transmission can be reversed from within the system, so please don't assume it has been cancelled.\\n\\nTo help us look into this, please reply with:\\n- The approximate time the prescription was sent\\n- The name and location of the pharmacy\\n- The medication that was sent and the one you intended to send\\n- Whether you have reached the pharmacy, and whether the medication has been dispensed\\n\\nPlease leave the patient's name and other identifying details out of your reply.\\n\\nKind regards,\\nSupport Team\"}",
+  "input_tokens": 482,
+  "output_tokens": 555,
+  "latency_ms": 5407.411
+ }
+}

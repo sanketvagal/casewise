@@ -4,7 +4,7 @@
 
 **Blocked by:** 19, and an Anthropic API key from the author
 
-**Status:** needs-info
+**Status:** ready-for-human
 
 ## Needed from the author
 
@@ -31,7 +31,16 @@
 
 ## Acceptance
 
-- [ ] The comparison table has a Claude row, and the headline numbers are unchanged
-- [ ] The agreement report includes Claude
-- [ ] The cache is committed, so everything replays with no API key
-- [ ] ADRs 8 and 9 are updated, and `casewise readme --check` and the gate pass
+- [x] The comparison table has a Claude row, and the headline numbers are unchanged
+- [x] The agreement report includes Claude
+- [x] The cache is committed, so everything replays with no API key
+- [x] ADRs 8 and 9 are updated, and `casewise readme --check` and the gate pass
+
+## Comments
+
+**2026-12-27.** The author added a key and approved both parts with `claude-opus-5-6`, up to $15 of API credits. Spent: $5.28 at list price ($3.77 for part 1, $1.51 for part 2).
+
+- Part 1 is done. Claude got 71 of 77 auto-replies right, against 75 of 78 for gpt-oss, with 0 unsafe replies, at about 37 times the cost per ticket. gpt-oss stays the triage model (ADR 9).
+- Part 2 is recorded but not reported yet. The published agreement report was out of date: it covered 124 replies from the 2026-11-28 runs, while the current runs have 197 judged replies, so `casewise agreement` could not replay. Claude has graded all 197. Qwen has graded 172, and the other 25 wait on Groq's free limit of 100 requests a day. Then `casewise agreement` writes the new report, and the kappa on the site, in `docs/evaluation.md`, the README and ADR 8 needs updating.
+
+**2026-12-27, later.** Part 2 is done. Qwen finished, and `casewise agreement` covers all 197 judged replies with Claude as the third judge. Raw agreement with Gemini is 90.9% for Qwen (kappa 0.315) and 85.3% for Claude (0.158). Both are stricter than Gemini: the headline accuracy of 96.2% would be 91.0% by Qwen and 87.2% by Claude. The headline keeps Gemini (ADR 8). Left for the author: review PR 21, and decide whether to hand-grade the replies the judges split on.

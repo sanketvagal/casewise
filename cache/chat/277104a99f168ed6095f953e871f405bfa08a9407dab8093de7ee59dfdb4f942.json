@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "claude-opus-5-6",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:suspected_outage: Suspected outages always go to a human. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: none\n\nTicket:\nInquiry regarding lab result routing to covering physicians\n\nPlease advise on the standard procedure for routing incoming diagnostic results to covering medical staff when the primary physician is unavailable."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"draft\": \"Hello,\\n\\nThank you for contacting us about routing incoming diagnostic results to covering medical staff when the primary physician is unavailable. We understand how important it is that results reach the right clinician.\\n\\nA member of our support team is handling your request and will review your question about the procedure.\\n\\nTo help with that review, could you please reply with the following:\\n\\n- Whether this is a general question about setting up coverage, or whether results are currently failing to arrive or going to the wrong person\\n- If there is a current problem, when it started and which locations or providers are affected\\n- Whether the coverage is for a planned absence or an unplanned one\\n\\nPlease leave patient names and other identifying health information out of your reply.\\n\\nIf any results may need attention now, please follow your practice's own procedures for making sure a covering clinician reviews them while we look into this.\\n\\nKind regards,\\nCustomer Support\"}",
+  "input_tokens": 384,
+  "output_tokens": 297,
+  "latency_ms": 2985.443
+ }
+}

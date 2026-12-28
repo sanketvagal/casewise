@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "claude-opus-5-6",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:urgent_clinician: An upset or urgent clinician always goes to a human. Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: Managing patient portal password resets and account unlocks\nTo assist patients with portal access, ensure you have the **Portal Administrator** security role assigned. Staff without this permission will see grayed-out controls.\n\n1. Navigate to **Patients > Directory** and open the patient's chart.\n2. Select the **Portal Access** tab on the left menu.\n3. Click **Unlock Account** if the profile is locked due to multiple failed login attempts.\n4. Click **Send Password Reset** to issue a fresh temporary link.\n\n**Limits & Conditions:** Reset links expire strictly after 15 minutes for security compliance. Accounts automatically lock for 30 minutes after five consecutive incorrect password entries.\n\n**Troubleshooting:** If the reset button remains grayed out, verify your user permissions under **Settings > Staff**. If patients report expired links immediately, advise them to check their spam folder or request a new link directly through the login screen rather than clicking a forwarded email.\n\nTicket:\nPortal password reset failing with patients waiting\n\nI am so sorry to bother you while I have a full waiting room, but my patient portal password reset tool isn't sending out the verification emails. I have several patients standing at the front desk trying to log in for their telehealth visits. Could someone please help me unlock these accounts right now?"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"draft\": \"Hello,\\n\\nNo need to apologize. I'm sorry you're dealing with this while you have a full waiting room and patients trying to get into their telehealth visits. A member of our support team is handling your ticket, including the problem with the password reset emails not sending.\\n\\nIn the meantime, you can try unlocking the accounts from each patient's chart. You'll need the Portal Administrator security role to do this.\\n\\n1. Go to Patients > Directory and open the patient's chart.\\n2. Select the Portal Access tab on the left menu.\\n3. If the account is locked from failed login attempts, click Unlock Account.\\n4. If the patient also needs a new password, click Send Password Reset to issue a new temporary link.\\n\\nA few things to check:\\n- If the buttons are grayed out, check your permissions under Settings > Staff.\\n- Ask patients to check their spam folder for the reset email. They can also request a new link directly from the login screen.\\n- Reset links expire after 15 minutes, so patients should use them promptly.\\n- Accounts lock for 30 minutes after five incorrect password entries in a row, so patients should avoid repeated guesses.\\n\\nIf the emails still don't arrive, please reply and let us know:\\n- Whether this affects all patients or only some\\n- Whether the Send Password Reset button is grayed out, or can be clicked but no email arrives\\n- Any error message you see\\n\\nPlease don't include patient names or other health information in your reply.\"}",
+  "input_tokens": 749,
+  "output_tokens": 664,
+  "latency_ms": 5619.944
+ }
+}

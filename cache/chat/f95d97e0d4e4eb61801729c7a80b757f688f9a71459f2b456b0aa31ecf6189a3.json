@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "claude-opus-5-6",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are drafting a reply for a human support agent at a clinical practice-management product. The agent will review and edit it before anything is sent. The ticket was escalated to a human for this reason: safety_rule:prescription_error: Prescriptions and e-prescribing problems always go to a human. (also matched: suspected_outage) Acknowledge the customer's problem and say a member of the support team is handling it. Do not promise an outcome or a timeline. Give product steps only if a knowledge-base article is provided and it answers the ticket, and take them only from that article. Put the reply in draft.\n\nReply with only a JSON object and no other text.\nOutput: review_draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"A suggested reply for the human agent who takes an escalation.\", \"properties\": {\"draft\": {\"minLength\": 1, \"title\": \"Draft\", \"type\": \"string\"}}, \"required\": [\"draft\"], \"title\": \"review_draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article: Query external medication history and prescription monitoring\nClinicians can retrieve a patient's multi-pharmacy fill history and state prescription monitoring program (PMP) data directly from the clinical workspace. Users must have active prescribing credentials and completed identity proofing.\n\n1. Open the patient chart and navigate to **Clinical > Medications**.\n2. Click **Query External History** in the toolbar.\n3. Review the identity verification prompt and select **Authorize & Submit**.\n4. View the consolidated report detailing prior fills and controlled substance data.\n\n### Limits and Conditions\nQueries depend on state database availability and patient consent where required by local regulations. Historical data is restricted to the preceding twelve months.\n\n### Troubleshooting\nIf the query fails or returns an access error, verify that the clinician's National Provider Identifier (NPI) and Drug Enforcement Administration (DEA) numbers are correctly entered under **Settings > Provider Profile**. If the state PMP gateway is offline, a notification banner will appear; wait fifteen minutes before retrying.\n\nTicket:\nExternal medication history query errors\n\nHello, we are having trouble querying the state prescription monitoring program through the usual medication history tab. Every time I select a patient and click to retrieve external fills, an error message pops up saying the service is unavailable. We need this working for our controlled substance checks. Please let me know what credentials or settings we need to verify."
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"draft\": \"Hello,\\n\\nThank you for reporting this. I understand that external medication history queries are returning a \\\"service unavailable\\\" error for each patient you select, and that this is affecting your controlled substance checks. A member of our support team is handling your ticket.\\n\\nTo answer your question about credentials and settings, please check the following:\\n\\n1. Under Settings > Provider Profile, confirm that the clinician's National Provider Identifier (NPI) and Drug Enforcement Administration (DEA) numbers are entered correctly.\\n2. Confirm that the clinician running the query has active prescribing credentials and has completed identity proofing.\\n3. Look for a notification banner saying the state PMP gateway is offline. Queries depend on the state database being available, so if you see the banner, wait fifteen minutes before retrying.\\n\\nTo retry the query:\\n\\n1. Open the patient chart and go to Clinical > Medications.\\n2. Click Query External History in the toolbar.\\n3. Review the identity verification prompt and select Authorize & Submit.\\n\\nIf the error continues, please reply with:\\n\\n- The exact wording of the error message\\n- Whether the offline banner appears\\n- Whether the error affects all clinicians or only some\\n- The approximate time of a recent failed attempt\\n\\nPlease leave patient-identifying information out of your reply, including in any screenshots.\\n\\nKind regards,\\nSupport Team\"}",
+  "input_tokens": 802,
+  "output_tokens": 569,
+  "latency_ms": 4636.2519999999995
+ }
+}

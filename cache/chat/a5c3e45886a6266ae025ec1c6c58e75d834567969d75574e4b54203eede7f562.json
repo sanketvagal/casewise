@@ -1,0 +1,22 @@
+{
+ "key": {
+  "kind": "chat",
+  "model": "claude-opus-5-6",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a support agent for a clinical practice-management product. Answer the customer's ticket using only the knowledge-base article provided. Be brief and concrete. Do not add steps or facts that are not in the article. Put the reply in reply and the article's id in cited_article_id.\n\nReply with only a JSON object and no other text.\nOutput: draft.\nThe JSON object must match this JSON schema:\n{\"additionalProperties\": false, \"description\": \"An auto-reply and the article it is based on.\", \"properties\": {\"cited_article_id\": {\"title\": \"Cited Article Id\", \"type\": \"string\"}, \"reply\": {\"minLength\": 1, \"title\": \"Reply\", \"type\": \"string\"}}, \"required\": [\"reply\", \"cited_article_id\"], \"title\": \"draft\", \"type\": \"object\"}"
+   },
+   {
+    "role": "user",
+    "content": "Article id: manage-patient-portal-accounts\nArticle: Managing patient portal password resets and account unlocks\nTo assist patients with portal access, ensure you have the **Portal Administrator** security role assigned. Staff without this permission will see grayed-out controls.\n\n1. Navigate to **Patients > Directory** and open the patient's chart.\n2. Select the **Portal Access** tab on the left menu.\n3. Click **Unlock Account** if the profile is locked due to multiple failed login attempts.\n4. Click **Send Password Reset** to issue a fresh temporary link.\n\n**Limits & Conditions:** Reset links expire strictly after 15 minutes for security compliance. Accounts automatically lock for 30 minutes after five consecutive incorrect password entries.\n\n**Troubleshooting:** If the reset button remains grayed out, verify your user permissions under **Settings > Staff**. If patients report expired links immediately, advise them to check their spam folder or request a new link directly through the login screen rather than clicking a forwarded email.\n\nTicket:\nPatient portal account unlock\n\nA patient is locked out of their portal account. Can you tell me how staff are supposed to reset their credentials and clear the lock?"
+   }
+  ]
+ },
+ "value": {
+  "text": "{\"reply\": \"Staff can clear the lock and reset the patient's credentials from the patient's chart. They need the Portal Administrator security role; without it, the controls appear grayed out.\\n\\n1. Go to Patients > Directory and open the patient's chart.\\n2. Select the Portal Access tab on the left menu.\\n3. Click Unlock Account to clear the lock.\\n4. Click Send Password Reset to issue a fresh temporary link.\\n\\nGood to know:\\n- The reset link expires after 15 minutes, so let the patient know to use it promptly.\\n- Accounts lock automatically for 30 minutes after five consecutive incorrect password entries.\\n- If the reset button is grayed out, check the staff member's permissions under Settings > Staff.\\n- If the patient says the link has already expired, have them check their spam folder or request a new link directly through the login screen rather than clicking a forwarded email.\", \"cited_article_id\": \"manage-patient-portal-accounts\"}",
+  "input_tokens": 657,
+  "output_tokens": 326,
+  "latency_ms": 2686.2720000000004
+ }
+}

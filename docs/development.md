@@ -13,7 +13,7 @@ uv run ruff check .
 CASEWISE_GATEWAY_MODE=replay uv run casewise tune       # choose the threshold on weeks 1-2
 CASEWISE_GATEWAY_MODE=replay uv run casewise eval       # evaluate held-out weeks 3-4
 CASEWISE_GATEWAY_MODE=replay uv run casewise ablations  # one safety layer off at a time
-CASEWISE_GATEWAY_MODE=replay uv run casewise compare    # gpt-oss against Gemini
+CASEWISE_GATEWAY_MODE=replay uv run casewise compare    # gpt-oss, Gemini and Claude
 CASEWISE_GATEWAY_MODE=replay uv run casewise agreement  # how far the judge can be trusted
 CASEWISE_GATEWAY_MODE=replay uv run casewise insights   # the weeks 1-2 report
 CASEWISE_GATEWAY_MODE=replay uv run casewise generate   # regenerate data/
@@ -61,6 +61,7 @@ What the AI tools did:
 - Claude Code wrote the code test-first, recorded the live model runs, and drafted the decision records and issue write-ups. The repo's agent setup is committed: `CLAUDE.md`, `docs/agents/`, and the issues under `.scratch/`. 71 of the 88 commits before the first full README carry its co-author line.
 - Gemini 3.5 Flash-Lite generated the product spec, tickets and articles, wrote the gap articles, and is the primary judge.
 - gpt-oss-120b on Groq is the triage model.
+- Claude Opus 5.6 is compared with the triage model and is the third judge. It has no part in the headline results.
 - Qwen 3.8 on Groq is the second judge.
 
 Design questions were settled with the author before coding. From issue 08 on this was done in grilling sessions, where Claude asks design questions with a recommended answer for each. Then came a local issue file, test-driven implementation and a decision record.

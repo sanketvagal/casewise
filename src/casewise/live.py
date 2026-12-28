@@ -192,7 +192,79 @@ def _gemini_chat(retries: int | None = None, timeout_s: float | None = None) -> 
     return chat
 
 
-CHAT_PROVIDERS: dict[str, Callable[..., ChatFn]] = {"groq": _groq_chat, "gemini": _gemini_chat}
+ANTHROPIC_EFFORT = "medium"
+"""How hard Claude thinks. Opus 5.6 can't turn thinking off. "medium" is its documented
+default and matches ``GROQ_REASONING_EFFORT``, pinned for the same reason. Fixed in code
+and not part of the cache key (ADR 2)."""
+
+ANTHROPIC_MAX_TOKENS = 16_000
+"""The API requires an output limit. Thinking counts toward it, so it is far above any
+answer casewise asks for."""
+
+ANTHROPIC_RETRIES = 8
+"""Retries the Anthropic SDK makes after a rate-limit, overload or connection error."""
+
+ANTHROPIC_TIMEOUT_S = 120.0
+"""How long one Anthropic request may take before it is abandoned and retried."""
+
+EMPTY_REPLY = "(empty reply)"
+"""Stands in for an earlier empty answer: the API rejects an empty assistant message."""
+
+
+def _anthropic_chat(retries: int | None = None, timeout_s: float | None = None) -> ChatFn:
+    try:
+        from anthropic import Anthropic, RateLimitError
+    except ImportError as error:
+        raise _missing("anthropic") from error
+
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        raise LiveUnavailable(
+            "Live chat calls to Claude need ANTHROPIC_API_KEY (from the Claude Console, "
+            "scoped to a workspace). Export it or put it in a .env file in the directory "
+            "you run casewise from."
+        )
+    client = Anthropic(  # reads ANTHROPIC_API_KEY
+        max_retries=ANTHROPIC_RETRIES if retries is None else retries,
+        timeout=ANTHROPIC_TIMEOUT_S if timeout_s is None else timeout_s,
+    )
+
+    def chat(model: str, messages: Sequence[Message]) -> ChatResult:
+        # Claude takes system text separately. No temperature: Opus 5.6 rejects it. No
+        # fallback model either: an answer from another model would be scored as this one's.
+        system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+        try:
+            raw = client.messages.with_raw_response.create(
+                model=model,
+                max_tokens=ANTHROPIC_MAX_TOKENS,
+                messages=[
+                    {"role": m["role"], "content": m["content"] or EMPTY_REPLY}
+                    for m in messages
+                    if m["role"] != "system"
+                ],
+                output_config={"effort": ANTHROPIC_EFFORT},
+                **({"system": system} if system else {}),
+            )
+        except RateLimitError as error:
+            raise ProviderRateLimited(str(error), daily=False) from error
+        response = raw.parse()
+        # A refusal or a cut-off answer comes back as whatever text there is. It fails
+        # validation, so the step is re-asked and then escalates, like any bad output.
+        return ChatResult(
+            text="".join(block.text for block in response.content if block.type == "text"),
+            input_tokens=response.usage.input_tokens,
+            output_tokens=response.usage.output_tokens,  # thinking included
+            # The final HTTP attempt only, as for Groq.
+            latency_ms=raw.elapsed.total_seconds() * 1000,
+        )
+
+    return chat
+
+
+CHAT_PROVIDERS: dict[str, Callable[..., ChatFn]] = {
+    "groq": _groq_chat,
+    "gemini": _gemini_chat,
+    "anthropic": _anthropic_chat,
+}
 """Chat providers by configuration name. Each factory builds its client when first called,
 taking optional ``retries`` and ``timeout_s`` (``None`` keeps the provider's default)."""
 

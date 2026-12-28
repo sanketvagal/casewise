@@ -18,6 +18,8 @@ from casewise import readme
 from casewise.ablations import ablations_markdown, run_ablations, write_ablations
 from casewise.agreement import (
     DEFAULT_RUNS,
+    THIRD_JUDGE_PROVIDER,
+    add_third_judge,
     agreement_markdown,
     judge_agreement,
     load_run,
@@ -144,7 +146,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )  # fmt: skip
 
     agreement_cmd = commands.add_parser(
-        "agreement", help="Re-judge saved auto-replies with a second judge; report kappa."
+        "agreement", help="Re-judge saved auto-replies with two more judges; report kappa."
     )
     agreement_cmd.add_argument(
         "--runs", type=Path, nargs="+", default=list(DEFAULT_RUNS),
@@ -415,12 +417,19 @@ def _compare(args: argparse.Namespace) -> int:
 def _agreement(args: argparse.Namespace) -> int:
     settings = Settings.from_env()
     try:
+        runs = {str(path): load_run(path) for path in args.runs}
         result = judge_agreement(
-            {str(path): load_run(path) for path in args.runs},
+            runs,
             gateway=build_gateway(settings, provider=settings.second_judge_provider),
             settings=settings,
             sample=args.sample,
             seed=args.seed,
+        )
+        result = add_third_judge(
+            result,
+            runs,
+            gateway=build_gateway(settings, provider=THIRD_JUDGE_PROVIDER),
+            settings=settings,
         )
     except (CacheMiss, LiveUnavailable, ValueError) as problem:
         print(f"casewise: {problem}", file=sys.stderr)

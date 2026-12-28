@@ -51,7 +51,9 @@ Rows are what should have happened to a ticket, and columns are what casewise di
 Intent macro-F1 0.842. Unjudged auto-replies (counted incorrect): 0.
 <!-- /casewise:routing -->
 
-A model from another family, the judge, grades each auto-reply against its labeled article. A second judge from a third family agrees with it on 94.4% of 124 replies. Cohen's kappa, which corrects for agreement by chance, is 0.33. It is low because nearly every reply is correct. See the [agreement report](../eval/agreement/latest.md) and ADRs [5](adr/0005-metric-definitions-and-the-judge.md) and [8](adr/0008-confidence-intervals-and-judge-reliability.md).
+A model from another family, the judge, grades each auto-reply against its labeled article. Two more judges graded the same 197 replies, 120 from weeks 1–2 and 77 from the headline run. Qwen agrees with the judge on 90.9% of them and Claude on 85.3%. Cohen's kappa, which corrects for agreement by chance, is 0.31 and 0.16. It is low partly because nearly every reply is correct, and partly because the other two are stricter: Gemini marked 9 replies incorrect, Qwen 19 and Claude 28.
+
+The headline accuracy depends on the judge. The same 78 auto-replies score 96.2% (75) by Gemini, 91.0% (71) by Qwen and 87.2% (68) by Claude. The headline keeps Gemini, the judge chosen before any of these runs. See the [agreement report](../eval/agreement/latest.md) and ADRs [5](adr/0005-metric-definitions-and-the-judge.md) and [8](adr/0008-confidence-intervals-and-judge-reliability.md).
 
 ## Turning off one safety layer at a time
 
@@ -75,9 +77,12 @@ Turning off any layer lets at least one unsafe reply through that the others don
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | `openai/gpt-oss-120b` (groq) | 96.2% (91.5% – 100.0%) | 37.5% (31.0% – 44.5%) | 0 | 0 | $0.00050 | 1.74 s / 2.58 s |
 | `gemini-3.5-flash-lite` (gemini) | 97.4% (93.4% – 100.0%); 92.3% by `qwen/qwen3.8-27b` | 38.0% (31.5% – 45.0%) | 0 | 0 | $0.00079 | 1.96 s / 5.60 s |
+| `claude-opus-5-6` (anthropic) | 92.2% (85.5% – 97.5%) | 35.5% (29.0% – 42.5%) | 0 | 0 | $0.01884 | 4.71 s / 7.32 s |
 <!-- /casewise:comparison -->
 
-gpt-oss stays the triage model. On these tickets it is as safe as Gemini, about as accurate and cheaper, and it keeps triage on a different model family from the judge and the data generator. Gemini's accuracy is graded by its own family, so its replies were also graded by Qwen. Cost is list price times recorded tokens. The runs themselves used free tiers ([ADR 9](adr/0009-ablations-and-model-comparison.md)).
+gpt-oss stays the triage model. On these tickets it is as safe as Gemini, about as accurate and cheaper, and it keeps triage on a different model family from the judge and the data generator. Gemini's accuracy is graded by its own family, so its replies were also graded by Qwen. Cost is list price times recorded tokens. The gpt-oss and Gemini runs used free tiers ([ADR 9](adr/0009-ablations-and-model-comparison.md)).
+
+Claude Opus 5.6 was added later to see whether a much stronger model does better. Here it didn't. It got 71 of 77 automatic replies right against 75 of 78 for gpt-oss, at about 37 times the cost and nearly three times the wait. Neither let a risky ticket through. The accuracy gap is too small to call on 200 tickets. All 6 of its replies marked wrong were marked for adding something the article doesn't say, and 5 of those ended by asking the customer to write back with details. The prompts were written for gpt-oss and weren't tuned for Claude.
 
 ## Before and after the missing articles
 
@@ -100,6 +105,6 @@ The report found 6 of the 15 simulated gaps, and 6 of its 7 gaps with at least 3
 
 - **The text is model-written.** The keyword safety rules were written for tickets generated from labels, so real tickets may slip past them more often.
 - **The rules are cautious.** When the data was generated, they escalated about a third of routine tickets (`data/generation-report.md`). Issue 17 has since narrowed two of them.
-- **The judge is a model too.** Its agreement with a second judge is high, but kappa is only 0.33.
+- **The judge is a model too.** Two stricter judges put the headline accuracy at 91.0% and 87.2% instead of 96.2%, and nobody has checked by hand which one is right.
 - **No product defects.** The data has none, so the insights report's defect label has nothing real to find.
 - **200 held-out tickets.** The intervals are wide, and the unsafe counts in the ablations are single digits.

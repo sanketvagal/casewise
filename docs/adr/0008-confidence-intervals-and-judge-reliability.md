@@ -29,10 +29,23 @@ Evaluation outcomes now keep each auto-reply's text, so a saved run can be re-ju
 
 The first recorded run: 124 replies, raw agreement 94.4%, Cohen's kappa 0.33. Gemini marked 6 replies incorrect and Qwen marked 5 incorrect, and they agreed on 2 of them. Six of the 7 disagreements are in the weeks 1–2 no-cut-off run. One is in the baseline (`gen-246`): if Qwen is right, baseline answer accuracy would be 41/43 (95.3%), which is inside its interval.
 
+**Update, 2026-12-27 (issue 20): re-run on the current runs, with Claude as a third judge.** The first run could no longer be replayed, because issues 16 to 18 changed the runs it covered. The new one covers all 197 judged replies: 120 from weeks 1–2 and 77 from the issue 18 baseline (`eval/agreement/latest.md`). `claude-opus-5-6` graded them under the same rubric and labeled article, at medium effort. Its verdicts change no metric.
+
+| Judges | Raw agreement | Cohen's kappa |
+| --- | ---: | ---: |
+| Gemini and Qwen | 90.9% | 0.315 |
+| Gemini and Claude | 85.3% | 0.158 |
+| Qwen and Claude | 86.3% | 0.351 |
+
+- **Gemini is the most lenient.** It marked 9 replies incorrect, Qwen 19 and Claude 28. All three marked the same 4 incorrect.
+- **The headline depends on the judge.** The baseline has 78 auto-replies. One (`gen-361`) cites the wrong article and is wrong without judging. Of the other 77, Gemini marks 2 incorrect, Qwen 6 and Claude 9, so accuracy is 96.2% (75/78), 91.0% (71/78) or 87.2% (68/78).
+- **Claude is not the answer key.** Of the 19 replies where it disagrees with both others, it marked 18 incorrect. Many of those are for small additions, such as calling PDF "the most common choice". Others name a wrong step, such as a menu path the article doesn't give. Whether the small ones should count is a question about the rubric.
+- **Gemini stays the primary judge.** Changing the judge or the rubric after seeing these results would start a new baseline (ADR 5). Hand-grading the replies the judges split on would show which one is closest.
+
 ## Considered options
 
 - **Gemini Flash as the second judge.** This is what the issue said. Rejected: it's the same family as the primary judge, so kappa would mostly measure model size.
-- **Claude as the second judge.** Rejected for now: it needs a new provider, a new dependency and a paid key, while Qwen uses the existing Groq provider and key. Qwen 3.8 is a Groq preview model and may be retired, but the cache keeps the recorded run replayable (ADR 2).
+- **Claude as the second judge.** Rejected for now: it needs a new provider, a new dependency and a paid key, while Qwen uses the existing Groq provider and key. Update, 2026-12-27: Claude was added as a third judge instead (see Result). Qwen 3.8 is a Groq preview model and may be retired, but the cache keeps the recorded run replayable (ADR 2).
 - **Baseline replies only.** Rejected: 43 replies with 42 marked correct gives a kappa that a single disagreement can swing across its whole range.
 - **Normal-approximation (Wald) intervals.** Rejected: they leave [0, 1] near the edges, and answer accuracy is close to 100%.
 - **Bootstrap intervals on kappa.** Deferred: with a handful of "incorrect" verdicts, the interval would be too wide to say anything.
