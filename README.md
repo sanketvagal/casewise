@@ -61,7 +61,7 @@ A later fix to the safety rules brought the total to the one under Results.
 ## Limitations
 
 - Real tickets are messier than generated ones, so the keyword rules may miss more of them.
-- An AI model graded the answers. A second model agreed with it on 94% of replies, but nearly all replies were correct, so that says little about how well either one spots a wrong answer.
+- An AI model graded the answers. Two other models graded the same answers and were stricter: by their grades, 91.0% or 87.2% of the automatic replies were correct, not 96.2%. No person has checked which grader is right.
 - 200 tickets is a small test. Seeing no unsafe replies here doesn't mean there would never be one.
 
 ## How I built it with AI

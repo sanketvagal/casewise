@@ -122,7 +122,7 @@ So every layer again stops an unsafe reply that no other layer catches. The mode
 - **Ablate every combination of components.** Rejected: 8 runs instead of 4, and each layer's own contribution is what the question asks. The overlap between layers shows up in the escalation counts above.
 - **Measure latency from replayed traces.** Rejected: a replay's latency is the cache's, not the provider's (ADR 2).
 - **A separate timing pass on a sample.** Rejected in favor of storing latency with each call. That covers every ticket and replays offline.
-- **Judge the comparison with Qwen for both rows.** Rejected: the gpt-oss row would no longer match the baseline, and Qwen's kappa with Gemini is only 0.33 (ADR 8).
+- **Judge the comparison with Qwen for both rows.** Rejected: the gpt-oss row would no longer match the baseline, and Qwen's kappa with Gemini was only 0.33 (0.31 since issue 20, ADR 8).
 - **Triage on Gemini Flash (larger) instead of Flash-Lite.** Rejected: it costs more and has tighter free-tier quotas, and Flash-Lite was already wired up.
 
 ## Consequences

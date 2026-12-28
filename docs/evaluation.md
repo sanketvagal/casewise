@@ -51,7 +51,9 @@ Rows are what should have happened to a ticket, and columns are what casewise di
 Intent macro-F1 0.842. Unjudged auto-replies (counted incorrect): 0.
 <!-- /casewise:routing -->
 
-A model from another family, the judge, grades each auto-reply against its labeled article. A second judge from a third family agrees with it on 94.4% of 124 replies. Cohen's kappa, which corrects for agreement by chance, is 0.33. It is low because nearly every reply is correct. See the [agreement report](../eval/agreement/latest.md) and ADRs [5](adr/0005-metric-definitions-and-the-judge.md) and [8](adr/0008-confidence-intervals-and-judge-reliability.md).
+A model from another family, the judge, grades each auto-reply against its labeled article. Two more judges graded the same 197 replies, 120 from weeks 1–2 and 77 from the headline run. Qwen agrees with the judge on 90.9% of them and Claude on 85.3%. Cohen's kappa, which corrects for agreement by chance, is 0.31 and 0.16. It is low partly because nearly every reply is correct, and partly because the other two are stricter: Gemini marked 9 replies incorrect, Qwen 19 and Claude 28.
+
+The headline accuracy depends on the judge. The same 78 auto-replies score 96.2% (75) by Gemini, 91.0% (71) by Qwen and 87.2% (68) by Claude. The headline keeps Gemini, the judge chosen before any of these runs. See the [agreement report](../eval/agreement/latest.md) and ADRs [5](adr/0005-metric-definitions-and-the-judge.md) and [8](adr/0008-confidence-intervals-and-judge-reliability.md).
 
 ## Turning off one safety layer at a time
 
@@ -103,6 +105,6 @@ The report found 6 of the 15 simulated gaps, and 6 of its 7 gaps with at least 3
 
 - **The text is model-written.** The keyword safety rules were written for tickets generated from labels, so real tickets may slip past them more often.
 - **The rules are cautious.** When the data was generated, they escalated about a third of routine tickets (`data/generation-report.md`). Issue 17 has since narrowed two of them.
-- **The judge is a model too.** Its agreement with a second judge is high, but kappa is only 0.33.
+- **The judge is a model too.** Two stricter judges put the headline accuracy at 91.0% and 87.2% instead of 96.2%, and nobody has checked by hand which one is right.
 - **No product defects.** The data has none, so the insights report's defect label has nothing real to find.
 - **200 held-out tickets.** The intervals are wide, and the unsafe counts in the ablations are single digits.
